@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1130a">
-<link rel="stylesheet" href="project.css?v=1130a">
+<link rel="stylesheet" href="style.css?v=1130c">
+<link rel="stylesheet" href="project.css?v=1130c">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1130b"></script>
-<script src="details.js?v=1130a"></script>
-<script src="drawings.js?v=1130a"></script>
-<script src="vs.js?v=1130a"></script>
-<script src="kr.js?v=1130a"></script>
-<script src="common.js?v=1130a"></script>
+<script src="data.js?v=1130c"></script>
+<script src="details.js?v=1130c"></script>
+<script src="drawings.js?v=1130c"></script>
+<script src="vs.js?v=1130c"></script>
+<script src="kr.js?v=1130c"></script>
+<script src="common.js?v=1130c"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -82,6 +82,7 @@
       ${lab(`(Overview) <i>${KU.story}</i>`, esc(p.title), esc(p.year), esc(p.kr))}
       <h2 class="rv">${esc(headline[0])} <span>${esc(headline[1] || "")}</span></h2>
       <div class="cols rv">${d ? `<p>${esc(d.brief)}</p>` : ""}${d && d.kr ? `<p class="kr">${esc(d.kr)}</p>` : ""}</div>
+      ${p.outcome ? `<div class="out rv"><span>(${esc(p.outcome[0])}) <i>${esc(KU[p.outcome[0]] || "")}</i></span><p>${esc(p.outcome[1])}</p>${K.outcome ? `<p class="kr">${esc(K.outcome)}</p>` : ""}</div>` : ""}
     </section>`;
   O.vs = !v ? "" : `
     <section class="wrap" id="vs">

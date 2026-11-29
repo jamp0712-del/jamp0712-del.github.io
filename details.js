@@ -43,15 +43,13 @@ window.DETAILS = {
       ["Warm white", "Steel base, powder coat", "#f1efe8"]
     ],
     process: [
-      [
-        "Research",
-        "Main lights currently installed in Raemian apartments, and premium references.",
-        "Midjourney · ChatGPT"
-      ],
-      ["Concept", "Layered glass: clear tiers stacked around an edge-lit panel.", "Sketch · Midjourney"],
-      ["Modeling", "One rim section, applied to three plan sizes.", "Rhino"],
-      ["Engineering", "Edge-lit LED, light guide, steel base and bracket inside 45 mm.", "Rhino"],
-      ["Proposal", "Room scenes and a size line-up for the Raemian proposal.", "KeyShot · Photoshop"]
+      ["Research", "Main lights currently installed in Raemian apartments, and premium references.", ""],
+      ["Sketch", "Hand sketches of the form.", ""],
+      ["Design", "Layered glass: clear tiers stacked around an edge-lit panel.", ""],
+      ["Modeling", "One rim section, applied to three plan sizes.", ""],
+      ["Rendering", "Room scenes and a size line-up for the Raemian proposal.", ""],
+      ["Engineering", "Parts and structure to fit inside the 45 mm height.", ""],
+      ["Mockup", "Being built now.", ""]
     ],
     specs: [
       ["Living room", "L 650 × W 450 × H 45 mm · LED 60 W"],
@@ -268,10 +266,9 @@ window.DETAILS = {
           "End caps, flange and wire adjuster share one satin plating with a horizontal hairline. The wordmark is engraved into the end cap."
         ],
         [
-          "Three ways to hang it",
-          "Both ends, center, and center with a new end cap. The third was chosen: a V-wire at the center."
-        ],
-        ["White, then metal", "The first version was white. The final one is satin silver."]
+          "Hung from the center",
+          "Three layouts were compared: both ends, center, and center with a new end cap. Holding the body from the middle gave the best proportion, and it matches the structure: the LED driver sits in the center flange. The third layout was chosen."
+        ]
       ],
       figs: [["elev", "Front elevation · 1050 × 70", 12], ["endcap", "End cap · 70.4 × 54.6", 4], ["options", "Suspension options — center selected", 8]],
       asm: "exploded", dwgSrc: "Redrawn from the spec sheet · schematic · mm", dwgSrcKr: "시방서 치수로 다시 그린 개략도",

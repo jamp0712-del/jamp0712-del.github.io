@@ -380,3 +380,11 @@ body.pp { --bg: #ffffff; --ink: #111111; --mute: #8e8e93; --line: #e6e6e6; --til
 .chaps + .wrap { margin-top: 16vh; }
 .work2 .st-lbl { margin-top: 140px; }
 .work2 .st-lbl + .pair { margin-top: 0; }
+
+/* 결과 · 현황 줄 (개요 아래) */
+.say .out { display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--gap); margin-top: 7vh; padding-top: 16px; border-top: 1px solid var(--line); }
+.say .out > span { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--ink); }
+.say .out > span i { font-style: normal; font-weight: 400; color: var(--mute); margin-left: 6px; }
+.say .out p { margin-top: 6px; max-width: 520px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.5; color: var(--ink); }
+.say .out p.kr { font-size: 15px; font-weight: 500; color: #48484a; }
+@media (max-width: 820px) { .say .out { grid-template-columns: 1fr; } }

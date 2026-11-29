@@ -36,6 +36,7 @@ window.PROJECTS = [
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team",
     summary: "A wall light and a pendant cut from the same 70.4 × 27.6 mm aluminum extrusion. Wings, end caps and a diffuser clip on, and only the length changes, so one die covers the whole family.",
+    outcome: ["Outcome", "The team review found the idea strong and likely to lower unit cost in mass production. It was an internal project, so it ended at the mockup."],
     body: [
       "Every part was modeled in Rhino, then printed in FDM and TPU to test how the wings hook on and how the end caps sit.",
       "The mockup vendor got one spec sheet for all ten parts: size, quantity and finish, a line each."
@@ -59,8 +60,7 @@ window.PROJECTS = [
     client: "Product Development Team — mockup project 02",
     summary: "Lumen Line, a straight dining pendant. A 55 × 70 mm aluminum body sends 21 W down to the table and 11 W up to the ceiling, finished with satin-plated end caps, flange and wire adjuster.",
     body: [
-      "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark.",
-      "The first version was white. The final one is satin-plated metal with a horizontal hairline, and the wordmark is engraved into the end cap."
+      "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark."
     ],
     chip: "ind-04.webp",
     cover: "ind-01.webp",
@@ -83,6 +83,7 @@ window.PROJECTS = [
     role: "Product Design · 3D Modeling · Rendering",
     client: "Raemian — design proposal",
     summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
+    outcome: ["Status", "In progress. The proposal is ongoing and the mockup is being built."],
     body: [
       "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
       "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
@@ -110,6 +111,7 @@ window.PROJECTS = [
     role: "Concept · 3D Modeling · Rendering",
     client: "Concept",
     summary: "A light for long tables. The bar bends down into its own legs, so there is no lamp head between the people sitting across from each other. It stands on small discs or clamps to a desk.",
+    outcome: ["Status", "In progress. Working out the joint and fastening structure."],
     body: [
       "The light source, the bar and the legs are one continuous line. I built it by hand in the studio to check its height and proportion on a real desk."
     ],

@@ -4,22 +4,22 @@
 window.SITE = {
   name: "HOJUN YU",
   role: "Industrial Designer",
-  statement: "One designer, the whole process — from the first sketch to engineered parts, 3D-printed mockups and the final image.",
+  statement: "I design lighting and see it through: sketch, Rhino parts, printed mockups and final images.",
   statementKr: "스케치, 설계, 3D 프린팅 목업, 렌더링. 제품이 태어나는 모든 단계를 한 사람이 끝까지 쥐고 갑니다.",
   email: "jamp0712@naver.com",
   instagram: "",
   behance: "",
   about: [
-    "Industrial designer based in Seoul, focused on lighting. I take each project from concept and form through production-ready 3D engineering, 3D-printed mockups and final rendering, so the intent of the first sketch holds all the way to the finished product.",
-    "AI is part of my everyday toolkit: Midjourney to explore direction quickly, Claude and ChatGPT for research, specifications and documentation. It shortens the path from idea to tested mockup."
+    "I'm an industrial designer in Seoul, mostly working on lighting. I don't stop at the sketch. I model the parts in Rhino, print and assemble them myself, and make the call with the light switched on.",
+    "AI is part of the daily toolkit: Midjourney for early direction, Claude and ChatGPT for research, specifications and documents. It shortens the time between an idea and a mockup I can test."
   ],
   // 역량 (Info 섹션)
   capabilities: [
-    { t: "Product Design", d: "I shape form, proportion and detail from the first sketch to the finished product." },
-    { t: "3D Engineering", d: "I model production-ready parts in Rhino, down to brackets, end caps and tolerances." },
-    { t: "3D Printing & Mockup", d: "I print, assemble and test full-size mockups before any tooling." },
-    { t: "Rendering", d: "I build photoreal KeyShot scenes that show the product before it exists." },
-    { t: "AI-assisted Design", d: "I use Midjourney for direction, and Claude and ChatGPT for research and specifications." }
+    { t: "Product Design", d: "Form, proportion and detail, from the first sketch to the finished product." },
+    { t: "3D Engineering", d: "Production-ready parts in Rhino, down to brackets, end caps and tolerances." },
+    { t: "3D Printing & Mockup", d: "Full-size mockups, printed and assembled in the studio before tooling." },
+    { t: "Rendering", d: "KeyShot scenes for proposals and design reviews." },
+    { t: "AI-assisted Design", d: "Midjourney for direction; Claude and ChatGPT for research and specs." }
   ],
   skills: ["Rhino", "KeyShot", "Illustrator", "Photoshop", "Midjourney", "Claude", "ChatGPT", "Sketching"]
 };
@@ -28,17 +28,17 @@ window.PROJECTS = [
   {
     slug: "multi-lighting",
     theme: "light",
-    tagline: "One profile. Two lights.",
+    tagline: "One extrusion, cut to length.",
     title: "Multi Lighting",
     kr: "멀티라이팅 벽등 · 펜던트",
     category: "Wall & Pendant",
     year: "2026",
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team",
-    summary: "One extrusion, a whole family of lights. A wall light and a pendant built from the same aluminum body, hook-on painted wings, layered end caps and a translucent acrylic diffuser — designed so one die can cover many rooms.",
+    summary: "A wall light and a pendant cut from the same 70.4 × 27.6 mm aluminum extrusion. Wings, end caps and a diffuser clip on, and only the length changes, so one die covers the whole family.",
     body: [
-      "The family shares one 27.6 × 70.4 mm extrusion. Only the cut length changes, so the wall light and the pendant sit together in one space and in one production line.",
-      "All ten parts were engineered in Rhino, 3D-printed and test-fitted in FDM and TPU, then issued to the mockup vendor with a part-by-part spec sheet — size, quantity and finish for every piece."
+      "Every part was modeled in Rhino, then printed in FDM and TPU to test how the wings hook on and how the end caps sit.",
+      "The mockup vendor got one spec sheet for all ten parts: size, quantity and finish, a line each."
     ],
     chip: "multi-d1.webp",
     cover: "multi-01.webp",
@@ -50,17 +50,17 @@ window.PROJECTS = [
   {
     slug: "industrial-pendant",
     theme: "light",
-    tagline: "An architectural line, lit both ways.",
+    tagline: "A pendant that lights the ceiling too.",
     title: "Industrial Pendant",
     kr: "인더스트리얼 라인 펜던트 · Lumen Line",
     category: "Pendant Light",
     year: "2025",
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team — mockup project 02",
-    summary: "Lumen Line — a straight dining pendant with an architectural edge. A slim aluminum body lights the table and washes the ceiling at the same time, held by satin-plated end caps, flange and wire adjuster.",
+    summary: "Lumen Line, a straight dining pendant. A 55 × 70 mm aluminum body sends 21 W down to the table and 11 W up to the ceiling, finished with satin-plated end caps, flange and wire adjuster.",
     body: [
-      "The brief was a simple straight pendant that still reads as architecture in the room. The answer was a 55 × 70 mm body with light on both faces: 21 W down onto the table, 11 W of warm indirect light up to the ceiling.",
-      "The first version was white; the final one moved to satin-plated metal with a horizontal hairline and an engraved wordmark on the end caps, so the hardware carries the industrial character."
+      "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark.",
+      "The first version was white. The final one is satin-plated metal with a horizontal hairline, and the wordmark is engraved into the end cap."
     ],
     chip: "ind-04.webp",
     cover: "ind-01.webp",
@@ -75,17 +75,17 @@ window.PROJECTS = [
   {
     slug: "flos",
     theme: "light",
-    tagline: "Light, right to the edge.",
+    tagline: "A 45 mm ceiling light with a three‑tier clear rim.",
     title: "Raemian FLOS",
     kr: "래미안 플로스",
     category: "Ceiling Light",
     year: "2026",
     role: "Product Design · 3D Modeling · Rendering",
     client: "Raemian — design proposal",
-    summary: "A flush-mount main light for Raemian residences. Stacked tiers of clear PC wrap an edge-lit panel, so the outline glows like layered glass — a premium object on the ceiling, only 45 mm thin.",
+    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
     body: [
-      "FLOS started from one question: how can a flat ceiling light feel lighter than the ceiling it sits on? The answer was a layered, transparent rim that wraps a warm diffuser and turns its edge into a soft line of light.",
-      "The same rim and trim were developed into three sizes — living room, master bedroom and bedroom — and tested in room scenes to check how each one holds its space."
+      "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
+      "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
     ],
     chip: "flos-08.webp",
     cover: "flos-24.webp",
@@ -102,16 +102,16 @@ window.PROJECTS = [
     slug: "linear-desk",
     study: true,
     theme: "dark",
-    tagline: "A single line of light.",
+    tagline: "A table light without a head.",
     title: "Linear Table Light",
     kr: "리니어 테이블 조명",
     category: "Table Light",
     year: "2026",
     role: "Concept · 3D Modeling · Rendering",
     client: "Concept",
-    summary: "A single thin line of light for long tables — the bar bends into its legs in one stroke, and stands on discs or clamps to a desk.",
+    summary: "A light for long tables. The bar bends down into its own legs, so there is no lamp head between the people sitting across from each other. It stands on small discs or clamps to a desk.",
     body: [
-      "Designed to disappear into the table: the light source, arm and legs read as one continuous line, from a home desk to a long communal bar."
+      "The light source, the bar and the legs are one continuous line. I built it by hand in the studio to check its height and proportion on a real desk."
     ],
     chip: "linear-d1.webp",
     cover: "linear-11.webp",
@@ -124,16 +124,16 @@ window.PROJECTS = [
     slug: "clear-sconce",
     study: true,
     theme: "dark",
-    tagline: "Glass that carries light.",
+    tagline: "Two bent sheets of acrylic and a band of aluminum.",
     title: "Clear Wall Sconce",
     kr: "아크릴 벽등",
     category: "Wall Light",
     year: "2026",
     role: "Product Design · Rendering",
     client: "In-house",
-    summary: "A brushed aluminum band between two curled blades of clear acrylic — light runs through the blades, glows at their edges and washes the wall above and below.",
+    summary: "A wall light made of a brushed aluminum band and two heat-bent acrylic sheets. Light travels through the sheets and leaves at their curled edges, above and below the band.",
     body: [
-      "The acrylic is bent rather than framed, so each edge becomes a light guide. The metal body stays simple to let the glow on the wall do the work."
+      "The acrylic is bent instead of framed, so every edge works as a light guide. The band was left plain on purpose; what matters is the light on the wall."
     ],
     chip: "sconce-d1.webp",
     cover: "multi-03.webp",

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1127d">
-<link rel="stylesheet" href="project.css?v=1127d">
+<link rel="stylesheet" href="style.css?v=1130a">
+<link rel="stylesheet" href="project.css?v=1130a">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1127d"></script>
-<script src="details.js?v=1127d"></script>
-<script src="drawings.js?v=1127e"></script>
-<script src="vs.js?v=1127d"></script>
-<script src="kr.js?v=1127d"></script>
-<script src="common.js?v=1127d"></script>
+<script src="data.js?v=1130b"></script>
+<script src="details.js?v=1130a"></script>
+<script src="drawings.js?v=1130a"></script>
+<script src="vs.js?v=1130a"></script>
+<script src="kr.js?v=1130a"></script>
+<script src="common.js?v=1130a"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -106,9 +106,9 @@
 
   // 번호 챕터들 (나오는 순서대로 번호)
   const C = {
-    process: () => d && d.process && chap("Process", "From brief to final image", `<ol class="proc2">${d.process.map(([s, x, t], i) => { const [ks, kx] = kAt(K.process, i); return `
+    process: () => d && d.process && chap("Process", "", `<ol class="proc2">${d.process.map(([s, x, t], i) => { const [ks, kx] = kAt(K.process, i); return `
       <li><span class="n">${String.fromCharCode(65 + i)}</span><b>${esc(s)}${ks && ks !== s ? ` <i>${esc(ks)}</i>` : ""}</b><p>${esc(x)}</p>${kP(kx)}<span class="tool">${esc(t)}</span></li>`; }).join("")}</ol>`),
-    points: () => d && d.points && chap("Design points", "What the form has to do", `<ol class="pts2">${d.points.map(([t, x], i) => { const [kt, kx] = kAt(K.points, i); return `
+    points: () => d && d.points && chap("Design points", "", `<ol class="pts2">${d.points.map(([t, x], i) => { const [kt, kx] = kAt(K.points, i); return `
       <li><span class="n">${i + 1}.</span><h4>${esc(t)}</h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}<p>${esc(x)}</p>${kP(kx)}</li>`; }).join("")}</ol>`),
     dwg: () => d && d.figs && chap("Technical drawings", d.dwgSrc || "", `<div class="dw2"><div class="figs">${d.figs.map(([k, name, span], i) => `
       <figure style="--s:${span}">${drawing(p.slug, k)}<figcaption><b>Fig. ${pad(i + 1)}</b>${esc(name)}</figcaption></figure>`).join("")}</div></div>`, "", [(KU.chap["Technical drawings"] || [])[0], d.dwgSrcKr || ""]),
@@ -118,7 +118,7 @@
       const shots = d.real.rows.flatMap(([, fs]) => fs);
       const cls = d.real.studio ? "studio" : `n${Math.min(shots.length, 4)}`;
       const rt = d.real.chap || "Mockup & test";
-      return chap(rt, d.real.studio ? "Made by hand" : "Full size, lit", `<p class="intro2">${esc(d.real.lead)}</p>${K.lead ? `<p class="intro2 k">${esc(K.lead)}</p>` : ""}<div class="mock ${cls}">${shots.map(([f, en, kr]) => `
+      return chap(rt, d.real.studio ? "In the studio" : "Full size", `<p class="intro2">${esc(d.real.lead)}</p>${K.lead ? `<p class="intro2 k">${esc(K.lead)}</p>` : ""}<div class="mock ${cls}">${shots.map(([f, en, kr]) => `
         <figure>${img(f)}<figcaption><b>${d.real.studio ? "" : `${++rn}. `}${esc(en)}</b>${esc(kr || "")}</figcaption></figure>`).join("")}</div>`, "dark", [(KU.chap[rt] || [])[0], d.real.krk]);
     },
     cmf: () => d && d.cmf && chap(d.cmfTitle || "Color, material, finish", "", `<ul class="cmf2">${d.cmf.map(([n, x, bg], i) => { const [kn, kx] = kAt(K.cmf, i); return `

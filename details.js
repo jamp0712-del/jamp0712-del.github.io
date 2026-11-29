@@ -15,12 +15,21 @@ const SW = {
 
 window.DETAILS = {
   flos: {
-    brief: "Part of a lighting-differentiation proposal for Raemian residences. Main ceiling lights are the most visible fixture in a home, yet most are a flat white panel stuck to the ceiling — nothing that says premium.",
-    approach: "Layered glass. Stacked tiers of clear, ribbed PC wrap an edge-lit panel; each tier catches a little stray light, so the outline glows like stacked glass while the whole fixture stays 45 mm thin. The result reads as an object on the ceiling, not a box.",
+    brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel. I proposed a rim of stacked clear PC around an edge-lit panel, kept within 45 mm.",
+    approach: "Stacked clear tiers. Each tier of ribbed PC steps back from the one above and catches a little of the light leaking from the LED edge. The rim glows; the fixture stays 45 mm thick.",
     points: [
-      ["Layered-glass rim", "Three tiers of clear PC, each ribbed and stepped back from the one above. Light leaking from the LED edge is caught tier by tier and turned into a soft glowing outline."],
-      ["45 mm, every size", "Edge-lit LEDs feed a light guide, so the LEDs sit at the edge instead of behind the face. All three sizes keep the same 45 mm profile."],
-      ["One family, three rooms", "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for bedrooms — the same rim section and trim, so a whole home reads as one family."]
+      [
+        "Three clear tiers",
+        "Each tier is ribbed and set back from the one above. Light leaking from the LED edge is caught tier by tier, so the outline glows."
+      ],
+      [
+        "45 mm in every size",
+        "The LEDs sit at the edge of a light guide instead of behind the face, which keeps all three sizes at 45 mm."
+      ],
+      [
+        "Three rooms",
+        "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for bedrooms. Same rim, same trim."
+      ]
     ],
     dwgSrc: "Redrawn from the proposal · schematic · mm", dwgSrcKr: "제안서 치수로 다시 그린 개략도",
     figs: [
@@ -34,11 +43,15 @@ window.DETAILS = {
       ["Warm white", "Steel base, powder coat", "#f1efe8"]
     ],
     process: [
-      ["Research", "Raemian's current main lights and premium references — where a flush mount can feel luxurious.", "Midjourney · ChatGPT"],
-      ["Concept", "‘Layered glass’: stacked clear tiers that glow at the edge.", "Sketch · Midjourney"],
-      ["Modeling", "Rim section built once and swept around three plan sizes.", "Rhino"],
-      ["Engineering", "Edge-lit LED / light-guide stack inside a 45 mm height, steel base and bracket.", "Rhino"],
-      ["Proposal", "Room scenes and a size line-up for the Raemian design proposal.", "KeyShot · Photoshop"]
+      [
+        "Research",
+        "Main lights currently installed in Raemian apartments, and premium references.",
+        "Midjourney · ChatGPT"
+      ],
+      ["Concept", "Layered glass: clear tiers stacked around an edge-lit panel.", "Sketch · Midjourney"],
+      ["Modeling", "One rim section, applied to three plan sizes.", "Rhino"],
+      ["Engineering", "Edge-lit LED, light guide, steel base and bracket inside 45 mm.", "Rhino"],
+      ["Proposal", "Room scenes and a size line-up for the Raemian proposal.", "KeyShot · Photoshop"]
     ],
     specs: [
       ["Living room", "L 650 × W 450 × H 45 mm · LED 60 W"],
@@ -51,22 +64,37 @@ window.DETAILS = {
   },
 
   "clear-sconce": {
-    brief: "A wall light for corridors and bedside walls that should read as a small sculpture when off, and as a soft wash on the wall when on.",
-    approach: "Let the material carry the light. A brushed aluminum band holds two LED strips; clear acrylic blades above and below guide the light along their thickness, glow at their curled edges and spill onto the wall.",
+    brief: "A wall light for corridors and bedside walls. Switched off, it is a small piece on the wall; switched on, it lights the wall above and below.",
+    approach: "Light travels inside the acrylic. A brushed aluminum band holds the LEDs; the clear sheets above and below guide the light through their thickness and let it out at the curled edges.",
     points: [
-      ["Bent, not framed", "Each blade is heat-bent from a single sheet. No frame, no screws in view — only a clean, glowing edge."],
-      ["Up and down", "Light leaves the band upward and downward, so one fixture can frame a doorway or a bed."],
-      ["Quiet metal band", "A brushed aluminum band with a soft convex face holds both blades."]
+      ["Bent sheet", "Each acrylic sheet is heat-bent from one piece. No frame and no visible screws."],
+      [
+        "Light above and below",
+        "Light leaves the band in both directions, enough to frame a doorway or a bedhead."
+      ],
+      [
+        "Plain band",
+        "A brushed aluminum band with a slight curve holds both sheets. Nothing else is added to it."
+      ]
     ]
   },
 
   "multi-lighting": {
-    brief: "Auxiliary lights — wall, powder-room, step and corridor lights — are rarely upgraded in new apartments. Developing a separate light for every room means new extrusion and injection tools each time, and the investment never pays back.",
+    brief: "Auxiliary lights in new apartments (wall, powder-room, stair and corridor lights) are rarely upgraded. A separate product for each room means new extrusion and injection tools every time, and apartment volumes are too small to pay them back. So I designed the structure first: one extrusion that can be cut, dressed and lit in different ways.",
     approach: "One die, many products. A single aluminum extrusion is cut to length and combined with hook-on wings, end caps and a translucent diffuser; changing only the PCB and diffuser position turns it into a wall light, a pendant and more — cutting MOQ and cost while the family stays consistent.",
     points: [
-      ["One extrusion, a whole family", "The 70.4 × 27.6 mm body is shared. 230 mm makes the wall light, 1,000 mm makes the pendant — same die, same parts."],
-      ["Variable PCB and diffuser", "LED boards and the diffuser can sit on top, bottom or both, so one profile gives up-light, down-light or both ways."],
-      ["End caps that soften the line", "Layered end caps turn a straight extrusion into a soft, curved object and give the light its depth."]
+      [
+        "Shared body",
+        "The 70.4 × 27.6 mm extrusion is the same in every product. Cut at 230 mm it is a wall light; at 1,000 mm, a pendant."
+      ],
+      [
+        "Movable PCB and diffuser",
+        "The LED board and diffuser can sit at the top, the bottom or both, so the same section gives up-light, down-light or both."
+      ],
+      [
+        "Layered end caps",
+        "The end caps step in layers, which softens the cut end of a straight extrusion."
+      ]
     ],
     dwgSrc: "Redrawn from the spec sheet · schematic · mm", dwgSrcKr: "시방서 치수로 다시 그린 개략도",
     figs: [
@@ -79,12 +107,36 @@ window.DETAILS = {
       ["Translucent acrylic", "1.8t upper diffuser", SW.frost]
     ],
     process: [
-      ["OBLIQUE", "Jun 2026 — first direction: a multi-angle light, one extrusion with variable PCB and diffuser positions.", "Midjourney · Sketch"],
-      ["MONOFORM", "Jul 2026 — one extrusion plus shades and covers: a pendant, three wall lights and a ceiling light.", "Rhino · KeyShot"],
-      ["Engineering", "Final profile, 10 parts with tolerances and wall thickness, extrusion drawing, STEP / IGES.", "Rhino · DWG"],
-      ["Prototype", "FDM and TPU test prints to check the hook-on wings, end caps and assembly.", "3D printing"],
-      ["Spec sheet", "Sep 2026 — part-by-part sheet with size, quantity and finish for the mockup vendor.", "PowerPoint · Claude"],
-      ["Visualization", "Assembled pendant and wall-light renders for the team review.", "KeyShot · Photoshop"]
+      [
+        "OBLIQUE",
+        "June 2026. First direction: a multi-angle light on one extrusion, with the PCB and diffuser moved between positions.",
+        "Midjourney · Sketch"
+      ],
+      [
+        "MONOFORM",
+        "July 2026. The same extrusion with shades and covers: one pendant, three wall lights and a ceiling light.",
+        "Rhino · KeyShot"
+      ],
+      [
+        "Engineering",
+        "Final section. Ten parts with tolerances and wall thickness, the extrusion drawing, STEP and IGES files.",
+        "Rhino · DWG"
+      ],
+      [
+        "Prototype",
+        "FDM and TPU prints to test how the wings hook on, how the end caps sit and how it all assembles.",
+        "3D printing"
+      ],
+      [
+        "Spec sheet",
+        "September 2026. One sheet for the mockup vendor: size, quantity and finish for each part.",
+        "PowerPoint · Claude"
+      ],
+      [
+        "Visualization",
+        "Renders of the assembled pendant and wall light for the team review.",
+        "KeyShot · Photoshop"
+      ]
     ],
     specs: [
       ["Pendant", "L 1040 × W 50 × H 95 mm · 30 W (15 + 15)"],
@@ -110,12 +162,18 @@ window.DETAILS = {
   },
 
   "linear-desk": {
-    brief: "Long tables — a home desk, a communal bar — need even light along their whole length, without a lamp head standing between the people sitting across from each other.",
+    brief: "Long tables, a home desk or a shared bar, need light along their whole length. A lamp head in the middle gets in the way of the people sitting across from each other.",
     approach: "Reduce the lamp to a line. A slim bar turns down into its legs through one bend, so bar, joint and leg read as a single stroke; the same bar stands on discs along a bar table or clamps to a desk edge.",
     points: [
-      ["One continuous stroke", "The bar turns straight down into the leg — no visible joint, no lamp head, just a line of light."],
-      ["Light along the table", "The light runs the full length of the bar, so the whole table is lit evenly with nothing standing between the people across it."],
-      ["Stand or clamp", "On a long bar table it stands on small base discs; on a desk it clamps to the edge."]
+      ["No joint", "The bar turns straight down into the leg. There is no head and no visible joint."],
+      [
+        "Full-length light",
+        "Light runs the whole bar, so the table is lit end to end with nothing between the people across it."
+      ],
+      [
+        "Discs or a clamp",
+        "It stands on small base discs on a bar table and clamps to the edge of a desk."
+      ]
     ]
   },
 
@@ -166,40 +224,54 @@ window.DETAILS = {
 (() => {
   const X = {
     flos: {
-      kr: "래미안 조명 차별화 제안 중 거실·침실 메인등입니다. 집에서 가장 눈에 띄는 조명인데도 대부분 천장에 붙은 평평한 흰 판에 머뭅니다. 투명 PC를 계단처럼 겹친 테두리로 엣지 조명 패널을 감싸, 45mm 두께 안에서 테두리가 겹친 유리처럼 빛나게 했습니다.",
+      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 45mm 안에서 끝냈습니다.",
       q: ["How can a ceiling light", "feel lighter than the ceiling?"],
       qkr: "천장보다 가벼워 보이는 천장등",
-      dir: { label: "Design direction", t: "Layered Glass", kr: "겹겹이 쌓인 빛", img: "flos-07.webp" }
+      dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
     },
     "clear-sconce": {
-      kr: "복도와 침대 옆 벽을 위한 벽등입니다. 꺼져 있을 땐 작은 오브제, 켜지면 벽을 부드럽게 물들이는 빛이 됩니다. 알루미늄 밴드가 LED를 품고, 위아래로 휘어진 투명 아크릴이 빛을 두께 방향으로 끌고 가 가장자리에서 빛나게 합니다.",
-      q: ["Let the material", "carry the light."],
+      kr: "복도와 침대 옆 벽을 위한 벽등입니다. 꺼져 있을 땐 벽에 붙은 작은 물건이고, 켜지면 위아래로 벽을 비춥니다.",
+      q: ["No frame.", "Just a bent sheet."],
       qkr: "빛은 재료가 옮깁니다",
       dir: { label: "Design direction", t: "Bent, not framed", kr: "프레임 대신 구부린 아크릴", img: "multi-02.webp" }
     },
     "multi-lighting": {
-      kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등 같은 보조 조명은 거의 바뀌지 않습니다. 방마다 새 조명을 개발하면 압출·사출 금형을 매번 새로 만들어야 하고, 적은 물량으로는 비용을 회수하기 어렵기 때문입니다. 그래서 압출 하나로 제품군 전체를 만드는 구조를 설계했습니다. 길이만 바꿔 자르고 날개, 엔드캡, 확산판을 조합하면 벽등도 펜던트도 됩니다.",
+      kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 자르고, 덧붙이고, 빛의 방향을 바꿀 수 있는 압출 하나입니다.",
       q: ["One die.", "A whole family of light."],
       qkr: "금형 하나로, 조명 한 가족",
-      dir: { label: "Design direction", t: "One profile, many rooms", kr: "하나의 단면, 여러 개의 방", img: "multi-05.webp" },
+      dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-05.webp" },
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
-        lead: "Printed, assembled and hung on a display stand at full size — to check proportion, glare and the up-and-down light split before tooling.",
-        rows: [["pair", [["real-multi-stand.webp", "On the stand", "벽등과 펜던트를 스탠드에 함께 걸었습니다"], ["real-multi-wall.webp", "Up & down", "압출 하나에서 나오는 위아래 빛"]]]]
+        lead: "Printed, assembled and hung on a display stand at full size, to check proportion, glare and the split between up and down light before tooling.",
+        rows: [
+          [
+            "pair",
+            [
+              ["real-multi-stand.webp", "On the stand", "스탠드에 건 벽등과 펜던트"],
+              ["real-multi-wall.webp", "Up and down", "위아래로 나뉜 빛"]
+            ]
+          ]
+        ]
       }
     },
     "industrial-pendant": {
-      brief: "A free-topic lighting mockup for the product development team: a simple straight pendant that still brings an architectural accent into the dining space.",
-      approach: "Light both ways, metal at the ends. A 55 × 70 mm body carries a 21 W main light down onto the table and an 11 W warm indirect light up to the ceiling. The industrial character lives in the hardware — satin-plated end caps with a horizontal hairline and an engraved wordmark, a matching flange and a 300 mm wire adjuster.",
-      kr: "팀 자유 주제 목업 프로젝트입니다. 심플한 일자형 펜던트지만 공간에 건축적인 포인트가 되는 조명을 목표로 했습니다. 55×70mm 몸체 아래로 식탁을 비추는 주등 21W, 위로 천장을 감싸는 간접등 11W를 넣었습니다. 인더스트리얼한 인상은 하드웨어가 만듭니다. 가로 헤어라인 사틴 도금 엔드캡과 음각 워드마크, 같은 마감의 후렌지와 와이어 조절부입니다.",
+      brief: "A free-topic mockup for the product development team. The aim was a plain straight pendant that still gives a dining room an architectural line.",
+      approach: "Light both ways, metal at the ends. The body sends 21 W down and 11 W up. The industrial character sits in the hardware: satin-plated end caps with a horizontal hairline and an engraved wordmark, a matching flange and a 300 mm wire adjuster.",
+      kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
       q: ["A straight line,", "lit both ways."],
-      qkr: "위아래로 빛나는 하나의 선",
-      dir: { label: "Design direction", t: "Architectural line", kr: "공간에 선을 긋는 펜던트", img: "ind-03.webp" },
+      qkr: "식탁도 천장도 밝히는 펜던트",
+      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-03.webp" },
       points: [
-        ["Up and down", "21 W main light onto the table, 11 W warm indirect light onto the ceiling — one fixture lights the table and the room."],
-        ["Hardware as character", "End caps, flange and wire adjuster in satin plating with a horizontal hairline; the wordmark is engraved into the end cap."],
-        ["Hang it simply", "Three suspension layouts were compared — both ends, center, center with a new end cap — and the centered V-wire was selected."],
-        ["White to metal", "The first white version became satin silver, so the pendant reads as an object even when it is off."]
+        ["Both faces lit", "21 W down for the table, 11 W at 2700 K up for the ceiling."],
+        [
+          "Plated hardware",
+          "End caps, flange and wire adjuster share one satin plating with a horizontal hairline. The wordmark is engraved into the end cap."
+        ],
+        [
+          "Three ways to hang it",
+          "Both ends, center, and center with a new end cap. The third was chosen: a V-wire at the center."
+        ],
+        ["White, then metal", "The first version was white. The final one is satin silver."]
       ],
       figs: [["elev", "Front elevation · 1050 × 70", 12], ["endcap", "End cap · 70.4 × 54.6", 4], ["options", "Suspension options — center selected", 8]],
       asm: "exploded", dwgSrc: "Redrawn from the spec sheet · schematic · mm", dwgSrcKr: "시방서 치수로 다시 그린 개략도",
@@ -210,11 +282,23 @@ window.DETAILS = {
         ["Engraved mark", "Wordmark cut into the end cap", "#8e8e93"]
       ],
       process: [
-        ["Idea", "Straight pendant with an architectural accent; references and sketches.", "Oct 2025 · Midjourney"],
-        ["Concept", "Lumen Line — up and down light from one slim body.", "Nov 2025 · Rhino"],
+        [
+          "Idea",
+          "A straight pendant with an architectural accent. References and sketches.",
+          "Oct 2025 · Midjourney"
+        ],
+        ["Concept", "Lumen Line: light up and down from one slim body.", "Nov 2025 · Rhino"],
         ["Engineering", "Body, diffusers, PCBs, end caps and suspension modeled for the mockup.", "Rhino"],
-        ["Options", "Flange and wire layouts compared; center + new end cap selected.", "Rhino · KeyShot"],
-        ["Spec sheet", "Part-by-part spec to the vendor: sizes, satin plating, hairline direction.", "Dec 2025"],
+        [
+          "Options",
+          "Three flange and wire layouts compared. Center with a new end cap was selected.",
+          "Rhino · KeyShot"
+        ],
+        [
+          "Spec sheet",
+          "Sizes, satin plating and hairline direction for each part, sent to the vendor.",
+          "Dec 2025"
+        ],
         ["Mockup", "Full-size mockup assembled and lit on the display stand.", "Dec 2025"]
       ],
       parts: [
@@ -238,27 +322,32 @@ window.DETAILS = {
       ],
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
-        lead: "The full-size mockup, hung and lit on the display stand: satin end caps, the centered V-wire and the warm light on both faces.",
+        lead: "The full-size mockup, hung and lit on the display stand.",
         rows: [["pair", [["real-ind-warm.webp", "Lit", "쇼룸 스탠드에서 켠 목업"], ["real-ind-end.webp", "End cap", "사틴 엔드캡과 와이어"]]]]
       }
     },
     "linear-desk": {
-      kr: "긴 테이블을 위한 조명입니다. 집의 책상이든 여럿이 앉는 바 테이블이든, 마주 앉은 사람 사이에 조명 머리를 세우지 않고 길이 전체를 고르게 비춰야 합니다. 그래서 조명을 하나의 선으로 줄였습니다. 얇은 바가 부드러운 곡선 하나로 다리가 되어 바, 연결부, 다리가 한 획으로 읽힙니다.",
+      kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블은 길이 전체에 빛이 필요합니다. 가운데 선 조명 머리는 마주 앉은 사람 사이를 가로막습니다.",
       q: ["Reduce the lamp", "to a single line."],
-      qkr: "조명을 하나의 선으로",
+      qkr: "머리 없는 테이블 조명",
       dir: { label: "Design direction", t: "One stroke", kr: "한 획으로 이어지는 바와 다리", img: "linear-09.webp" },
       real: {
-        krk: "직접 만들고, 직접 켭니다", chap: "Hands on", studio: true,
-        lead: "No hand-off between drawing and object. Parts printed in the studio, aluminum cut, LEDs wired and the whole lamp assembled by hand — then judged with the light on.",
-        rows: [["full", [
-          ["real-linear-bench.webp", "In the workshop", "설계한 사람이 직접 조립합니다"],
-          ["real-linear-assemble.webp", "Hands on the part", "출력물이 맞는지 손으로 확인합니다"],
-          ["real-linear-wire.webp", "Wired by hand", "배선까지 직접 합니다"],
-          ["real-linear-check.webp", "Proportion check", "책상 위에서 높이와 비례를 봅니다"],
-          ["real-linear-joint.webp", "Detail", "다리와 바가 만나는 곡선"],
-          ["real-linear-corner2.webp", "Printed joint", "무광 화이트 출력 조인트"],
-          ["real-linear-corner.webp", "One stroke", "바와 다리를 잇는 한 획"]
-        ]]]
+        krk: "작업실에서 직접 조립", chap: "Hands on", studio: true,
+        lead: "I printed the parts, cut the aluminum, wired the LEDs and assembled the lamp by hand, then judged it with the light on.",
+        rows: [
+          [
+            "full",
+            [
+              ["real-linear-bench.webp", "Workbench", "작업대"],
+              ["real-linear-assemble.webp", "Fitting", "출력 부품 맞추기"],
+              ["real-linear-wire.webp", "Wiring", "배선"],
+              ["real-linear-check.webp", "Height check", "책상 위 높이와 비례 확인"],
+              ["real-linear-joint.webp", "Joint", "다리와 바의 연결부"],
+              ["real-linear-corner2.webp", "Printed joint", "무광 화이트 출력 조인트"],
+              ["real-linear-corner.webp", "Corner", "바와 다리가 꺾이는 모서리"]
+            ]
+          ]
+        ]
       }
     }
   };

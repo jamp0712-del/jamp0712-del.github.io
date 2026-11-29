@@ -31,16 +31,34 @@
   };
 
   const V = {
-    flos: { head: ["Let the edge", "carry the light."], a: ["Conventional panel", "A flat white panel stuck to the ceiling. The edge is dead; all the light goes straight down."], b: ["FLOS", "Clear PC tiers step around an edge-lit panel. Every tier catches a little stray light, so the outline glows like layered glass."], from: "Flat panel", to: "Layered edge",
+    flos: { head: ["Can a ceiling light", "look lighter than the ceiling?"], a: [
+      "Flat panel",
+      "A white panel fixed to the ceiling. The edge gives off nothing; all the light goes straight down."
+    ], b: [
+      "FLOS",
+      "Three tiers of clear PC step back around an edge-lit panel. Each tier catches some of the light, so the rim glows."
+    ], from: "Flat panel", to: "Layered edge",
       close: ["flos-d2.webp"] },
-    "multi-lighting": { head: ["Let one die", "make the whole family."], a: ["One light, one tool", "Every room needs its own light, and every light its own extrusion and injection tools. Small volumes never pay them back."], b: ["Multi Lighting", "One 27.6 × 70.4 mm extrusion is cut to length and combined with wings, end caps and a diffuser — a wall light and a pendant from the same die."], from: "Tool per product", to: "One die, many products",
+    "multi-lighting": { head: ["The family shares", "a single die."], a: [
+      "One light, one tool",
+      "Every room gets its own light, and every light its own extrusion and injection tools. Apartment volumes are too small to pay them back."
+    ], b: [
+      "Multi Lighting",
+      "One 27.6 × 70.4 mm extrusion, cut to length. Wings, end caps and a diffuser turn it into a wall light or a pendant."
+    ], from: "Tool per product", to: "One die, many products",
       close: ["multi-d1.webp"] },
-    "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A lamp head stands between the people across the table and lights only one spot."], b: ["Linear Table Light", "A slim bar bends into its legs in one stroke and spreads light evenly along the whole table."], from: "Point light", to: "Line of light",
+    "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A head stands between the people across the table and lights one spot."], b: ["Linear Table Light", "A thin bar runs the length of the table and turns down into its legs."], from: "Point light", to: "Line of light",
       close: ["linear-d1.webp", "linear-d2.webp"] },
-    "clear-sconce": { head: ["Let the material", "carry the light."], a: ["Shaded box", "A closed shade hides the source; the wall around it stays flat."], b: ["Clear Wall Sconce", "Two curled acrylic blades guide light through their thickness, glow at the edge and wash the wall above and below."], from: "Shade", to: "Light guide",
+    "clear-sconce": { head: ["No frame.", "Just a bent sheet."], a: ["Shaded box", "A closed shade hides the source. The wall around it stays flat."], b: [
+      "Clear Wall Sconce",
+      "Two bent acrylic sheets carry light through their thickness and let it out at the edges, onto the wall above and below."
+    ], from: "Shade", to: "Light guide",
       close: ["sconce-d1.webp", "sconce-d2.webp"] }
   };
-  V["industrial-pendant"] = { head: ["Light the table", "and the ceiling."], a: ["Plain linear pendant", "A bar that lights only the table. The ceiling above goes dark and the room feels lower."], b: ["Lumen Line", "21 W down onto the table, 11 W warm indirect light up to the ceiling, finished with satin-plated metal hardware."], from: "Down only", to: "Up + down",
+  V["industrial-pendant"] = { head: ["Down to the table,", "up to the ceiling."], a: [
+    "Plain linear pendant",
+    "Light goes down onto the table only. The ceiling above stays dark and the room feels lower."
+  ], b: ["Lumen Line", "21 W down onto the table, 11 W of warm light up to the ceiling."], from: "Down only", to: "Up + down",
     close: ["multi-d2.webp"] };
   G["industrial-pendant"] = [
     S(`${ceil}<line x1="180" y1="40" x2="180" y2="96" class="t"/><rect x="90" y="96" width="180" height="12" class="k f"/>${rays(100, 260, 114, 7, 56)}<text x="180" y="200" class="tx1">ceiling left in the dark</text>`),

@@ -49,7 +49,7 @@ window.DETAILS = {
       ["Modeling", "One rim section, applied to three plan sizes.", ""],
       ["Rendering", "Room scenes and a size line-up for the Raemian proposal.", ""],
       ["Engineering", "Parts and structure to fit inside the 45 mm height.", ""],
-      ["Mockup", "Being built now.", ""]
+      ["Mockup", "500 × 50 mockup, in design.", ""]
     ],
     specs: [
       ["Living room", "L 650 × W 450 × H 45 mm · LED 60 W"],
@@ -348,11 +348,71 @@ window.DETAILS = {
       }
     }
   };
+
+  // FLOS 500 목업 설계 (진행 중). 출처: 목업 제안 발표 자료(2026.11.25), 설계 기록 v44~v78h, Rhino v78h 모델 단면
+  X.flos.mock = {
+    label: ["500 × 50", "Nov 2026", "In progress"],
+    head: ["Height over size.", "The mockup is 500 × 50."],
+    intro: ["The original plan was 650 × 650 × 45. For the mockup I proposed 500 × 500 × 50. The size can still change after the mockup; the 50 mm height stays, even at 650.",
+            "원래 검토안은 650 × 650 × 45였습니다. 목업은 500 × 500 × 50으로 제안했습니다. 크기는 목업 결과를 보고 다시 정해도 되지만, 650으로 가더라도 높이 50은 지킵니다."],
+    render: ["flos500-render.webp", "Proportion render, 500 × 50", "비율 확인용 렌더"],
+    why: [
+      ["Proven parts", "검증된 부품", "The LED bar, indirect PCB, light-guide stack, fixings and mounting plate come from a proven 520 mm fixture. What is new: the clear skin, a one-piece front diffuser and the height.", "LED바, 간접 PCB, 도광판 적층, 결착, 금구는 검증된 520mm 조명의 부품을 그대로 씁니다. 새로 만든 것은 투명 외피, 한 장짜리 앞 확산판, 그리고 높이입니다."],
+      ["Light to the rim", "테두리까지 고른 빛", "At 46 mm the diffuser sat right under the support lip, and the lip's shadow showed as a dark band at the rim. At 50 the diffuser drops 2.5 mm and light reaches under the lip from both sides.", "높이 46에서는 확산판이 받침 턱 바로 아래에 붙어, 턱 그림자가 테두리에 어두운 띠로 비쳤습니다. 50으로 올리자 확산판이 2.5mm 내려가고, 양쪽 빛이 턱 아래로 돌아 들어옵니다."],
+      ["Proportion", "비율", "650 × 45 is about 1 : 14 and looks like a flat panel. 500 × 50 is 1 : 10, enough depth for the rounded rim and the clear layers to show.", "650 × 45는 약 1 : 14로 넓고 납작한 판처럼 보입니다. 500 × 50은 1 : 10이라 둥근 테두리와 투명 레이어가 드러날 만큼 두께가 생깁니다."]
+    ],
+    figs: [
+      ["flos500-proportion.svg", "Same scale: original plan and mockup", "같은 축척으로 본 원래 안과 목업"],
+      ["flos500-light.svg", "Height 46 → 50: the dark band under the lip, 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 어두운 띠가 10 %에서 평균 57 %로 (2D 단면 계산)"]
+    ],
+    section: {
+      img: "flos500-section.svg",
+      cap: ["Section through the rim, from the v78h model", "v78h 모델에서 자른 테두리 단면"],
+      parts: [
+        ["Clear skin, outer serration", "투명 외피, 바깥 세리에이션"],
+        ["Decorative band, engraved", "장식 밴드, 각인"],
+        ["Front diffuser 2.0t, one piece", "앞 확산판 2.0t, 한 장"],
+        ["Light-guide stack", "도광판 적층"],
+        ["LED bar", "메인 PCB (LED바)"],
+        ["Indirect LED PCB, 15 wide", "간접 PCB, 폭 15"],
+        ["Body", "몸체"],
+        ["Stack clamp", "적층 체결"]
+      ]
+    },
+    serration: {
+      img: "flos500-serration.svg",
+      t: ["Serration from arcs and lines", "원호와 직선으로 만든 세리에이션"],
+      en: "23 ribs at a 2.5 mm pitch on the outside of the skin. Each rib is two arcs and two lines, crest R0.8 and trough R0.35, tangent at every joint. The depth is 0.8 at the bottom and eases to 0.15 up the side, so the skin still leaves the mold with no undercut. The section went from about 1,350 control points to 265.",
+      kr: "투명 외피 바깥에 2.5mm 간격으로 리브 23줄을 넣었습니다. 리브 하나는 원호 두 개와 직선 두 개이고, 꼭대기 R0.8과 골 R0.35가 접선으로 이어집니다. 깊이는 바닥 0.8에서 옆면으로 갈수록 0.15까지 줄어, 언더컷 없이 금형에서 빠집니다. 단면 제어점은 약 1,350개에서 265개로 줄었습니다."
+    },
+    log: {
+      t: ["40 versions in 13 days", "13일 동안 40개 버전"],
+      rows: [
+        ["11.18", "v44–46", "Proven 520 structure resized to 500 □", "검증된 520 구조를 500□로 옮김"],
+        ["11.18", "v47–53", "FLOS round section on that structure; top ring fixing", "그 구조 위에 FLOS 둥근 단면, 상부 링 체결 검토"],
+        ["11.19", "v54–61", "Surfaces cleaned, every part a closed solid · first final", "면 정리, 모든 부품 닫힌 솔리드 · 1차 최종"],
+        ["11.19", "v63–66", "Diffuser liner tests; files for a 1/4 corner light mockup", "확산 라이너 비교, 1/4 코너 빛 확인 목업 파일"],
+        ["11.20", "v67–69", "Rebuilt from my own section sketch; corner hooks", "직접 그린 단면으로 다시 설계, 코너 후크"],
+        ["11.23", "v70–73", "Thinner rim, depth 14.5 → 11.6 · second final", "테두리 얇게, 깊이 14.5 → 11.6 · 2차 최종"],
+        ["11.24", "v74–75", "Frameless, one-piece front diffuser; height 46 → 50 · third final", "프레임리스, 앞 확산판 한 장, 높이 46 → 50 · 3차 최종"],
+        ["11.25", "v76–77", "Diffuser step and R3 clear lip from my sketch · fourth final, presented", "직접 그린 단면으로 확산판 단차와 R3 투명 턱 · 4차 최종, 발표"],
+        ["11.26", "v78–78e", "Outer serration, rebuilt as arcs and lines · fifth final", "바깥 세리에이션, 원호와 직선으로 다시 그림 · 5차 최종"],
+        ["11.30", "v78f–78h", "Tight spots in assembly: hooks, 0.15 corner gap, window 33", "조립이 뻑뻑한 곳 정리: 후크, 모서리 틈 0.15, 창 폭 33"]
+      ],
+      note: ["Each version was checked in the model: closed solids, no overlap between parts, 22 assembly steps.", "버전마다 모델에서 확인했습니다. 닫힌 솔리드, 부품끼리 겹침 0, 조립 22단계."]
+    },
+    next: [
+      ["Mockup", "목업 제작", "500 × 50, built on the fourth-final model and the proven parts.", "4차 최종 모델과 검증된 부품으로 500 × 50 제작", true],
+      ["Lighting review", "점등 검토", "Rim shading, diffuser sag, the clear lip line.", "테두리 음영, 확산판 처짐, 투명 턱 라인"],
+      ["Spec", "사양 확정", "Size decided from the mockup; height 50 stays.", "목업 결과로 크기 결정, 높이 50 유지"],
+      ["Production design", "양산 설계", "Mold and cost review, production spec.", "금형·원가 검토 후 양산 사양 정리"]
+    ]
+  };
   // 섹션 순서: 케이스 스터디는 가장 강한 근거부터, 스터디는 짧게
   const ORDER = {
     "multi-lighting": ["story", "vs", "points", "asm", "real", "process", "gal", "close", "dwg", "cmf", "specs"],
     "industrial-pendant": ["story", "vs", "dir", "points", "dwg", "real", "gal", "close", "asm", "process", "cmf", "specs"],
-    flos: ["story", "vs", "dir", "gal", "close", "points", "dwg", "cmf", "process", "specs"],
+    flos: ["story", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
     "linear-desk": ["story", "vs", "gal", "close", "real", "points"],
     "clear-sconce": ["story", "vs", "gal", "close", "points"]
   };

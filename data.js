@@ -21,7 +21,16 @@ window.SITE = {
     { t: "Rendering", d: "KeyShot scenes for proposals and design reviews." },
     { t: "AI-assisted Design", d: "Midjourney for direction; Claude and ChatGPT for research and specs." }
   ],
-  skills: ["Rhino", "KeyShot", "Illustrator", "Photoshop", "Midjourney", "Claude", "ChatGPT", "Sketching"]
+  skills: ["Rhino", "KeyShot", "SketchUp", "AutoCAD", "Inventor", "Illustrator", "Photoshop", "3D Printing", "Midjourney", "Claude", "ChatGPT", "Sketching"],
+  // 경력 (Info 섹션). 회사·클라이언트 이름은 쓰지 않음. 근거: 포/이력서/
+  experience: [
+    { y: "2021 — Now", t: "Lighting manufacturer, Seoul", r: "Product Development Team",
+      d: "Residential lighting for housing developers, consumer lights and lighting controls. Eight to ten new products a year, from research through tooling, certification and packaging to mass production. I brought 3D printing into the team, ran a control remote to 220 injection-molded units and took a smart-home IoT module to a registered design." },
+    { y: "2019 — 2021", t: "Freelance", r: "Product Designer",
+      d: "Shoe dryers, insoles, lighting, car fragrance diffusers and masks, each from concept and CAD to a printed mockup. Product-page renders for a consumer electronics brand." },
+    { y: "2012 — 2019", t: "Dankook University", r: "Fashion & Industrial Design", d: "" }
+  ],
+  cv: "cv/hojun-yu-cv.pdf"
 };
 
 window.PROJECTS = [
@@ -83,7 +92,7 @@ window.PROJECTS = [
     role: "Product Design · 3D Modeling · Rendering",
     client: "Raemian — design proposal",
     summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
-    outcome: ["Status", "In progress. The proposal is ongoing and the mockup is being built."],
+    outcome: ["Status", "In progress. The proposal moved to a 500 × 50 mockup, which is in design now."],
     body: [
       "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
       "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."

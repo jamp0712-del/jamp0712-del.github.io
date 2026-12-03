@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1130c">
-<link rel="stylesheet" href="project.css?v=1130c">
+<link rel="stylesheet" href="style.css?v=1203a">
+<link rel="stylesheet" href="project.css?v=1203a">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1130c"></script>
-<script src="details.js?v=1130c"></script>
-<script src="drawings.js?v=1130c"></script>
-<script src="vs.js?v=1130c"></script>
-<script src="kr.js?v=1130c"></script>
-<script src="common.js?v=1130c"></script>
+<script src="data.js?v=1203a"></script>
+<script src="details.js?v=1203a"></script>
+<script src="drawings.js?v=1203a"></script>
+<script src="vs.js?v=1203a"></script>
+<script src="kr.js?v=1203a"></script>
+<script src="common.js?v=1203a"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -104,6 +104,33 @@
   const notes = p.body.map((t, i) => `<p class="note2 rv"><i>✳</i><span>${esc(t)}${(K.body || [])[i] ? `<span class="k">${esc(K.body[i])}</span>` : ""}</span></p>`);
   O.gal = `<section class="wrap" id="gal">${lab(`(Images) <i>${KU.gal}</i>`, `${pad(gal.length)} views`, "", "")}</section><section class="wrap flush">${more.map((r, i) => stack([r]) + (i % 2 === 1 && notes.length ? notes.shift() : "")).join("")}</section>${notes.length ? `<section class="wrap">${notes.join("")}</section>` : ""}`;
   O.close = !(v && v.close.length) ? "" : `<section class="wrap flush close">${v.close.map(f => img(f)).join("")}</section>`;
+
+  // 목업 설계 (FLOS 500): 실제 모델 단면과 설계 기록
+  const M = d && d.mock;
+  const two = (en, kr) => `<p>${esc(en)}</p>${kr ? `<p class="kr">${esc(kr)}</p>` : ""}`;
+  O.mock = !M ? "" : `
+    <section class="wrap mk" id="mock">
+      ${lab(`(Mockup design) <i>${KU.mock || ""}</i>`, ...M.label.map(esc))}
+      <h2 class="mk-h rv">${esc(M.head[0])} <span>${esc(M.head[1])}</span></h2>
+      <div class="cols rv">${two(...M.intro)}</div>
+      <figure class="mk-render rv">${img(M.render[0])}<figcaption>${esc(M.render[1])}<i>${esc(M.render[2])}</i></figcaption></figure>
+      <ol class="mk-why rv">${M.why.map(([t, kt, x, kx], i) => `<li><span class="n">${pad(i + 1)}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
+      ${M.figs.map(([f, en, kr]) => `<figure class="mk-fig rv"><div class="ph no-lb"><img src="img/${f}" alt="${esc(en)}" loading="lazy"></div><figcaption>${esc(en)}<i>${esc(kr)}</i></figcaption></figure>`).join("")}
+      <div class="mk-sec rv">
+        <figure><div class="ph no-lb"><img src="img/${M.section.img}" alt="${esc(M.section.cap[0])}" loading="lazy"></div><figcaption>${esc(M.section.cap[0])}<i>${esc(M.section.cap[1])}</i></figcaption></figure>
+        <ol>${M.section.parts.map(([en, kr], i) => `<li><span>${i + 1}</span><b>${esc(en)}</b><em>${esc(kr)}</em></li>`).join("")}</ol>
+      </div>
+      <div class="mk-ser rv">
+        <div class="tx"><h4>${esc(M.serration.t[0])}</h4><span class="hk">${esc(M.serration.t[1])}</span>${two(M.serration.en, M.serration.kr)}</div>
+        <div class="ph no-lb"><img src="img/${M.serration.img}" alt="${esc(M.serration.t[0])}" loading="lazy"></div>
+      </div>
+      <div class="mk-log rv">
+        <h4>${esc(M.log.t[0])} <span>${esc(M.log.t[1])}</span></h4>
+        <ol>${M.log.rows.map(([dt, ver, en, kr]) => `<li><span class="dt">${esc(dt)}</span><span class="ver">${esc(ver)}</span><b>${esc(en)}</b><em>${esc(kr)}</em></li>`).join("")}</ol>
+        <p class="mk-note">${esc(M.log.note[0])}<i>${esc(M.log.note[1])}</i></p>
+      </div>
+      <ol class="mk-next rv">${M.next.map(([t, kt, x, kx, now], i) => `<li class="${now ? "now" : ""}"><span class="n">${now ? "Now" : pad(i + 1)}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
+    </section>`;
 
   // 번호 챕터들 (나오는 순서대로 번호)
   const C = {

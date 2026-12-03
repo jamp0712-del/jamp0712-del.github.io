@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hojun Yu — Industrial Designer</title>
 <meta name="description" content="Hojun Yu — industrial designer in Seoul. Product design, 3D engineering, 3D printing and rendering.">
-<link rel="stylesheet" href="style.css?v=1130c">
-<link rel="stylesheet" href="project.css?v=1130c">
+<link rel="stylesheet" href="style.css?v=1203a">
+<link rel="stylesheet" href="project.css?v=1203a">
 </head>
 <body class="pp home">
 <main id="app"></main>
-<script src="data.js?v=1130c"></script>
-<script src="kr.js?v=1130c"></script>
-<script src="common.js?v=1130c"></script>
+<script src="data.js?v=1203a"></script>
+<script src="kr.js?v=1203a"></script>
+<script src="common.js?v=1203a"></script>
 <script>
   const S = SITE, KS = (window.KR || {}).site || {}, KRP = window.KR || {};
   const card = (p, i, big) => `
@@ -74,6 +74,11 @@
         <header><span class="no">02</span><div><h3>Tools <i>${esc(KS.toolT || "")}</i></h3><span class="sub">Daily kit</span><span class="sk">${esc(KS.toolSub || "")}</span></div></header>
         <ul class="chips">${S.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       </section>
+      <section class="chap rv" id="experience">
+        <header><span class="no">03</span><div><h3>Experience <i>${esc(KS.expT || "")}</i></h3><span class="sub">Where I've worked</span><span class="sk">${esc(KS.expSub || "")}</span></div></header>
+        <ol class="exp">${S.experience.map((e, i) => { const [kt, kx] = (KS.exp || [])[i] || []; return `<li><span class="y">${esc(e.y)}</span><div><h4>${esc(e.t)}<small>${esc(e.r)}</small></h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}${e.d ? `<p>${esc(e.d)}</p>` : ""}${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div></li>`; }).join("")}</ol>
+        <a class="cv" href="${esc(S.cv)}" target="_blank" rel="noopener">Download CV <i>PDF</i> →</a>
+      </section>
     </div>
 
     <section class="wrap contact2 rv">
@@ -81,6 +86,7 @@
       <h2>Let's make <span>the next product.</span></h2>
       <p class="h-kr">${esc(KS.contact || "")}</p>
       <a class="mail" href="mailto:${esc(S.email)}">${esc(S.email)} →</a>
+      <a class="mail cv2" href="${esc(S.cv)}" target="_blank" rel="noopener">CV (PDF) →</a>
     </section>
 
     <footer class="ft"><span>© ${new Date().getFullYear()} ${esc(cap(S.name))}</span><a class="ul" href="#">Back to top</a></footer>`;

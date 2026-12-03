@@ -23,14 +23,20 @@ window.SITE = {
   ],
   skills: ["Rhino", "KeyShot", "SketchUp", "AutoCAD", "Inventor", "Illustrator", "Photoshop", "3D Printing", "Midjourney", "Claude", "ChatGPT", "Sketching"],
   // 경력 (Info 섹션). 회사·클라이언트 이름은 쓰지 않음. 근거: 포/이력서/
-  experience: [
-    { y: "2021 — Now", t: "Lighting manufacturer, Seoul", r: "Product Development Team",
-      d: "Residential lighting for housing developers, consumer lights and lighting controls. Eight to ten new products a year, from research through tooling, certification and packaging to mass production. I brought 3D printing into the team, ran a control remote to 220 injection-molded units and took a smart-home IoT module to a registered design." },
-    { y: "2019 — 2021", t: "Freelance", r: "Product Designer",
-      d: "Shoe dryers, insoles, lighting, car fragrance diffusers and masks, each from concept and CAD to a printed mockup. Product-page renders for a consumer electronics brand." },
-    { y: "2012 — 2019", t: "Dankook University", r: "Fashion & Industrial Design", d: "" }
+  // 경력 숫자 (Info 03 상단). 근거: 이력서 통합본·주간업무보고
+  stats: [
+    { n: "6", u: "yrs", t: "In lighting product development" },
+    { n: "8–10", u: "/yr", t: "New products taken to production" },
+    { n: "220", u: "units", t: "Control remotes, injection-molded" }
   ],
-  cv: "cv/hojun-yu-cv.pdf"
+  // from/to: 연도(소수=월). to가 없으면 현재. k: 타임라인 바 라벨
+  experience: [
+    { y0: "2021", from: 2021.0, to: null, k: "Lighting", t: "Lighting manufacturer, Seoul", r: "Product Development Team",
+      d: "Residential lighting for housing developers, consumer lights and lighting controls. Eight to ten new products a year, from research through tooling, certification and packaging to mass production. I brought 3D printing into the team, ran a control remote to 220 injection-molded units and took a smart-home IoT module to a registered design." },
+    { y0: "2019", y1: "2021", from: 2019.58, to: 2021.0, k: "Freelance", t: "Freelance", r: "Product Designer",
+      d: "Shoe dryers, insoles, lighting, car fragrance diffusers and masks, each from concept and CAD to a printed mockup. Product-page renders for a consumer electronics brand." },
+    { y0: "2012", y1: "2019", from: 2012.17, to: 2019.58, k: "Study", t: "Dankook University", r: "Fashion & Industrial Design", d: "" }
+  ]
 };
 
 window.PROJECTS = [

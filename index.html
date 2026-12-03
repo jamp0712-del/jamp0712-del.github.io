@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hojun Yu — Industrial Designer</title>
 <meta name="description" content="Hojun Yu — industrial designer in Seoul. Product design, 3D engineering, 3D printing and rendering.">
-<link rel="stylesheet" href="style.css?v=1203a">
-<link rel="stylesheet" href="project.css?v=1203a">
+<link rel="stylesheet" href="style.css?v=1204a">
+<link rel="stylesheet" href="project.css?v=1204a">
 </head>
 <body class="pp home">
 <main id="app"></main>
-<script src="data.js?v=1203a"></script>
-<script src="kr.js?v=1203a"></script>
-<script src="common.js?v=1203a"></script>
+<script src="data.js?v=1204a"></script>
+<script src="kr.js?v=1204a"></script>
+<script src="common.js?v=1204a"></script>
 <script>
   const S = SITE, KS = (window.KR || {}).site || {}, KRP = window.KR || {};
   const card = (p, i, big) => `
@@ -29,6 +29,15 @@
   const pairs = (list, off) => { let h = ""; for (let i = 0; i < list.length; i += 2) h += `<div class="pair">${list.slice(i, i + 2).map((p, k) => card(p, off + i + k)).join("")}</div>`; return h; };
   // 케이스 스터디: 1장 크게, 그다음 2장씩 / 스터디: 2장씩
   const work = card(CS[0], 0, true) + pairs(CS.slice(1), 1);
+  // 경력 타임라인 바: 2012년부터 오늘까지 비율대로
+  const xpLine = () => {
+    const d = new Date(), NOW = d.getFullYear() + d.getMonth() / 12, A = 2012, span = NOW - A;
+    const at = y => ((y - A) / span * 100).toFixed(2) + "%";
+    const segs = [...S.experience].reverse().map((e, i) => { const to = e.to == null ? NOW : e.to, w = (to - e.from) / span * 100;
+      return `<span class="seg${e.to == null ? " now" : ""}${w < 15 ? " short" : ""}" style="left:${at(e.from)};width:${w.toFixed(2)}%;--d:${i * 0.18}s"><em>${esc(e.k)}</em></span>`; }).join("");
+    const ticks = [2012, 2019, 2021].map(y => `<i style="left:${at(y)}">${y}</i>`).join("") + `<i class="end" style="left:100%">Now</i>`;
+    return `<div class="xp-line" aria-hidden="true"><div class="bar">${segs}<b class="dot"></b></div><div class="ticks">${ticks}</div></div>`;
+  };
   const studies = pairs(ST, CS.length);
 
   app.innerHTML = `
@@ -74,10 +83,11 @@
         <header><span class="no">02</span><div><h3>Tools <i>${esc(KS.toolT || "")}</i></h3><span class="sub">Daily kit</span><span class="sk">${esc(KS.toolSub || "")}</span></div></header>
         <ul class="chips">${S.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       </section>
-      <section class="chap rv" id="experience">
+      <section class="chap dark xp rv" id="experience">
         <header><span class="no">03</span><div><h3>Experience <i>${esc(KS.expT || "")}</i></h3><span class="sub">Where I've worked</span><span class="sk">${esc(KS.expSub || "")}</span></div></header>
-        <ol class="exp">${S.experience.map((e, i) => { const [kt, kx] = (KS.exp || [])[i] || []; return `<li><span class="y">${esc(e.y)}</span><div><h4>${esc(e.t)}<small>${esc(e.r)}</small></h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}${e.d ? `<p>${esc(e.d)}</p>` : ""}${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div></li>`; }).join("")}</ol>
-        <a class="cv" href="${esc(S.cv)}" target="_blank" rel="noopener">Download CV <i>PDF</i> →</a>
+        <div class="xp-stats">${S.stats.map(s => `<div><b>${esc(s.n)}<sup>${esc(s.u || "")}</sup></b><span>${esc(s.t)}</span></div>`).join("")}</div>
+        ${xpLine()}
+        <ol class="xp-list">${S.experience.map((e, i) => { const [kt, kx] = (KS.exp || [])[i] || []; const now = e.to == null; return `<li class="${now ? "now" : ""}"><span class="yr">${esc(e.y0)}<i>${now ? "— Now" : "— " + esc(e.y1)}</i></span><div><h4>${esc(e.t)}<small>${esc(e.r)}</small></h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}${e.d ? `<p>${esc(e.d)}</p>` : ""}${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div></li>`; }).join("")}</ol>
       </section>
     </div>
 
@@ -86,7 +96,6 @@
       <h2>Let's make <span>the next product.</span></h2>
       <p class="h-kr">${esc(KS.contact || "")}</p>
       <a class="mail" href="mailto:${esc(S.email)}">${esc(S.email)} →</a>
-      <a class="mail cv2" href="${esc(S.cv)}" target="_blank" rel="noopener">CV (PDF) →</a>
     </section>
 
     <footer class="ft"><span>© ${new Date().getFullYear()} ${esc(cap(S.name))}</span><a class="ul" href="#">Back to top</a></footer>`;

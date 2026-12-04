@@ -59,6 +59,21 @@ window.DETAILS = {
       ["Mounting", "Surface (flush) ceiling mount"],
       ["Light", "Edge-lit LED, light guide + opal diffuser"]
     ],
+    // 제안 맥락: 래미안 라이팅 컬렉션 북 v11 (2026.11, E:5 래미안 유상옵션 아이디어). 다른 제품은 팀 작업이라 이미지·이름 없이 구성만.
+    line: {
+      label: ["Raemian upgrade options", "31 lights", "3 tiers"],
+      head: ["31 lights, three tiers.", "FLOS is the part I designed."],
+      intro: [
+        "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers. Each tier is set apart by one thing: form, material or experience. FLOS is a main light in the middle tier, where the upgrade is material and finish.",
+        "래미안 아파트 유상옵션으로 조명 31개를 세 단계로 나눠 제안했습니다. 단계마다 차이를 내는 기준이 다릅니다. 형태, 소재, 경험입니다. 제가 디자인한 FLOS는 소재와 마감으로 차이를 내는 가운데 단계, Luxury의 메인등입니다."
+      ],
+      stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["45", "mm", "FLOS, in every size"]],
+      tiers: [
+        ["Basic", "슬림 · 베젤리스", "Form with less to it. Main lights for the living room, master bedroom and bedrooms.", "덜어낼수록 선명해지는 형태입니다. 거실, 안방, 침실 메인등."],
+        ["Luxury", "소재와 마감", "Material and finish you notice up close. Living room and bedroom main lights, dining downlights.", "가까이서 알아보는 소재와 마감입니다. 거실·침실 메인등과 다이닝 매입등. FLOS가 이 단계에 들어갑니다.", true],
+        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium unit types.", "공간을 쓰는 방식까지 설계합니다. 거실 특화, 프리미엄 평형."]
+      ]
+    },
   },
 
   "clear-sconce": {
@@ -412,7 +427,7 @@ window.DETAILS = {
   const ORDER = {
     "multi-lighting": ["story", "vs", "points", "asm", "real", "process", "gal", "close", "dwg", "cmf", "specs"],
     "industrial-pendant": ["story", "vs", "dir", "points", "dwg", "real", "gal", "close", "asm", "process", "cmf", "specs"],
-    flos: ["story", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
+    flos: ["story", "line", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
     "linear-desk": ["story", "vs", "gal", "close", "real", "points"],
     "clear-sconce": ["story", "vs", "gal", "close", "points"]
   };

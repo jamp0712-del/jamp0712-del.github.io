@@ -49,7 +49,7 @@ window.PROJECTS = [
     category: "Ceiling Light",
     year: "2026",
     role: "Product Design · 3D Modeling · Rendering",
-    client: "Raemian — design proposal",
+    client: "Raemian — upgrade-option proposal",
     summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
     outcome: ["Status", "In progress. The proposal moved to a 500 × 50 mockup, which is in design now."],
     body: [

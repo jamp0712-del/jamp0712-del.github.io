@@ -28,7 +28,7 @@ window.KR = {
 
   // 섹션 · 챕터 이름
   ui: {
-    story: "개요", vs: "문제와 생각", dir: "방향", gal: "이미지", mock: "목업 설계",
+    story: "개요", vs: "문제와 생각", dir: "방향", gal: "이미지", mock: "목업 설계", line: "제안",
     Outcome: "결과", Status: "현황",
     chap: {
       "Process": ["과정", ""],

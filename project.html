@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1204b">
-<link rel="stylesheet" href="project.css?v=1204b">
+<link rel="stylesheet" href="style.css?v=1204c">
+<link rel="stylesheet" href="project.css?v=1204c">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1204b"></script>
-<script src="details.js?v=1204b"></script>
-<script src="drawings.js?v=1204b"></script>
-<script src="vs.js?v=1204b"></script>
-<script src="kr.js?v=1204b"></script>
-<script src="common.js?v=1204b"></script>
+<script src="data.js?v=1204c"></script>
+<script src="details.js?v=1204c"></script>
+<script src="drawings.js?v=1204c"></script>
+<script src="vs.js?v=1204c"></script>
+<script src="kr.js?v=1204c"></script>
+<script src="common.js?v=1204c"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -130,6 +130,17 @@
         <p class="mk-note">${esc(M.log.note[0])}<i>${esc(M.log.note[1])}</i></p>
       </div>
       <ol class="mk-next rv">${M.next.map(([t, kt, x, kx, now], i) => `<li class="${now ? "now" : ""}"><span class="n">${now ? "Now" : pad(i + 1)}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
+    </section>`;
+
+  // 제안 맥락 (FLOS): 유상옵션 컬렉션의 세 단계와 FLOS의 자리
+  const L = d && d.line;
+  O.line = !L ? "" : `
+    <section class="wrap mk ln" id="line">
+      ${lab(`(Proposal) <i>${KU.line || ""}</i>`, ...L.label.map(esc))}
+      <h2 class="mk-h rv">${esc(L.head[0])} <span>${esc(L.head[1])}</span></h2>
+      <div class="cols rv">${two(...L.intro)}</div>
+      <div class="ln-stats rv">${L.stats.map(([n, u, t]) => `<div><b>${esc(n)}<sup>${esc(u)}</sup></b><span>${esc(t)}</span></div>`).join("")}</div>
+      <ol class="mk-next ln-tiers rv">${L.tiers.map(([t, kt, x, kx, on], i) => `<li class="${on ? "now" : ""}"><span class="n">${pad(i + 1)}${on ? " · FLOS" : ""}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
     </section>`;
 
   // 번호 챕터들 (나오는 순서대로 번호)

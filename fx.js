@@ -6,6 +6,7 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FINE = matchMedia("(pointer: fine)").matches;
   const HOME = B.classList.contains("home");
+  const CALM = true; // 절제 모드: 인트로·커튼·커서·글자 빛·그레인·대형 이름·마그넷 끔 (2026-12-04 "촌티" 피드백)
   const ss = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : (v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v)); } catch (e) { return null; } };
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -24,7 +25,7 @@
   ss("fxNav", null);
 
   let introDone = Promise.resolve();
-  if (H.classList.contains("fx-intro")) {
+  if (!CALM && H.classList.contains("fx-intro")) {
     const words = ["Sketch", "Part", "Mockup", "Image", "Light"];
     const ov = el("div", "fx-in", `
       <div class="t"><span>Hojun Yu</span><span>Lighting &amp; Product Design</span><span>Seoul, KR</span></div><div></div>
@@ -55,7 +56,7 @@
     return { k: "(Index) Portfolio 2025 — 2026", t: "Hojun Yu" };
   };
   addEventListener("click", e => {
-    if (RM || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (CALM || RM || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest("a");
     if (!a || a.target) return;
     const href = a.getAttribute("href") || "";
@@ -224,13 +225,13 @@
   /* ---------- 시작 ---------- */
   window.FX = {
     init() {
-      B.appendChild(el("div", "fx-grain"));
+      if (!CALM) B.appendChild(el("div", "fx-grain"));
       prog = el("div", "fx-prog"); B.appendChild(prog);
       mq = document.querySelector(".gx-mq");
 
       // 큰 이름 (히어로 · 다음 프로젝트)
       const heroes = [];
-      document.querySelectorAll(".gx-name").forEach(n => {
+      if (!CALM) document.querySelectorAll(".gx-name").forEach(n => {
         splitChars(n); const o = light(n);
         if (n.closest(".nx-g")) { n.addEventListener("fxon", () => o.doSweep(900), { once: true }); io.observe(n); }
         else heroes.push(o);
@@ -242,12 +243,12 @@
       // 숫자
       document.querySelectorAll(".xp-stats b, .ln-stats b").forEach(countUp);
       // 헤더 메뉴: 글자 롤 + 마그넷
-      document.querySelectorAll(".hd nav a").forEach(a => { const t = a.textContent; a.innerHTML = `<span class="fx-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`; });
+      if (!CALM) document.querySelectorAll(".hd nav a").forEach(a => { const t = a.textContent; a.innerHTML = `<span class="fx-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`; });
       // 시계: 메인 히어로의 Seoul, KR 옆
       if (HOME) document.querySelectorAll(".gx-top span").forEach(s => { if (s.innerHTML.includes("Seoul, KR")) { s.innerHTML = s.innerHTML.replace("Seoul, KR", `Seoul, KR <i class="fx-clock"></i>`); } });
       // 메인 마지막: 대형 이름 + 시계 줄
       const ft = document.querySelector(".ft");
-      if (HOME && ft) {
+      if (!CALM && HOME && ft) {
         const end = el("section", "fx-end", `
           <b class="fx-end-big" aria-hidden="true">Hojun Yu<i>.</i></b>
           <div class="fx-end-row"><span><i class="fx-live"></i>Seoul, KR · <i class="fx-clock"></i> KST</span><span>Lighting · Product · Mockup · Rendering</span><span><a class="fx-top ul" href="#">Back to top ↑</a></span></div>`);
@@ -258,12 +259,12 @@
       }
       document.querySelectorAll(".fx-clock").forEach(c => clocks.push(c)); tickClock(); setInterval(tickClock, 1000);
       // 마그넷
-      if (FINE) document.querySelectorAll(".contact2 .mail, .hd nav a, .fx-top, .ft a").forEach(a => {
+      if (!CALM && FINE) document.querySelectorAll(".contact2 .mail, .hd nav a, .fx-top, .ft a").forEach(a => {
         a.classList.add("fx-mag");
         a.addEventListener("pointermove", e => { const r = a.getBoundingClientRect(); a.style.translate = `${((e.clientX - r.left - r.width / 2) * .28).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .38).toFixed(1)}px`; });
         a.addEventListener("pointerleave", () => (a.style.translate = "0px 0px"));
       });
-      if (FINE && !RM) setupCursor();
+      if (!CALM && FINE && !RM) setupCursor();
 
       // 히어로 등장: 인트로가 끝난 뒤, 또는 커튼이 걷힌 뒤
       const go = () => heroes.forEach(o => { o.n.classList.add("fx-on"); o.doSweep(1250); });

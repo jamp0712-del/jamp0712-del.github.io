@@ -1,0 +1,89 @@
+/* 절제 레이어 (마지막에 로드). "더 심플하고 고급스럽게" 피드백 반영.
+   원칙: 무채색만 · 굵기는 400/500 두 가지 · 대문자 안 씀 · 장식 대신 여백 · 움직임은 느리고 작게 */
+:root { --acc: #141414; --soft: rgba(20, 20, 20, .38); }
+::selection { background: #141414; color: #f3f2ef; }
+
+/* 굵기: 제목도 500까지만 */
+.pp h1, .pp h2, .pp h3, .pp h4, .pp b, .pp strong, .pp th { font-weight: 500 !important; }
+.pp .gx-name, .pp .bl-t, .pp .xp-stats b, .pp .xp-list .yr, .pp .say h2, .pp .contact2 h2, .pp .gx-st, .pp .chap .no { font-weight: 400 !important; }
+.pp .gx-name, .pp .chap h3, .pp .dir2 h3, .pp .vs .pan .tg { text-transform: none; }
+
+/* 히어로 */
+.gx-lines, .gx-badge, .gx-mq { display: none !important; }
+.gx { padding-top: 120px; }
+.gx-name { font-size: clamp(72px, 15.5vw, 236px); letter-spacing: -0.06em; line-height: .88; margin-top: 7vh; }
+.gx-name.fit { font-size: clamp(52px, 8vw, 132px); }
+.gx-name .chip, .gx-name sup { display: none !important; }
+.gx-top { color: var(--mute); border-top-color: var(--line); }
+.gx-foot { border-top-color: var(--line); margin-top: 9vh; }
+.gx-foot .gx-st { font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.035em; line-height: 1.15; color: var(--soft); }
+.gx-foot .gx-st b { color: var(--ink); font-weight: 400 !important; }
+.gx-foot .st-kr { font-size: clamp(15px, 1.15vw, 18px); font-weight: 400; color: #48484a; }
+.gx-idx a { font-weight: 400; }
+.gx-idx a b { font-weight: 400 !important; }
+.gx-idx a:hover { color: var(--mute); padding-left: 6px; }
+
+/* 쇼케이스 */
+.sx { margin-bottom: 20vh; }
+.sx-cap b { font-weight: 400 !important; letter-spacing: -0.04em; font-size: clamp(26px, 2.8vw, 44px); }
+.sx-s::after { inset: 55% 0 0; background: linear-gradient(to top, rgba(0,0,0,.32), rgba(0,0,0,0)); }
+
+/* 작업 목록 */
+.work2 .lbl { border-bottom-color: var(--line); font-weight: 400; }
+.pj h3 { font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.025em; }
+.pj.big h3 { font-size: clamp(22px, 2vw, 32px); }
+.pj h3 em { color: var(--soft); font-weight: 400; }
+.pj .tk b { font-weight: 500 !important; }
+
+/* 소개 */
+.say h2 { font-size: clamp(34px, 4.2vw, 68px); letter-spacing: -0.045em; line-height: 1.04; }
+.say h2 span, .contact2 h2 span, .chap h3 i { color: var(--soft); }
+.say .h-kr, .contact2 .h-kr { font-weight: 400; font-size: clamp(17px, 1.5vw, 24px); color: #48484a; }
+
+/* 챕터 머리 */
+.chap > header { border-bottom-color: var(--line); }
+.chap.dark > header { border-color: #3a3a3c; }
+.chap .no { font-size: clamp(14px, 1vw, 15px); letter-spacing: 0; line-height: 1.4; color: var(--mute); align-self: start; padding-top: .5em; }
+.chap h3 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.035em; line-height: 1.1; }
+.pts2 .hk, .xp-list .hk { font-weight: 400; }
+
+/* 경력: 주황 · 외곽선 숫자 · 깜빡이는 점 없앰 */
+.xp { --acc: #f5f5f7; }
+.xp-stats b { font-size: clamp(48px, 6vw, 96px); letter-spacing: -0.05em; }
+.xp-stats sup { color: #8e8e93; }
+.xp-line .bar { height: 2px; border-radius: 0; background: #2c2c2e; }
+.xp-line .seg { border-radius: 0; background: #48484a; }
+.xp-line .seg + .seg { box-shadow: -3px 0 0 #111; }
+.xp-line .seg em { font-weight: 400; }
+.xp-line .dot { width: 7px; height: 7px; margin-top: -3.5px; right: -3px; }
+.xp-line .dot::after { animation: none; display: none; }
+.xp-list .yr { font-size: clamp(32px, 3.6vw, 56px); letter-spacing: -0.04em; color: #636366; -webkit-text-stroke: 0; }
+.xp-list li:hover .yr, .xp-list li.now .yr, .xp-list li.now:hover .yr { color: #f5f5f7; -webkit-text-stroke: 0; }
+.xp-list li.now .yr i { color: #8e8e93; }
+.xp-list h4 { font-size: clamp(18px, 1.6vw, 24px); }
+
+/* 연락처 */
+.contact2 h2 { font-size: clamp(34px, 4.2vw, 68px); letter-spacing: -0.045em; line-height: 1.04; }
+.contact2 .mail { font-weight: 400; border-bottom-width: 1px; }
+.contact2 .mail::before { display: none; }
+.contact2 .mail:hover { color: var(--mute); border-color: var(--mute); }
+.bl-t { font-size: clamp(40px, 6vw, 96px); letter-spacing: -0.05em; }
+.bl a::before { display: none; }
+.bl a:hover .bl-t { transform: translateX(clamp(8px, 1vw, 16px)); color: var(--mute); }
+.bl a:hover .bl-k { color: var(--mute); transform: translateX(clamp(8px, 1vw, 16px)); }
+
+/* 프로젝트 페이지 */
+.dir2 h3 { font-size: clamp(30px, 3.2vw, 52px); letter-spacing: -0.04em; line-height: 1.05; }
+.vs .pan .tg { font-weight: 500; letter-spacing: 0; font-size: 12px; }
+.vs .pan.on .tg { background: #f2f2f2; color: #111; }
+.vsg .a { stroke: currentColor; stroke-width: 2; }
+.note2 { font-weight: 400; }
+.note2 i { color: var(--mute); }
+.mk-next li.now .n { color: var(--ink); font-weight: 500; }
+.nx-g:hover .gx-name { color: var(--mute); }
+.lrow span:first-child { font-weight: 500; }
+
+/* FX 잔여물 */
+.fx-prog { height: 1px; background: var(--ink); }
+.fx-live { background: #8e8e93; animation: none; }
+.fx-grain, .fx-cut, .fx-in, .fx-end { display: none !important; }

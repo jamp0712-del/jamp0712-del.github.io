@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hojun Yu — Industrial Designer</title>
 <meta name="description" content="Hojun Yu — industrial designer in Seoul. Product design, 3D engineering, 3D printing and rendering.">
-<link rel="stylesheet" href="style.css?v=1204f">
-<link rel="stylesheet" href="project.css?v=1204f">
-<link rel="stylesheet" href="fx.css?v=1204f">
-<link rel="stylesheet" href="up.css?v=1204f">
-<script>(function(){var c=document.documentElement.classList;try{if(sessionStorage.getItem('fxNav'))c.add('fx-arrive');else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('fxIntro'))c.add('fx-intro')}catch(e){}setTimeout(function(){c.remove('fx-intro','fx-arrive')},4000)})();</script>
+<link rel="stylesheet" href="style.css?v=1204g">
+<link rel="stylesheet" href="project.css?v=1204g">
+<link rel="stylesheet" href="fx.css?v=1204g">
+<link rel="stylesheet" href="up.css?v=1204g">
+<link rel="stylesheet" href="calm.css?v=1204g">
 </head>
 <body class="pp home">
 <main id="app"></main>
-<script src="data.js?v=1204f"></script>
-<script src="kr.js?v=1204f"></script>
-<script src="common.js?v=1204f"></script>
-<script src="fx.js?v=1204f"></script>
-<script src="up.js?v=1204f"></script>
+<script src="data.js?v=1204g"></script>
+<script src="kr.js?v=1204g"></script>
+<script src="common.js?v=1204g"></script>
+<script src="fx.js?v=1204g"></script>
+<script src="up.js?v=1204g"></script>
 <script>
   const S = SITE, KS = (window.KR || {}).site || {}, KRP = window.KR || {};
   const card = (p, i, big) => `
@@ -47,14 +47,13 @@
 
   app.innerHTML = `
     <section class="gx">
-      <div class="gx-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="gx-top rv">
+            <div class="gx-top rv">
         <span>(Portfolio)</span><span>2025 — 2026</span><span>${esc(S.role)}<br>Seoul, KR</span><span>Index 01—${pad(P.length)}</span>
       </div>
       <div class="gx-type">
       <h1 class="gx-name rv" aria-label="${esc(cap(S.name))}">
         <span class="l1">Hojun</span>
-        <span class="l2"><span class="chip"><img src="img/flos-d2.webp" alt=""></span>Yu<sup>®</sup></span>
+        <span class="l2">Yu</span>
       </h1>
       </div>
       <div class="gx-foot rv">
@@ -65,9 +64,7 @@
         </div>
       </div>
     </section>
-    <div class="gx-mq" aria-hidden="true"><div>${Array(2).fill(["Product Design", "3D Engineering", "Mockup", "Rendering", "AI-assisted Design", "Lighting"].map(t => `<span>${t}</span><i>✳</i>`).join("")).join("")}</div></div>
-
-    ${UP.showcase(P)}
+        ${UP.showcase(P)}
 
     <section class="wrap work2" id="work">
       <h2 class="lbl rv"><b>Case studies</b><span>${pad(CS.length)}</span></h2>

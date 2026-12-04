@@ -231,13 +231,13 @@ window.DETAILS = {
       kr: "복도와 침대 옆 벽을 위한 벽등입니다. 꺼져 있을 땐 벽에 붙은 작은 물건이고, 켜지면 위아래로 벽을 비춥니다.",
       q: ["No frame.", "Just a bent sheet."],
       qkr: "빛은 재료가 옮깁니다",
-      dir: { label: "Design direction", t: "Bent, not framed", kr: "프레임 대신 구부린 아크릴", img: "multi-02.webp" }
+      dir: { label: "Design direction", t: "Bent, not framed", kr: "프레임 대신 구부린 아크릴", img: "sconce-02.webp" }
     },
     "multi-lighting": {
       kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 자르고, 덧붙이고, 빛의 방향을 바꿀 수 있는 압출 하나입니다.",
       q: ["One die.", "A whole family of light."],
       qkr: "금형 하나로, 조명 한 가족",
-      dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-05.webp" },
+      dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-08.webp" },
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
         lead: "Printed, assembled and hung on a display stand at full size, to check proportion, glare and the split between up and down light before tooling.",
@@ -258,7 +258,7 @@ window.DETAILS = {
       kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
-      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-03.webp" },
+      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-06.webp" },
       points: [
         ["Both faces lit", "21 W down for the table, 11 W at 2700 K up for the ceiling."],
         [

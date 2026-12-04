@@ -46,7 +46,7 @@
       "Multi Lighting",
       "One 27.6 × 70.4 mm extrusion, cut to length. Wings, end caps and a diffuser turn it into a wall light or a pendant."
     ], from: "Tool per product", to: "One die, many products",
-      close: ["multi-d1.webp"] },
+      close: ["multi-d3.webp"] },
     "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A head stands between the people across the table and lights one spot."], b: ["Linear Table Light", "A thin bar runs the length of the table and turns down into its legs."], from: "Point light", to: "Line of light",
       close: ["linear-d1.webp", "linear-d2.webp"] },
     "clear-sconce": { head: ["No frame.", "Just a bent sheet."], a: ["Shaded box", "A closed shade hides the source. The wall around it stays flat."], b: [
@@ -59,7 +59,7 @@
     "Plain linear pendant",
     "Light goes down onto the table only. The ceiling above stays dark and the room feels lower."
   ], b: ["Lumen Line", "21 W down onto the table, 11 W of warm light up to the ceiling."], from: "Down only", to: "Up + down",
-    close: ["multi-d2.webp"] };
+    close: ["ind-d1.webp"] };
   G["industrial-pendant"] = [
     S(`${ceil}<line x1="180" y1="40" x2="180" y2="96" class="t"/><rect x="90" y="96" width="180" height="12" class="k f"/>${rays(100, 260, 114, 7, 56)}<text x="180" y="200" class="tx1">ceiling left in the dark</text>`),
     S(`${ceil}<line x1="160" y1="40" x2="110" y2="96" class="t"/><line x1="200" y1="40" x2="250" y2="96" class="t"/><rect x="90" y="96" width="180" height="12" class="k f"/><rect x="84" y="96" width="8" height="12" class="k f"/><rect x="268" y="96" width="8" height="12" class="k f"/><line x1="96" y1="96" x2="264" y2="96" class="a"/><line x1="96" y1="108" x2="264" y2="108" class="a"/>${rays(100, 260, 114, 7, 56)}<path d="M110 92 q-20 -30 -40 -44 M250 92 q20 -30 40 -44 M180 92 v-40" class="r"/><text x="180" y="200" class="tx1">21 W down · 11 W up</text>`)

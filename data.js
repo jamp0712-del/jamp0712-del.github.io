@@ -41,6 +41,32 @@ window.SITE = {
 
 window.PROJECTS = [
   {
+    slug: "flos",
+    theme: "light",
+    tagline: "A 45 mm ceiling light with a three‑tier clear rim.",
+    title: "Raemian FLOS",
+    kr: "래미안 플로스",
+    category: "Ceiling Light",
+    year: "2026",
+    role: "Product Design · 3D Modeling · Rendering",
+    client: "Raemian — design proposal",
+    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
+    outcome: ["Status", "In progress. The proposal moved to a 500 × 50 mockup, which is in design now."],
+    body: [
+      "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
+      "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
+    ],
+    chip: "flos-d2.webp",
+    cover: "flos-08.webp",
+    gallery: [
+      ["flos-16.webp"],
+      ["flos-07.webp"],
+      ["flos-10.webp"],
+      ["flos-14.webp"],
+      ["flos-01.webp"]
+    ]
+  },
+  {
     slug: "multi-lighting",
     theme: "light",
     tagline: "One extrusion, cut to length.",
@@ -56,10 +82,10 @@ window.PROJECTS = [
       "Every part was modeled in Rhino, then printed in FDM and TPU to test how the wings hook on and how the end caps sit.",
       "The mockup vendor got one spec sheet for all ten parts: size, quantity and finish, a line each."
     ],
-    chip: "multi-d1.webp",
-    cover: "multi-01.webp",
+    chip: "multi-d3.webp",
+    cover: "multi-10.webp",
     gallery: [
-      ["multi-05.webp"],
+      ["multi-11.webp"],
       ["multi-08.webp"]
     ]
   },
@@ -77,41 +103,13 @@ window.PROJECTS = [
     body: [
       "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark."
     ],
-    chip: "ind-04.webp",
-    cover: "ind-01.webp",
+    chip: "ind-d1.webp",
+    cover: "ind-05.webp",
     gallery: [
-      ["ind-03.webp", "ind-04.webp"],
-      ["ind-02.webp"],
       ["ind-07.webp"],
-      ["ind-05.webp", "ind-06.webp"],
-      ["multi-06.webp"]
-    ]
-  },
-  {
-    slug: "flos",
-    theme: "light",
-    tagline: "A 45 mm ceiling light with a three‑tier clear rim.",
-    title: "Raemian FLOS",
-    kr: "래미안 플로스",
-    category: "Ceiling Light",
-    year: "2026",
-    role: "Product Design · 3D Modeling · Rendering",
-    client: "Raemian — design proposal",
-    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
-    outcome: ["Status", "In progress. The proposal moved to a 500 × 50 mockup, which is in design now."],
-    body: [
-      "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
-      "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
-    ],
-    chip: "flos-08.webp",
-    cover: "flos-24.webp",
-    gallery: [
-      ["flos-01.webp"],
-            ["flos-07.webp", "flos-08.webp"],
-      ["flos-16.webp"],
-      ["flos-10.webp"],
-      ["flos-14.webp"],
-      ["flos-22.webp"]
+      ["ind-09.webp"],
+      ["ind-06.webp"],
+      ["ind-08.webp"]
     ]
   },
   {
@@ -153,9 +151,9 @@ window.PROJECTS = [
       "The acrylic is bent instead of framed, so every edge works as a light guide. The band was left plain on purpose; what matters is the light on the wall."
     ],
     chip: "sconce-d1.webp",
-    cover: "multi-03.webp",
+    cover: "sconce-01.webp",
     gallery: [
-      ["multi-02.webp"]
+      ["sconce-02.webp", "sconce-03.webp"]
     ]
   }
 ];

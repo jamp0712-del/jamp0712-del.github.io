@@ -273,7 +273,7 @@ window.DETAILS = {
       kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
-      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-06.webp" },
+      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp" },
       points: [
         ["Both faces lit", "21 W down for the table, 11 W at 2700 K up for the ceiling."],
         [

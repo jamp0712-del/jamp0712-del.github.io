@@ -104,11 +104,9 @@ window.PROJECTS = [
       "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark."
     ],
     chip: "ind-d1.webp",
-    cover: "ind-05.webp",
+    cover: "ind-09.webp",
     gallery: [
       ["ind-07.webp"],
-      ["ind-09.webp"],
-      ["ind-06.webp"],
       ["ind-08.webp"]
     ]
   },

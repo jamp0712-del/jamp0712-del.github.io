@@ -156,7 +156,7 @@
       const t = e.target; if (!t.closest) return;
       let st = "", lab = "";
       if (t.closest(".lb")) st = "";
-      else if (t.closest(".pj")) { st = "view"; lab = "View ↗"; }
+      else if (t.closest(".pj, .sx-s")) { st = "view"; lab = "View ↗"; }
       else if (t.closest(".fx-name")) st = "light";
       else if (t.closest(".nx-g")) { st = "view"; lab = "Next →"; }
       else if (!HOME && t.closest("#app .ph:not(.no-lb)") && !t.closest(".gx")) { st = "view"; lab = "Zoom +"; }

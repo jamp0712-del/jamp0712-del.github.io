@@ -237,11 +237,11 @@
         else heroes.push(o);
       });
       // 헤드라인 단어
-      document.querySelectorAll(".say h2, .contact2 h2, .mk-h").forEach(h => { splitWords(h); io.observe(h); });
+      if (!CALM) document.querySelectorAll(".say h2, .contact2 h2, .mk-h").forEach(h => { splitWords(h); io.observe(h); });
       // 이미지
-      document.querySelectorAll(".pj .ph, section.flush .ph, .dir2 .ph").forEach(ph => { if (ph.classList.contains("no-lb")) return; ph.classList.add("fx-img"); io.observe(ph); vio.observe(ph); });
+      if (!CALM) document.querySelectorAll(".pj .ph, section.flush .ph, .dir2 .ph").forEach(ph => { if (ph.classList.contains("no-lb")) return; ph.classList.add("fx-img"); io.observe(ph); vio.observe(ph); });
       // 숫자
-      document.querySelectorAll(".xp-stats b, .ln-stats b").forEach(countUp);
+      if (!CALM) document.querySelectorAll(".xp-stats b, .ln-stats b").forEach(countUp);
       // 헤더 메뉴: 글자 롤 + 마그넷
       if (!CALM) document.querySelectorAll(".hd nav a").forEach(a => { const t = a.textContent; a.innerHTML = `<span class="fx-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`; });
       // 시계: 메인 히어로의 Seoul, KR 옆

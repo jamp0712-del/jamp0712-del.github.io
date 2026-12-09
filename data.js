@@ -5,7 +5,7 @@ window.SITE = {
   name: "HOJUN YU",
   role: "Industrial Designer",
   statement: "I design lighting and see it through: sketch, Rhino parts, printed mockups and final images.",
-  statementKr: "스케치, 설계, 3D 프린팅 목업, 렌더링. 제품이 태어나는 모든 단계를 한 사람이 끝까지 쥐고 갑니다.",
+  statementKr: "스케치, 설계, 3D 프린팅 목업, 렌더링까지. 제품이 만들어지는 모든 단계를 처음부터 끝까지 직접 맡습니다.",
   email: "jamp0712@naver.com",
   instagram: "",
   behance: "",

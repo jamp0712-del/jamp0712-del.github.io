@@ -67,13 +67,13 @@ window.DETAILS = {
       head: ["31 lights, three tiers.", "FLOS is the part I designed."],
       intro: [
         "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers. Each tier is set apart by one thing: form, material or experience. FLOS is a main light in the middle tier, where the upgrade is material and finish.",
-        "래미안 아파트 유상옵션으로 조명 31개를 세 단계로 나눠 제안했습니다. 단계마다 차이를 내는 기준이 다릅니다. 형태, 소재, 경험입니다. 제가 디자인한 FLOS는 소재와 마감으로 차이를 내는 가운데 단계, Luxury의 메인등입니다."
+        "래미안 아파트 유상옵션으로 조명 31종을 세 단계로 나눠 제안했습니다. 단계마다 차별화 기준이 형태, 소재, 경험으로 다릅니다. 제가 디자인한 FLOS는 소재와 마감으로 차별화하는 가운데 단계, Luxury의 메인등입니다."
       ],
       stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["50", "mm", "FLOS, in every size"]],
       tiers: [
-        ["Basic", "슬림 · 베젤리스", "Form with less to it. Main lights for the living room, master bedroom and bedrooms.", "덜어낼수록 선명해지는 형태입니다. 거실, 안방, 침실 메인등."],
-        ["Luxury", "소재와 마감", "Material and finish you notice up close. Living room and bedroom main lights, dining downlights.", "가까이서 알아보는 소재와 마감입니다. 거실·침실 메인등과 다이닝 매입등. FLOS가 이 단계에 들어갑니다.", true],
-        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium unit types.", "공간을 쓰는 방식까지 설계합니다. 거실 특화, 프리미엄 평형."]
+        ["Basic", "슬림 · 베젤리스", "Form with less to it. Main lights for the living room, master bedroom and bedrooms.", "군더더기를 덜어낸 형태입니다. 거실, 안방, 침실 메인등이 해당합니다."],
+        ["Luxury", "소재와 마감", "Material and finish you notice up close. Living room and bedroom main lights, dining downlights.", "가까이서 보면 차이가 드러나는 소재와 마감입니다. 거실·침실 메인등과 다이닝 매입등이 해당하며, FLOS가 이 단계에 속합니다.", true],
+        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium unit types.", "공간을 쓰는 방식까지 고려해 설계합니다. 프리미엄 평형의 거실 특화 조명입니다."]
       ]
     },
   },
@@ -225,15 +225,15 @@ window.DETAILS = {
 (() => {
   const X = {
     flos: {
-      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 50mm 안에서 끝냈습니다.",
+      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 50mm 안에 맞췄습니다.",
       q: ["How can a ceiling light", "feel lighter than the ceiling?"],
       qkr: "천장보다 가벼워 보이는 천장등",
       dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
     },
     "multi-lighting": {
-      kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 자르고, 덧붙이고, 빛의 방향을 바꿀 수 있는 압출 하나입니다.",
+      kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 길이대로 자르고, 부품을 덧붙이고, 빛의 방향까지 바꿀 수 있는 압출 하나입니다.",
       q: ["One die.", "A whole family of light."],
-      qkr: "금형 하나로, 조명 한 가족",
+      qkr: "금형 하나로 만드는 조명 제품군",
       dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-08.webp" },
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
@@ -317,13 +317,13 @@ window.DETAILS = {
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
         lead: "The full-size mockup, hung and lit on the display stand.",
-        rows: [["pair", [["real-ind-warm.webp", "Lit", "쇼룸 스탠드에서 켠 목업"], ["real-ind-end.webp", "End cap", "사틴 엔드캡과 와이어"]]]]
+        rows: [["pair", [["real-ind-warm.webp", "Lit", "쇼룸 스탠드에서 점등한 목업"], ["real-ind-end.webp", "End cap", "사틴 엔드캡과 와이어"]]]]
       }
     },
     "linear-desk": {
-      kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블은 길이 전체에 빛이 필요합니다. 가운데 선 조명 머리는 마주 앉은 사람 사이를 가로막습니다.",
+      kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블에는 전체 길이에 고른 빛이 필요합니다. 그런데 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다.",
       q: ["Reduce the lamp", "to a single line."],
-      qkr: "머리 없는 테이블 조명",
+      qkr: "헤드 없는 테이블 조명",
       dir: { label: "Design direction", t: "One stroke", kr: "한 획으로 이어지는 바와 다리", img: "linear-09.webp" },
       real: {
         krk: "작업실에서 직접 조립", chap: "Hands on", studio: true,
@@ -351,16 +351,16 @@ window.DETAILS = {
     label: ["500 × 50", "Nov 2026", "In progress"],
     head: ["Height over size.", "The mockup is 500 × 50."],
     intro: ["The original plan was 650 × 650 × 45. For the mockup I proposed 500 × 500 × 50. The size can still change after the mockup; the 50 mm height stays, even at 650.",
-            "원래 검토안은 650 × 650 × 45였습니다. 목업은 500 × 500 × 50으로 제안했습니다. 크기는 목업 결과를 보고 다시 정해도 되지만, 650으로 가더라도 높이 50은 지킵니다."],
+            "원래 검토안은 650 × 650 × 45였고, 목업은 500 × 500 × 50으로 제안했습니다. 크기는 목업을 보고 다시 정할 수 있지만, 650으로 가더라도 높이 50은 유지합니다."],
     render: ["flos500-render.webp", "Proportion render, 500 × 50", "비율 확인용 렌더"],
     why: [
-      ["Proven parts", "검증된 부품", "The LED bar, indirect PCB, light-guide stack, fixings and mounting plate come from a proven 520 mm fixture. What is new: the clear skin, a one-piece front diffuser and the height.", "LED바, 간접 PCB, 도광판 적층, 결착, 금구는 검증된 520mm 조명의 부품을 그대로 씁니다. 새로 만든 것은 투명 외피, 한 장짜리 앞 확산판, 그리고 높이입니다."],
-      ["Light to the rim", "테두리까지 고른 빛", "At 46 mm the diffuser sat right under the support lip, and the lip's shadow showed as a dark band at the rim. At 50 the diffuser drops 2.5 mm and light reaches under the lip from both sides.", "높이 46에서는 확산판이 받침 턱 바로 아래에 붙어, 턱 그림자가 테두리에 어두운 띠로 비쳤습니다. 50으로 올리자 확산판이 2.5mm 내려가고, 양쪽 빛이 턱 아래로 돌아 들어옵니다."],
+      ["Proven parts", "검증된 부품", "The LED bar, indirect PCB, light-guide stack, fixings and mounting plate come from a proven 520 mm fixture. What is new: the clear skin, a one-piece front diffuser and the height.", "LED바, 간접 PCB, 도광판 적층, 체결부, 금구는 이미 검증된 520mm 조명의 부품을 그대로 씁니다. 새로 설계한 것은 투명 외피와 한 장짜리 앞 확산판, 그리고 높이입니다."],
+      ["Light to the rim", "테두리까지 고른 빛", "At 46 mm the diffuser sat right under the support lip, and the lip's shadow showed as a dark band at the rim. At 50 the diffuser drops 2.5 mm and light reaches under the lip from both sides.", "높이 46에서는 확산판이 받침 턱 바로 아래에 붙어 있어, 턱 그림자가 테두리에 어두운 띠로 보였습니다. 높이를 50으로 늘리면 확산판이 2.5mm 내려가고, 양쪽에서 빛이 턱 아래까지 들어옵니다."],
       ["Proportion", "비율", "650 × 45 is about 1 : 14 and looks like a flat panel. 500 × 50 is 1 : 10, enough depth for the rounded rim and the clear layers to show.", "650 × 45는 약 1 : 14로 넓고 납작한 판처럼 보입니다. 500 × 50은 1 : 10이라 둥근 테두리와 투명 레이어가 드러날 만큼 두께가 생깁니다."]
     ],
     figs: [
       ["flos500-proportion.svg", "Same scale: original plan and mockup", "같은 축척으로 본 원래 안과 목업"],
-      ["flos500-light.svg", "Height 46 → 50: the dark band under the lip, 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 어두운 띠가 10 %에서 평균 57 %로 (2D 단면 계산)"]
+      ["flos500-light.svg", "Height 46 → 50: the dark band under the lip, 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 밝기 10 % → 평균 57 % (2D 단면 계산)"]
     ],
     section: {
       img: "flos500-section.svg",
@@ -380,7 +380,7 @@ window.DETAILS = {
       img: "flos500-serration.svg",
       t: ["Serration from arcs and lines", "원호와 직선으로 만든 세리에이션"],
       en: "23 ribs at a 2.5 mm pitch on the outside of the skin. Each rib is two arcs and two lines, crest R0.8 and trough R0.35, tangent at every joint. The depth is 0.8 at the bottom and eases to 0.15 up the side, so the skin still leaves the mold with no undercut. The section went from about 1,350 control points to 265.",
-      kr: "투명 외피 바깥에 2.5mm 간격으로 리브 23줄을 넣었습니다. 리브 하나는 원호 두 개와 직선 두 개이고, 꼭대기 R0.8과 골 R0.35가 접선으로 이어집니다. 깊이는 바닥 0.8에서 옆면으로 갈수록 0.15까지 줄어, 언더컷 없이 금형에서 빠집니다. 단면 제어점은 약 1,350개에서 265개로 줄었습니다."
+      kr: "투명 외피 바깥에 2.5mm 간격으로 리브 23줄을 넣었습니다. 리브 하나는 원호 두 개와 직선 두 개로 이루어지고, 마루 R0.8과 골 R0.35가 접선으로 이어집니다. 깊이는 바닥면 0.8에서 옆면으로 갈수록 0.15까지 얕아져, 언더컷 없이 금형에서 빠집니다. 단면 제어점도 약 1,350개에서 265개로 줄였습니다."
     },
     log: {
       t: ["40 versions in 13 days", "13일 동안 40개 버전"],

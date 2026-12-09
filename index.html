@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hojun Yu — Industrial Designer</title>
 <meta name="description" content="Hojun Yu — industrial designer in Seoul. Product design, 3D engineering, 3D printing and rendering.">
-<link rel="stylesheet" href="style.css?v=1209g">
-<link rel="stylesheet" href="project.css?v=1209g">
-<link rel="stylesheet" href="fx.css?v=1209g">
-<link rel="stylesheet" href="up.css?v=1209g">
-<link rel="stylesheet" href="calm.css?v=1209g">
+<link rel="stylesheet" href="style.css?v=1209h">
+<link rel="stylesheet" href="project.css?v=1209h">
+<link rel="stylesheet" href="fx.css?v=1209h">
+<link rel="stylesheet" href="up.css?v=1209h">
+<link rel="stylesheet" href="calm.css?v=1209h">
 </head>
 <body class="pp home">
 <main id="app"></main>
-<script src="data.js?v=1209g"></script>
-<script src="kr.js?v=1209g"></script>
-<script src="common.js?v=1209g"></script>
-<script src="fx.js?v=1209g"></script>
-<script src="up.js?v=1209g"></script>
+<script src="data.js?v=1209h"></script>
+<script src="kr.js?v=1209h"></script>
+<script src="common.js?v=1209h"></script>
+<script src="fx.js?v=1209h"></script>
+<script src="up.js?v=1209h"></script>
 <script>
   const S = SITE, KS = (window.KR || {}).site || {}, KRP = window.KR || {};
   const card = (p, i, big) => `
@@ -59,7 +59,6 @@
       <div class="gx-foot rv">
         <div><p class="gx-st"><b>Sketch to part,</b> mockup to image.</p><p class="st-kr">${esc(KS.hero || "")}</p></div>
         <div class="side">
-          <p>${esc(S.statement)}</p>
           <ol class="gx-idx">${P.map((p, i) => `<li><a href="project.html?p=${p.slug}"><span>${pad(i + 1)}</span><b>${esc(p.title)}</b><em>${esc(p.category)}${p.study ? " · Study" : ""}</em></a></li>`).join("")}</ol>
         </div>
       </div>
@@ -67,7 +66,7 @@
         ${UP.showcase(P)}
 
     <section class="wrap work3" id="work">
-      <div class="w3-head rv"><h2>Work <span>${pad(P.length)}</span></h2><p>Lighting and product work, 2025 — 2026. <span>조명과 제품 작업입니다.</span></p></div>
+      <div class="w3-head rv"><h2>Work <span>${pad(P.length)}</span></h2></div>
       <div class="w3">${P.map((p, i) => `
         <a class="w3c rv" href="project.html?p=${p.slug}" style="--d:${i ? ((i - 1) % 2) * 80 : 0}ms">
           <div class="ph"><img src="img/${p.thumb || p.cover}" alt="${esc(p.title)}" ${i > 1 ? 'loading="lazy"' : ""}><span class="w3o">View project →</span></div>
@@ -84,9 +83,6 @@
     <section class="wrap info2" id="experience">
       <div class="i2-row rv"><h3 class="i2-l">Experience <i>${esc(KS.expT || "")}</i></h3>
         <div class="i2-v">${S.experience.map((e, i) => { const [kt, kx] = (KS.exp || [])[i] || []; const now = e.to == null; return `<div class="i2-xp"><span class="yr">${esc(e.y0)} — ${now ? "Now" : esc(e.y1)}</span><div><b>${esc(e.t)}</b><span class="r">${esc(e.r)}</span>${kt ? `<span class="r">${esc(kt)}</span>` : ""}${e.d ? `<p>${esc(e.d)}</p>` : ""}${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div></div>`; }).join("")}</div>
-      </div>
-      <div class="i2-row rv"><h3 class="i2-l">In numbers <i>숫자</i></h3>
-        <div class="i2-v">${S.stats.map(s => `<div class="i2-n"><b>${esc(s.n)} ${esc(s.u || "")}</b><span>${esc(s.t)}</span></div>`).join("")}</div>
       </div>
       <div class="i2-row rv"><h3 class="i2-l">Capabilities <i>${esc(KS.capT || "")}</i></h3>
         <div class="i2-v">${S.capabilities.map((c, i) => { const [kt, kx] = (KS.caps || [])[i] || []; return `<div class="i2-it"><b>${esc(c.t)}</b>${kt ? `<span class="r">${esc(kt)}</span>` : ""}<p>${esc(c.d)}</p>${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div>`; }).join("")}</div>

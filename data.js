@@ -10,8 +10,7 @@ window.SITE = {
   instagram: "",
   behance: "",
   about: [
-    "I'm an industrial designer in Seoul, mostly working on lighting. I don't stop at the sketch. I model the parts in Rhino, print and assemble them myself, and make the call with the light switched on.",
-    "AI is part of the daily toolkit: Midjourney for early direction, Claude and ChatGPT for research, specifications and documents. It shortens the time between an idea and a mockup I can test."
+    "I'm an industrial designer in Seoul, mostly working on lighting. I don't stop at the sketch. I model the parts in Rhino, print and assemble them myself, and make the call with the light switched on."
   ],
   // 역량 (Info 섹션)
   capabilities: [
@@ -32,9 +31,9 @@ window.SITE = {
   // from/to: 연도(소수=월). to가 없으면 현재. k: 타임라인 바 라벨
   experience: [
     { y0: "2021", from: 2021.0, to: null, k: "Lighting", t: "Lighting manufacturer, Seoul", r: "Product Development Team",
-      d: "Residential lighting for housing developers, consumer lights and lighting controls. Eight to ten new products a year, from research through tooling, certification and packaging to mass production. I brought 3D printing into the team, ran a control remote to 220 injection-molded units and took a smart-home IoT module to a registered design." },
+      d: "Residential lighting for housing developers, consumer lights and lighting controls. Eight to ten new products a year, from research through tooling, certification and packaging to mass production. I brought 3D printing into the team, took a lighting-control remote to 220 injection-molded units and registered the design of a smart-home IoT module." },
     { y0: "2019", y1: "2021", from: 2019.58, to: 2021.0, k: "Freelance", t: "Freelance", r: "Product Designer",
-      d: "Shoe dryers, insoles, lighting, car fragrance diffusers and masks, each from concept and CAD to a printed mockup. Product-page renders for a consumer electronics brand." },
+      d: "Shoe dryers, insoles, lighting, car fragrance diffusers and masks, each taken from concept and CAD to a printed mockup. Also product-page renders for a consumer electronics brand." },
     { y0: "2012", y1: "2019", from: 2012.17, to: 2019.58, k: "Study", t: "Dankook University", r: "Fashion & Industrial Design", d: "" }
   ]
 };
@@ -50,12 +49,9 @@ window.PROJECTS = [
     year: "2026",
     role: "Product Design · 3D Modeling · Rendering",
     client: "Raemian — upgrade-option proposal",
-    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 50 mm thick.",
-    outcome: ["Status", "In progress. The proposal moved to a 500 × 500 × 50 mm mockup, which is in design now."],
-    body: [
-      "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
-      "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
-    ],
+    summary: "A flush-mount main light for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the fixture stays 50 mm thick.",
+    outcome: ["Status", "In progress. A 500 × 500 × 50 mm mockup is in design."],
+    body: [],
     chip: "flos-d3.webp",
     cover: "flos-08.webp",
     gallery: [
@@ -78,10 +74,7 @@ window.PROJECTS = [
     client: "Product Development Team",
     summary: "A wall light and a pendant cut from the same 70.4 × 27.6 mm aluminum extrusion. Wings, end caps and a diffuser clip on, and only the length changes, so one die covers the whole family.",
     outcome: ["Outcome", "The team review found the idea strong and likely to lower unit cost in mass production. It was an internal project, so it ended at the mockup."],
-    body: [
-      "Every part was modeled in Rhino, then printed in FDM and TPU to test how the wings hook on and how the end caps sit.",
-      "The mockup vendor got one spec sheet for all ten parts: size, quantity and finish, a line each."
-    ],
+    body: [],
     chip: "multi-d3.webp",
     cover: "multi-10.webp",
     thumb: "multi-d3.webp",
@@ -101,9 +94,7 @@ window.PROJECTS = [
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team — mockup project 02",
     summary: "Lumen Line, a straight dining pendant. A 55 × 70 mm aluminum body sends 21 W down to the table and 11 W up to the ceiling, finished with satin-plated end caps, flange and wire adjuster.",
-    body: [
-      "The brief was a plain straight pendant that still gives the room an architectural line. Lighting both faces of the body keeps the ceiling above the table from going dark."
-    ],
+    body: [],
     chip: "ind-d1.webp",
     cover: "ind-09.webp",
     thumb: "ind-08.webp",
@@ -123,11 +114,9 @@ window.PROJECTS = [
     year: "2026",
     role: "Concept · 3D Modeling · Rendering",
     client: "Concept",
-    summary: "A light for long tables. The bar bends down into its own legs, so there is no lamp head between the people sitting across from each other. It stands on small discs or clamps to a desk.",
-    outcome: ["Status", "In progress. Working out the joint and fastening structure."],
-    body: [
-      "The light source, the bar and the legs are one continuous line. I built it by hand in the studio to check its height and proportion on a real desk."
-    ],
+    summary: "A light for long tables. The bar bends down into its own legs, so there is no lamp head between the people sitting across from each other.",
+    outcome: ["Status", "In progress. Refining the joint and fastening."],
+    body: [],
     chip: "linear-d1.webp",
     cover: "linear-11.webp",
     thumb: "linear-02.webp",

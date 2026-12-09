@@ -15,20 +15,16 @@ const SW = {
 
 window.DETAILS = {
   flos: {
-    brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel. I proposed a rim of stacked clear PC around an edge-lit panel, kept within 50 mm.",
-    approach: "Stacked clear tiers. Each tier of ribbed PC steps back from the one above and catches a little of the light leaking from the LED edge. The rim glows; the fixture stays 50 mm thick.",
+    brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel.",
+    approach: "Three tiers of ribbed clear PC, each set a little inside the one above. Every tier catches some of the light leaking from the LED edge, so the whole rim glows.",
     points: [
-      [
-        "Three clear tiers",
-        "Each tier is ribbed and set back from the one above. Light leaking from the LED edge is caught tier by tier, so the outline glows."
-      ],
       [
         "50 mm in every size",
         "The LEDs sit at the edge of a light guide instead of behind the face, which keeps all three sizes at 50 mm."
       ],
       [
         "Three rooms",
-        "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for bedrooms. Same rim, same trim."
+        "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for the bedrooms. The rim and trim are the same in all three."
       ]
     ],
     dwgSrc: "Make2D from the Rhino model, v78h · mm", dwgSrcKr: "Rhino 모델(v78h, 500 목업)에서 뽑은 도면",
@@ -46,12 +42,10 @@ window.DETAILS = {
     ],
     process: [
       ["Research", "Main lights currently installed in Raemian apartments, and premium references.", ""],
-      ["Sketch", "Hand sketches of the form.", ""],
       ["Design", "Layered glass: clear tiers stacked around an edge-lit panel.", ""],
       ["Modeling", "One rim section, applied to three plan sizes.", ""],
       ["Rendering", "Room scenes and a size line-up for the Raemian proposal.", ""],
-      ["Engineering", "Parts and structure to fit inside the 50 mm height.", ""],
-      ["Mockup", "500 × 500 × 50 mm mockup, in design.", ""]
+      ["Engineering", "Parts and structure to fit inside the 50 mm height.", ""]
     ],
     specs: [
       ["Living room", "L 650 × W 450 × H 50 mm · LED 60 W"],
@@ -66,14 +60,14 @@ window.DETAILS = {
       label: ["Raemian upgrade options", "31 lights", "3 tiers"],
       head: ["31 lights, three tiers.", "FLOS is the part I designed."],
       intro: [
-        "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers. Each tier is set apart by one thing: form, material or experience. FLOS is a main light in the middle tier, where the upgrade is material and finish.",
-        "래미안 아파트 유상옵션으로 조명 31종을 세 단계로 나눠 제안했습니다. 단계마다 차별화 기준이 형태, 소재, 경험으로 다릅니다. 제가 디자인한 FLOS는 소재와 마감으로 차별화하는 가운데 단계, Luxury의 메인등입니다."
+        "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers, set apart by form, material and experience. FLOS is the main light of the middle tier.",
+        "래미안 아파트 유상옵션으로 조명 31종을 형태, 소재, 경험 세 단계로 나눠 제안했습니다. FLOS는 그중 가운데 단계의 메인등입니다."
       ],
       stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["50", "mm", "FLOS, in every size"]],
       tiers: [
-        ["Basic", "슬림 · 베젤리스", "Form with less to it. Main lights for the living room, master bedroom and bedrooms.", "군더더기를 덜어낸 형태입니다. 거실, 안방, 침실 메인등이 해당합니다."],
-        ["Luxury", "소재와 마감", "Material and finish you notice up close. Living room and bedroom main lights, dining downlights.", "가까이서 보면 차이가 드러나는 소재와 마감입니다. 거실·침실 메인등과 다이닝 매입등이 해당하며, FLOS가 이 단계에 속합니다.", true],
-        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium unit types.", "공간을 쓰는 방식까지 고려해 설계합니다. 프리미엄 평형의 거실 특화 조명입니다."]
+        ["Basic", "슬림 · 베젤리스", "Pared-back form. Main lights for the living room and bedrooms.", "군더더기를 덜어낸 형태입니다. 거실과 침실 메인등."],
+        ["Luxury", "소재와 마감", "Material and finish that show up close. Main lights and dining downlights.", "가까이서 보면 차이가 드러나는 소재와 마감입니다. 메인등과 다이닝 매입등.", true],
+        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium units.", "공간을 쓰는 방식까지 설계합니다. 프리미엄 평형의 거실 특화 조명."]
       ]
     },
   },
@@ -163,14 +157,10 @@ window.DETAILS = {
   },
 
   "linear-desk": {
-    brief: "Long tables, a home desk or a shared bar, need light along their whole length. A lamp head in the middle gets in the way of the people sitting across from each other.",
+    brief: "A long table, whether a desk at home or a shared bar, needs light along its whole length. A lamp head in the middle gets in the way of the people sitting across from each other.",
     approach: "Reduce the lamp to a line. A slim bar turns down into its legs through one bend, so bar, joint and leg read as a single stroke; the same bar stands on discs along a bar table or clamps to a desk edge.",
     points: [
       ["No joint", "The bar turns straight down into the leg. There is no head and no visible joint."],
-      [
-        "Full-length light",
-        "Light runs the whole bar, so the table is lit end to end with nothing between the people across it."
-      ],
       [
         "Discs or a clamp",
         "It stands on small base discs on a bar table and clamps to the edge of a desk."
@@ -225,7 +215,7 @@ window.DETAILS = {
 (() => {
   const X = {
     flos: {
-      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 50mm 안에 맞췄습니다.",
+      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다.",
       q: ["How can a ceiling light", "feel lighter than the ceiling?"],
       qkr: "천장보다 가벼워 보이는 천장등",
       dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
@@ -251,20 +241,19 @@ window.DETAILS = {
     },
     "industrial-pendant": {
       brief: "A free-topic mockup for the product development team. The aim was a plain straight pendant that still gives a dining room an architectural line.",
-      approach: "Light both ways, metal at the ends. The body sends 21 W down and 11 W up. The industrial character sits in the hardware: satin-plated end caps with a horizontal hairline and an engraved wordmark, a matching flange and a 300 mm wire adjuster.",
+      approach: "Light both ways, metal at the ends. The industrial character sits in the hardware: satin-plated end caps with a horizontal hairline and an engraved wordmark, a matching flange and a 300 mm wire adjuster.",
       kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
       dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp", draft: ["Early draft render, before the final mockup.", "최종 목업 전 초안 렌더입니다."] },
       points: [
-        ["Both faces lit", "21 W down for the table, 11 W at 2700 K up for the ceiling."],
         [
           "Plated hardware",
           "End caps, flange and wire adjuster share one satin plating with a horizontal hairline. The wordmark is engraved into the end cap."
         ],
         [
           "Hung from the center",
-          "Three layouts were compared: both ends, center, and center with a new end cap. Holding the body from the middle gave the best proportion, and it matches the structure: the LED driver sits in the center flange. The third layout was chosen."
+          "Three layouts were compared: both ends, center, and center with a new end cap. Hanging it from the center gave the best proportion and suits the structure, since the LED driver sits in the center flange. The third layout was chosen."
         ]
       ],
       figs: [["cad-ind-elev", "Front elevation · 1050 × 487", 12], ["cad-ind-end", "End cap · 54.6 × 70.4", 4], ["cad-ind-iso", "Isometric, from below", 8]],
@@ -284,16 +273,10 @@ window.DETAILS = {
         ["Concept", "Lumen Line: light up and down from one slim body.", "Nov 2025 · Rhino"],
         ["Engineering", "Body, diffusers, PCBs, end caps and suspension modeled for the mockup.", "Rhino"],
         [
-          "Options",
-          "Three flange and wire layouts compared. Center with a new end cap was selected.",
-          "Rhino · KeyShot"
-        ],
-        [
           "Spec sheet",
           "Sizes, satin plating and hairline direction for each part, sent to the vendor.",
           "Dec 2025"
-        ],
-        ["Mockup", "Full-size mockup assembled and lit on the display stand.", "Dec 2025"]
+        ]
       ],
       parts: [
         ["Flange", "ABS · satin plating, horizontal hairline", "L400 × W40 × H36.8", 1],
@@ -327,7 +310,7 @@ window.DETAILS = {
       dir: { label: "Design direction", t: "One stroke", kr: "한 획으로 이어지는 바와 다리", img: "linear-09.webp" },
       real: {
         krk: "작업실에서 직접 조립", chap: "Hands on", studio: true,
-        lead: "I printed the parts, cut the aluminum, wired the LEDs and assembled the lamp by hand, then judged it with the light on.",
+        lead: "I printed the parts, cut the aluminum, wired the LEDs and assembled it by hand, then judged it with the light on.",
         rows: [
           [
             "full",
@@ -350,7 +333,7 @@ window.DETAILS = {
   X.flos.mock = {
     label: ["500 × 50", "Nov 2026", "In progress"],
     head: ["Height over size.", "The mockup is 500 × 50."],
-    intro: ["The original plan was 650 × 650 × 45. For the mockup I proposed 500 × 500 × 50. The size can still change after the mockup; the 50 mm height stays, even at 650.",
+    intro: ["The original plan was 650 × 650 × 45; I proposed 500 × 500 × 50 for the mockup. The size can change after the mockup, but the 50 mm height stays, even at 650.",
             "원래 검토안은 650 × 650 × 45였고, 목업은 500 × 500 × 50으로 제안했습니다. 크기는 목업을 보고 다시 정할 수 있지만, 650으로 가더라도 높이 50은 유지합니다."],
     render: ["flos500-render.webp", "Proportion render, 500 × 50", "비율 확인용 렌더"],
     why: [
@@ -360,7 +343,7 @@ window.DETAILS = {
     ],
     figs: [
       ["flos500-proportion.svg", "Same scale: original plan and mockup", "같은 축척으로 본 원래 안과 목업"],
-      ["flos500-light.svg", "Height 46 → 50: the dark band under the lip, 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 밝기 10 % → 평균 57 % (2D 단면 계산)"]
+      ["flos500-light.svg", "Brightness under the lip at height 46 vs 50: 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 밝기 10 % → 평균 57 % (2D 단면 계산)"]
     ],
     section: {
       img: "flos500-section.svg",

@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1209c">
-<link rel="stylesheet" href="project.css?v=1209c">
-<link rel="stylesheet" href="fx.css?v=1209c">
-<link rel="stylesheet" href="up.css?v=1209c">
-<link rel="stylesheet" href="calm.css?v=1209c">
+<link rel="stylesheet" href="style.css?v=1209d">
+<link rel="stylesheet" href="project.css?v=1209d">
+<link rel="stylesheet" href="fx.css?v=1209d">
+<link rel="stylesheet" href="up.css?v=1209d">
+<link rel="stylesheet" href="calm.css?v=1209d">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1209c"></script>
-<script src="details.js?v=1209c"></script>
-<script src="drawings.js?v=1209c"></script>
-<script src="vs.js?v=1209c"></script>
-<script src="kr.js?v=1209c"></script>
-<script src="common.js?v=1209c"></script>
-<script src="fx.js?v=1209c"></script>
-<script src="up.js?v=1209c"></script>
+<script src="data.js?v=1209d"></script>
+<script src="details.js?v=1209d"></script>
+<script src="drawings.js?v=1209d"></script>
+<script src="vs.js?v=1209d"></script>
+<script src="kr.js?v=1209d"></script>
+<script src="common.js?v=1209d"></script>
+<script src="fx.js?v=1209d"></script>
+<script src="up.js?v=1209d"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -92,9 +92,9 @@
     <section class="wrap" id="vs">
       ${lab(`(Problem → idea) <i>${KU.vs}</i>`, esc(v.from), "→", esc(v.to))}
       <div class="vs rv">
-        <div class="pan"><span class="tg">Before</span><b>${esc(v.a[0])}</b>${K.a && K.a[0] !== v.a[0] ? `<em class="kt">${esc(K.a[0])}</em>` : ""}<span>${esc(v.a[1])}</span>${kP(K.a && K.a[1])}${v.svg[0]}</div>
+        <div class="pan"><span class="tg">Before</span><b>${esc(v.a[0])}</b>${K.a && K.a[0] !== v.a[0] ? `<em class="kt">${esc(K.a[0])}</em>` : ""}<span>${esc(v.a[1])}</span>${kP(K.a && K.a[1])}</div>
         <div class="arr" aria-hidden="true">→</div>
-        <div class="pan on"><span class="tg">After</span><b>${esc(v.b[0])}</b>${K.b && K.b[0] !== v.b[0] ? `<em class="kt">${esc(K.b[0])}</em>` : ""}<span>${esc(v.b[1])}</span>${kP(K.b && K.b[1])}${v.svg[1]}</div>
+        <div class="pan on"><span class="tg">After</span><b>${esc(v.b[0])}</b>${K.b && K.b[0] !== v.b[0] ? `<em class="kt">${esc(K.b[0])}</em>` : ""}<span>${esc(v.b[1])}</span>${kP(K.b && K.b[1])}</div>
       </div>
     </section>`;
   O.dir = !dirOn ? "" : `

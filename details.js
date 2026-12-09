@@ -15,26 +15,28 @@ const SW = {
 
 window.DETAILS = {
   flos: {
-    brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel. I proposed a rim of stacked clear PC around an edge-lit panel, kept within 45 mm.",
-    approach: "Stacked clear tiers. Each tier of ribbed PC steps back from the one above and catches a little of the light leaking from the LED edge. The rim glows; the fixture stays 45 mm thick.",
+    brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel. I proposed a rim of stacked clear PC around an edge-lit panel, kept within 50 mm.",
+    approach: "Stacked clear tiers. Each tier of ribbed PC steps back from the one above and catches a little of the light leaking from the LED edge. The rim glows; the fixture stays 50 mm thick.",
     points: [
       [
         "Three clear tiers",
         "Each tier is ribbed and set back from the one above. Light leaking from the LED edge is caught tier by tier, so the outline glows."
       ],
       [
-        "45 mm in every size",
-        "The LEDs sit at the edge of a light guide instead of behind the face, which keeps all three sizes at 45 mm."
+        "50 mm in every size",
+        "The LEDs sit at the edge of a light guide instead of behind the face, which keeps all three sizes at 50 mm."
       ],
       [
         "Three rooms",
         "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for bedrooms. Same rim, same trim."
       ]
     ],
-    dwgSrc: "Redrawn from the proposal · schematic · mm", dwgSrcKr: "제안서 치수로 다시 그린 개략도",
+    dwgSrc: "Make2D from the Rhino model, v78h · mm", dwgSrcKr: "Rhino 모델(v78h, 500 목업)에서 뽑은 도면",
     figs: [
-      ["plan", "Plan — living room, 650 × 450", 5],
-      ["family", "Family — three plan sizes to scale", 7]
+      ["cad-flos-plan", "Plan · 500 × 500", 6],
+      ["cad-flos-back", "Back, mounting side", 6],
+      ["cad-flos-elev", "Elevation · 500 × 50", 12],
+      ["cad-flos-iso", "Isometric", 12]
     ],
     cmf: [
       ["Clear PC", "Layered rim, ribbed, polished", SW.clear],
@@ -48,13 +50,13 @@ window.DETAILS = {
       ["Design", "Layered glass: clear tiers stacked around an edge-lit panel.", ""],
       ["Modeling", "One rim section, applied to three plan sizes.", ""],
       ["Rendering", "Room scenes and a size line-up for the Raemian proposal.", ""],
-      ["Engineering", "Parts and structure to fit inside the 45 mm height.", ""],
-      ["Mockup", "500 × 50 mockup, in design.", ""]
+      ["Engineering", "Parts and structure to fit inside the 50 mm height.", ""],
+      ["Mockup", "500 × 500 × 50 mm mockup, in design.", ""]
     ],
     specs: [
-      ["Living room", "L 650 × W 450 × H 45 mm · LED 60 W"],
-      ["Master bedroom", "L 650 × W 650 × H 45 mm · LED 40 W"],
-      ["Bedroom", "L 600 × W 600 × H 45 mm · LED 40 W"],
+      ["Living room", "L 650 × W 450 × H 50 mm · LED 60 W"],
+      ["Master bedroom", "L 650 × W 650 × H 50 mm · LED 40 W"],
+      ["Bedroom", "L 600 × W 600 × H 50 mm · LED 40 W"],
       ["Materials", "PC · aluminum · steel"],
       ["Mounting", "Surface (flush) ceiling mount"],
       ["Light", "Edge-lit LED, light guide + opal diffuser"]
@@ -67,7 +69,7 @@ window.DETAILS = {
         "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers. Each tier is set apart by one thing: form, material or experience. FLOS is a main light in the middle tier, where the upgrade is material and finish.",
         "래미안 아파트 유상옵션으로 조명 31개를 세 단계로 나눠 제안했습니다. 단계마다 차이를 내는 기준이 다릅니다. 형태, 소재, 경험입니다. 제가 디자인한 FLOS는 소재와 마감으로 차이를 내는 가운데 단계, Luxury의 메인등입니다."
       ],
-      stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["45", "mm", "FLOS, in every size"]],
+      stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["50", "mm", "FLOS, in every size"]],
       tiers: [
         ["Basic", "슬림 · 베젤리스", "Form with less to it. Main lights for the living room, master bedroom and bedrooms.", "덜어낼수록 선명해지는 형태입니다. 거실, 안방, 침실 메인등."],
         ["Luxury", "소재와 마감", "Material and finish you notice up close. Living room and bedroom main lights, dining downlights.", "가까이서 알아보는 소재와 마감입니다. 거실·침실 메인등과 다이닝 매입등. FLOS가 이 단계에 들어갑니다.", true],
@@ -109,11 +111,12 @@ window.DETAILS = {
         "The end caps step in layers, which softens the cut end of a straight extrusion."
       ]
     ],
-    dwgSrc: "Redrawn from the spec sheet · schematic · mm", dwgSrcKr: "시방서 치수로 다시 그린 개략도",
+    dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
     figs: [
-      ["elev", "Pendant elevation, 1:10", 12]
+      ["cad-multi-elev", "Pendant elevation", 8],
+      ["cad-multi-end", "End view · body 27.6 wide", 4]
     ],
-    asm: "exploded",
+    asm: "cad-multi-x",
     cmf: [
       ["Matte white", "PANTONE 11-4800 TPX, wings · caps · bracket", "#ebeae5"],
       ["Raw aluminum", "Extruded body, unpainted", SW.alu],
@@ -237,7 +240,7 @@ window.DETAILS = {
 (() => {
   const X = {
     flos: {
-      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 45mm 안에서 끝냈습니다.",
+      kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다. 엣지 조명 패널 둘레에 투명 PC를 계단처럼 쌓은 테두리를 제안했고, 두께는 50mm 안에서 끝냈습니다.",
       q: ["How can a ceiling light", "feel lighter than the ceiling?"],
       qkr: "천장보다 가벼워 보이는 천장등",
       dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
@@ -285,8 +288,8 @@ window.DETAILS = {
           "Three layouts were compared: both ends, center, and center with a new end cap. Holding the body from the middle gave the best proportion, and it matches the structure: the LED driver sits in the center flange. The third layout was chosen."
         ]
       ],
-      figs: [["elev", "Front elevation · 1050 × 70", 12], ["endcap", "End cap · 70.4 × 54.6", 4], ["options", "Suspension options — center selected", 8]],
-      asm: "exploded", dwgSrc: "Redrawn from the spec sheet · schematic · mm", dwgSrcKr: "시방서 치수로 다시 그린 개략도",
+      figs: [["cad-ind-elev", "Front elevation · 1050 × 487", 12], ["cad-ind-end", "End cap · 54.6 × 70.4", 4], ["cad-ind-iso", "Isometric, from below", 8]],
+      asm: "cad-ind-x", dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
       cmf: [
         ["Satin silver", "End cap, flange, wire adjuster · satin plating, horizontal hairline", "linear-gradient(90deg,#c9c9c9,#efefef 40%,#bdbdbd 70%,#e6e6e6)"],
         ["Aluminum body", "Extruded, anodized silver", "#cfd0d0"],
@@ -325,10 +328,10 @@ window.DETAILS = {
       ],
       specs: [
         ["Size", "L1050 × D55 × H70 mm"],
-        ["Material", "PC, aluminum"],
+        ["Material", "Aluminum, PC, ABS"],
         ["Power", "Main 21 W · indirect 11 W"],
         ["LED", "LM281B+"],
-        ["Color temp.", "Main 6500 K (CL) / 2700 K (WL) · indirect 2700 K"],
+        ["Color temp.", "Main 6500 K or 2700 K (two versions) · indirect 2700 K"],
         ["Mounting", "Ceiling, pendant"],
         ["Finish", "Satin plating, horizontal hairline"]
       ],

@@ -342,3 +342,9 @@
   };
   window.drawing = (slug, key) => (D[slug] && D[slug][key] ? D[slug][key]() : "");
 })();
+
+// Rhino 모델에서 Make2D로 뽑은 도면 (img/cad-*.svg). 만드는 법: CLAUDE.md "도면" 항목
+(() => {
+  const old = window.drawing;
+  window.drawing = (slug, key) => (key && key.startsWith("cad-")) ? `<img class="cad" src="img/${key}.svg?v=1209c" alt="" loading="lazy">` : old(slug, key);
+})();

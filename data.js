@@ -43,15 +43,15 @@ window.PROJECTS = [
   {
     slug: "flos",
     theme: "light",
-    tagline: "A 45 mm ceiling light with a three‑tier clear rim.",
+    tagline: "A 50 mm ceiling light with a three‑tier clear rim.",
     title: "Raemian FLOS",
     kr: "래미안 플로스",
     category: "Ceiling Light",
     year: "2026",
     role: "Product Design · 3D Modeling · Rendering",
     client: "Raemian — upgrade-option proposal",
-    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 45 mm thick.",
-    outcome: ["Status", "In progress. The proposal moved to a 500 × 50 mockup, which is in design now."],
+    summary: "A flush-mount main light proposed for Raemian apartments, in three sizes for the living room and bedrooms. Three tiers of clear PC step around an edge-lit panel, and the whole fixture stays 50 mm thick.",
+    outcome: ["Status", "In progress. The proposal moved to a 500 × 500 × 50 mm mockup, which is in design now."],
     body: [
       "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
       "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."

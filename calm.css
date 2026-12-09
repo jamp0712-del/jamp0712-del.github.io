@@ -49,6 +49,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .gx-top { color: var(--mute); border-top: 1px solid var(--line); }
 .gx-name { font-size: var(--t-hero); letter-spacing: -0.04em; line-height: 1.07; margin-top: 18vh; }
 .gx-name > span { display: inline !important; }
+.gx-name.fit .l1 + .l2 { margin-left: .25em; }
 
 .gx-name.fit { font-size: var(--t-xl); letter-spacing: -0.04em; line-height: 1.07; }
 .gx-name .chip, .gx-name sup { display: none !important; }

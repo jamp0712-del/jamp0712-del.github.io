@@ -38,7 +38,7 @@
       "FLOS",
       "Three tiers of clear PC step back around an edge-lit panel. Each tier catches some of the light, so the rim glows."
     ], from: "Flat panel", to: "Layered edge",
-      close: ["flos-d2.webp"] },
+      close: ["flos-d3.webp"] },
     "multi-lighting": { head: ["The family shares", "a single die."], a: [
       "One light, one tool",
       "Every room gets its own light, and every light its own extrusion and injection tools. Apartment volumes are too small to pay them back."

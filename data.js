@@ -56,7 +56,7 @@ window.PROJECTS = [
       "Most main lights in new apartments are a flat white panel. The question was whether a ceiling light could look lighter than the ceiling it is fixed to.",
       "The rim section and trim are the same in all three sizes, so the living room and the bedrooms share one family of lights."
     ],
-    chip: "flos-d2.webp",
+    chip: "flos-d3.webp",
     cover: "flos-08.webp",
     gallery: [
       ["flos-16.webp"],

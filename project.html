@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1209e">
-<link rel="stylesheet" href="project.css?v=1209e">
-<link rel="stylesheet" href="fx.css?v=1209e">
-<link rel="stylesheet" href="up.css?v=1209e">
-<link rel="stylesheet" href="calm.css?v=1209e">
+<link rel="stylesheet" href="style.css?v=1209f">
+<link rel="stylesheet" href="project.css?v=1209f">
+<link rel="stylesheet" href="fx.css?v=1209f">
+<link rel="stylesheet" href="up.css?v=1209f">
+<link rel="stylesheet" href="calm.css?v=1209f">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1209e"></script>
-<script src="details.js?v=1209e"></script>
-<script src="drawings.js?v=1209e"></script>
-<script src="vs.js?v=1209e"></script>
-<script src="kr.js?v=1209e"></script>
-<script src="common.js?v=1209e"></script>
-<script src="fx.js?v=1209e"></script>
-<script src="up.js?v=1209e"></script>
+<script src="data.js?v=1209f"></script>
+<script src="details.js?v=1209f"></script>
+<script src="drawings.js?v=1209f"></script>
+<script src="vs.js?v=1209f"></script>
+<script src="kr.js?v=1209f"></script>
+<script src="common.js?v=1209f"></script>
+<script src="fx.js?v=1209f"></script>
+<script src="up.js?v=1209f"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -102,7 +102,7 @@
       ${lab(`(Direction) <i>${KU.dir}</i>`, esc(d.dir.label), esc(d.dir.kr), "")}
       <div class="dir2 rv">
         <div class="tx"><h3>${esc(d.dir.t)}</h3><span class="krs">${esc(d.dir.kr)}</span><p>${esc(d.approach)}</p>${kP(K.approach)}</div>
-        ${img(d.dir.img)}
+        <figure class="dir-fig">${img(d.dir.img)}${d.dir.draft ? `<figcaption>${esc(d.dir.draft[0])}<i>${esc(d.dir.draft[1])}</i></figcaption>` : ""}</figure>
       </div>
     </section>`;
   const notes = p.body.map((t, i) => `<p class="note2 rv"><i>✳</i><span>${esc(t)}${(K.body || [])[i] ? `<span class="k">${esc(K.body[i])}</span>` : ""}</span></p>`);

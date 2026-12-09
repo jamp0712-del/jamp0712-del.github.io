@@ -135,26 +135,5 @@ window.PROJECTS = [
       ["linear-01.webp", "linear-02.webp"],
       ["linear-09.webp"]
     ]
-  },
-  {
-    slug: "clear-sconce",
-    study: true,
-    theme: "dark",
-    tagline: "Two bent sheets of acrylic and a band of aluminum.",
-    title: "Clear Wall Sconce",
-    kr: "아크릴 벽등",
-    category: "Wall Light",
-    year: "2026",
-    role: "Product Design · Rendering",
-    client: "In-house",
-    summary: "A wall light made of a brushed aluminum band and two heat-bent acrylic sheets. Light travels through the sheets and leaves at their curled edges, above and below the band.",
-    body: [
-      "The acrylic is bent instead of framed, so every edge works as a light guide. The band was left plain on purpose; what matters is the light on the wall."
-    ],
-    chip: "sconce-d1.webp",
-    cover: "sconce-01.webp",
-    gallery: [
-      ["sconce-02.webp", "sconce-03.webp"]
-    ]
   }
 ];

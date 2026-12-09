@@ -1,6 +1,6 @@
 // 제품 상세: 브리프, 디자인 포인트, 도면, 분해도, CMF, 프로세스, 스펙, 부품
 // 실제 자료 기준: FLOS(래미안 제안서 사이즈·와트·재질), 멀티라이팅(시방서 부품·치수·마감, 팝업 스펙, 중간보고 컨셉)
-// 근거 없는 수치는 두지 않는다. Clear Wall Sconce · Linear Table Light는 스터디라 사양·부품·도면 없음.
+// 근거 없는 수치는 두지 않는다. Linear Table Light는 스터디라 사양·부품·도면 없음.
 // 도면은 자료에 있는 바깥 치수만 다시 그린 개략도(dwgSrc). 내부 구조를 추정한 도면은 뺐다.
 // parts 번호 = 도면 콜아웃 번호(①②③…). parts: [이름, 재질·마감, 사이즈(선택), 수량(선택)]
 // cmf: [이름, 설명, 스와치 CSS background]
@@ -78,21 +78,6 @@ window.DETAILS = {
     },
   },
 
-  "clear-sconce": {
-    brief: "A wall light for corridors and bedside walls. Switched off, it is a small piece on the wall; switched on, it lights the wall above and below.",
-    approach: "Light travels inside the acrylic. A brushed aluminum band holds the LEDs; the clear sheets above and below guide the light through their thickness and let it out at the curled edges.",
-    points: [
-      ["Bent sheet", "Each acrylic sheet is heat-bent from one piece. No frame and no visible screws."],
-      [
-        "Light above and below",
-        "Light leaves the band in both directions, enough to frame a doorway or a bedhead."
-      ],
-      [
-        "Plain band",
-        "A brushed aluminum band with a slight curve holds both sheets. Nothing else is added to it."
-      ]
-    ]
-  },
 
   "multi-lighting": {
     brief: "Auxiliary lights in new apartments (wall, powder-room, stair and corridor lights) are rarely upgraded. A separate product for each room means new extrusion and injection tools every time, and apartment volumes are too small to pay them back. So I designed the structure first: one extrusion that can be cut, dressed and lit in different ways.",
@@ -245,12 +230,6 @@ window.DETAILS = {
       qkr: "천장보다 가벼워 보이는 천장등",
       dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
     },
-    "clear-sconce": {
-      kr: "복도와 침대 옆 벽을 위한 벽등입니다. 꺼져 있을 땐 벽에 붙은 작은 물건이고, 켜지면 위아래로 벽을 비춥니다.",
-      q: ["No frame.", "Just a bent sheet."],
-      qkr: "빛은 재료가 옮깁니다",
-      dir: { label: "Design direction", t: "Bent, not framed", kr: "프레임 대신 구부린 아크릴", img: "sconce-02.webp" }
-    },
     "multi-lighting": {
       kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 자르고, 덧붙이고, 빛의 방향을 바꿀 수 있는 압출 하나입니다.",
       q: ["One die.", "A whole family of light."],
@@ -276,7 +255,7 @@ window.DETAILS = {
       kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
-      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp" },
+      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp", draft: ["Early draft render, before the final mockup.", "최종 목업 전 초안 렌더입니다."] },
       points: [
         ["Both faces lit", "21 W down for the table, 11 W at 2700 K up for the ceiling."],
         [
@@ -431,8 +410,7 @@ window.DETAILS = {
     "multi-lighting": ["story", "vs", "points", "asm", "real", "process", "gal", "close", "dwg", "cmf", "specs"],
     "industrial-pendant": ["story", "vs", "dir", "points", "dwg", "real", "gal", "close", "asm", "process", "cmf", "specs"],
     flos: ["story", "line", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
-    "linear-desk": ["story", "vs", "gal", "close", "real", "points"],
-    "clear-sconce": ["story", "vs", "gal", "close", "points"]
+    "linear-desk": ["story", "vs", "gal", "close", "real", "points"]
   };
   for (const k in ORDER) X[k].order = ORDER[k];
   for (const k in X) window.DETAILS[k] = Object.assign(window.DETAILS[k] || {}, X[k]);

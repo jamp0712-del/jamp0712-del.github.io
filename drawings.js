@@ -118,33 +118,6 @@
         ${isoCo(cx, 44, 90, 26, 2)}${isoCo(cx, 100, 186, 125, 1)}${isoCo(cx, 156, 182, 121, 3)}${isoCo(cx, 206, 182, 121, 4)}
         ${isoCo(cx, 258, 186, 125, 5)}${isoCo(cx, 312, 192, 131, 7)}${isoCo(cx, 372, 196, 135, 6)}`); },
     },
-    "clear-sconce": {
-      front: () => svg("0 0 360 380", `
-        <line class="cl" x1="180" y1="20" x2="180" y2="326"/>
-        <path class="l acr" d="M54 131 V50 Q54 40 64 40 H296 Q306 40 306 50 V131 Z"/>
-        <path class="l acr" d="M54 215 V296 Q54 306 64 306 H296 Q306 306 306 296 V215 Z"/>
-        <line class="l thin" x1="60" y1="47" x2="300" y2="47"/><line class="l thin" x1="60" y1="299" x2="300" y2="299"/>
-        <rect class="l body" x="54" y="131" width="252" height="84"/>
-        ${Array.from({ length: 13 }, (_, i) => `<line class="l thin" x1="58" y1="${137 + i * 6}" x2="302" y2="${137 + i * 6}" opacity=".25"/>`).join("")}
-        <rect class="l" style="fill:METAL" x="50" y="131" width="4" height="84"/><rect class="l" style="fill:METAL" x="306" y="131" width="4" height="84"/>
-        <rect class="glow" x="56" y="127" width="248" height="3"/><rect class="glow" x="56" y="216" width="248" height="3"/>
-        ${co(150, 172, 22, 186, 2)}${co(140, 86, 22, 86, 4)}${co(140, 262, 22, 262, 5)}${co(52, 140, 22, 132, 6)}
-        ${dimH(54, 306, 352, "180", 310)}${dimV(40, 306, 336, "190", 306)}`),
-      side: () => svg("0 0 300 380", `
-        <rect x="16" y="20" width="14" height="330" fill="HATCH"/><line class="l" x1="30" y1="20" x2="30" y2="350"/>
-        <rect class="l" style="fill:METAL" x="30" y="147" width="6" height="52"/>
-        <path class="l" style="fill:METAL" d="M36 131 H96 Q126 173 96 215 H36 Z"/>
-        <path class="l" style="fill:var(--bg)" d="M42 137 H92 Q116 173 92 209 H42 Z"/>
-        <rect class="l pcb" x="44" y="137" width="30" height="3"/><rect class="l pcb" x="44" y="206" width="30" height="3"/>
-        <rect class="glow" x="46" y="133" width="26" height="4"/><rect class="glow" x="46" y="209" width="26" height="4"/>
-        <path class="acr-thick" d="M100 131 Q66 131 62 108 V60 Q62 40 82 34"/><path class="l" d="M100 131 Q66 131 62 108 V60 Q62 40 82 34"/>
-        <path class="acr-thick" d="M100 215 Q66 215 62 238 V286 Q62 306 82 312"/><path class="l" d="M100 215 Q66 215 62 238 V286 Q62 306 82 312"/>
-        ${ray(50, 128, 36, 40)}${ray(58, 128, 50, 26)}${ray(50, 218, 36, 306)}${ray(58, 218, 50, 320)}
-        ${ray(70, 104, 96, 30)}${ray(70, 242, 96, 316)}
-        ${note(150, 30, "UP-LIGHT WASHES THE WALL")}${note(150, 340, "DOWN-LIGHT WASHES THE WALL")}
-        ${co(33, 192, 210, 222, 1)}${co(104, 176, 210, 176, 2)}${co(62, 135, 210, 136, 3)}${co(62, 84, 210, 84, 4)}${co(62, 262, 210, 262, 5)}
-        ${dimH(30, 111, 364, "60", 318)}`)
-    },
     "multi-lighting": {
       // 실제 시방서 치수 기준 (3 unit = 1 mm). 몸체 27.6 × 70.4, 날개 95, 앤드캡 96 × 39
       profile: () => svg("0 0 260 400", `

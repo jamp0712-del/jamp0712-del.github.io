@@ -219,3 +219,8 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
   .sx { height: 78svh; }
   .mf { grid-template-columns: 1fr 1fr; }
 }
+
+/* 디자인 방향 이미지 캡션 (초안 표시) */
+.dir-fig { margin: 0; }
+.dir-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--mute, #8e8e93); }
+.dir-fig figcaption i { font-style: normal; margin-left: 8px; }

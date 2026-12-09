@@ -20,10 +20,6 @@
       S(`${table}${person(70, 110)}${person(290, 110)}<path d="M180 170 v-70 l26 -16" class="k"/><path d="M196 78 l26 -2 4 14 -24 6z" class="k f"/><path d="M212 96 l-14 60" class="r"/><text x="180" y="40" class="tx2">a lamp head in between</text>`),
       S(`${table}${person(70, 110)}${person(290, 110)}<path d="M110 170 v-76 q0 -6 6 -6 h128 q6 0 6 6 v76" class="k"/><line x1="118" y1="90" x2="242" y2="90" class="a"/>${rays(124, 236, 96, 7, 60)}<text x="180" y="40" class="tx2">one line, even along the table</text>`)
     ],
-    "clear-sconce": [
-      S(`<line x1="70" y1="20" x2="70" y2="200" class="k"/><path d="M70 20 l-8 8 M70 60 l-8 8 M70 100 l-8 8 M70 140 l-8 8 M70 180 l-8 8" class="t"/><rect x="70" y="80" width="70" height="60" class="k f"/><path d="M150 110 h40" class="r"/><text x="230" y="114" class="tx3">a closed box</text>`),
-      S(`<line x1="70" y1="20" x2="70" y2="200" class="k"/><path d="M70 20 l-8 8 M70 60 l-8 8 M70 100 l-8 8 M70 140 l-8 8 M70 180 l-8 8" class="t"/><rect x="70" y="96" width="44" height="28" class="k f"/><path d="M78 96 v-26 q0 -16 18 -22 M78 124 v26 q0 16 18 22" class="a"/><path d="M76 66 q-2 -30 -2 -40 M76 154 q-2 30 -2 40" class="r"/><text x="230" y="114" class="tx3">light runs the acrylic</text>`)
-    ],
     "cove-studies": [
       S(`${ceil}<path d="M60 40 v30 h60 v-14 h120 v14 h60 v-30" class="k"/><text x="180" y="130" class="big">?</text><text x="180" y="200" class="tx1">decided after it is built</text>`),
       S(`${[0, 1, 2].map(i => `<rect x="${44 + i * 96}" y="56" width="80" height="56" class="k f"/><path d="M${52 + i * 96} 70 h64" class="${i === 1 ? "a" : "r"}"/>`).join("")}<path d="M172 128 l8 8 16 -18" class="k"/><text x="180" y="200" class="tx1">chosen from renders first</text>`)
@@ -48,12 +44,7 @@
     ], from: "Tool per product", to: "One die, many products",
       close: ["multi-d3.webp"] },
     "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A head stands between the people across the table and lights one spot."], b: ["Linear Table Light", "A thin bar runs the length of the table and turns down into its legs."], from: "Point light", to: "Line of light",
-      close: ["linear-d1.webp", "linear-d2.webp"] },
-    "clear-sconce": { head: ["No frame.", "Just a bent sheet."], a: ["Shaded box", "A closed shade hides the source. The wall around it stays flat."], b: [
-      "Clear Wall Sconce",
-      "Two bent acrylic sheets carry light through their thickness and let it out at the edges, onto the wall above and below."
-    ], from: "Shade", to: "Light guide",
-      close: ["sconce-d1.webp", "sconce-d2.webp"] }
+      close: ["linear-d1.webp", "linear-d2.webp"] }
   };
   V["industrial-pendant"] = { head: ["Down to the table,", "up to the ceiling."], a: [
     "Plain linear pendant",

@@ -1,0 +1,182 @@
+/* 시스템 레이어 (맨 마지막에 로드). 기준은 ref/README.md 4장(Polestar · BKID 분석)입니다.
+   색 4가지 · 글자 크기 13/16/30/110(+히어로 1회) · 굵기 400 · 라운드 0 · 그림자 0
+   · 1440에서 좌우 112px · 12단 32px · 움직임은 0.2초 피드백 또는 1.2초 전환 */
+:root, body.pp {
+  --bg: #fff; --ink: #000; --mute: rgba(0, 0, 0, .6); --soft: rgba(0, 0, 0, .6);
+  --line: #d8d8d8; --tile: #f0f0f0; --card: #f0f0f0; --acc: #000;
+  --w: 1440px; --pad: clamp(20px, 7.8vw, 112px); --gap: 32px;
+  --t-s: 13px; --t-m: 16px; --t-l: clamp(24px, 2.1vw, 30px); --t-xl: clamp(52px, 7.6vw, 110px); --t-hero: clamp(80px, 15.8vw, 228px);
+  --ease: cubic-bezier(.22, .61, .36, 1); --slow: cubic-bezier(.75, 0, .29, 1);
+}
+body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-height: 1.5; letter-spacing: -0.01em; }
+::selection { background: #000; color: #fff; }
+
+/* ---------- 굵기 · 대문자 ---------- */
+.pp h1, .pp h2, .pp h3, .pp h4, .pp th, .pp .gx-name, .pp .bl-t, .pp .xp-stats b, .pp .ln-stats b, .pp .xp-list .yr, .pp .gx-st, .pp .chap .no { font-weight: 400 !important; }
+.pp b, .pp strong { font-weight: 500 !important; }
+.pp .gx-name, .pp .chap h3, .pp .dir2 h3, .pp .mk-log h4, .pp .vs .pan .tg { text-transform: none !important; }
+
+/* ---------- 크기 단계: L(30) ---------- */
+.pp .say h2, .pp .contact2 h2, .pp .mk-h, .pp .dir2 h3, .pp .chap h3, .pp .next2 .t, .pp .ttl h1, .pp .mk-log h4,
+.pp .note2, .pp .gx-foot .gx-st, .pp .xp-list h4, .pp .mf-a p {
+  font-size: var(--t-l) !important; line-height: 1.07 !important; letter-spacing: -0.04em !important; max-width: none;
+}
+.pp .say h2 span, .pp .contact2 h2 span, .pp .chap h3 i, .pp .gx-foot .gx-st, .pp .mk-h span, .pp .mf-a p span { color: var(--mute) !important; }
+.pp .gx-foot .gx-st b { color: var(--ink) !important; font-weight: 400 !important; }
+/* M(16) */
+.pp .say .h-kr, .pp .contact2 .h-kr, .pp .gx-foot .st-kr, .pp .say p, .pp .say p.kr, .pp .gx-foot .side p, .pp .gx-foot .side p.kr,
+.pp .xp-list p, .pp .xp-list p.k, .pp .dir2 p, .pp .dir2 p.k, .pp .note2 .k, .pp .pts2 h4, .pp .gx-idx a, .pp .gx-idx a b {
+  font-size: var(--t-m) !important; line-height: 1.5 !important; letter-spacing: -0.01em !important; font-weight: 400 !important;
+}
+.pp .say .h-kr, .pp .contact2 .h-kr, .pp .gx-foot .st-kr { color: var(--mute) !important; margin-top: 12px; }
+/* S(13) */
+.pp .gx-top, .pp .lrow, .pp .pj .cat, .pp .chap .no, .pp .chap .sub, .pp .chap .sk, .pp .pts2 p, .pp .pts2 p.k, .pp .pts2 .hk,
+.pp .xp-stats span, .pp .xp-list .hk, .pp .xp-list h4 small, .pp .gx-idx a em, .pp .gx-idx a span, .pp figcaption, .pp .contact2 .lab, .pp .ft {
+  font-size: var(--t-s) !important; line-height: 1.4 !important; letter-spacing: 0 !important;
+}
+.pp .chap .no { color: var(--mute); }
+
+/* ---------- 헤더: 고정하지 않음 ---------- */
+.hd { position: absolute; padding: 26px var(--pad); font-size: var(--t-m); }
+.hd.solid { background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hd.hide { transform: none; }
+.hd .mid { color: var(--mute); }
+.hd nav { gap: 28px; }
+
+/* ---------- 히어로 ---------- */
+.gx-lines, .gx-badge, .gx-mq { display: none !important; }
+.gx { max-width: var(--w); padding-top: 132px; }
+.gx-top { color: var(--mute); border-top: 1px solid var(--line); }
+.gx-name { font-size: var(--t-hero); letter-spacing: -0.055em; line-height: .9; margin-top: 8vh; }
+.gx-name.fit { font-size: var(--t-xl); letter-spacing: -0.045em; line-height: 1; }
+.gx-name .chip, .gx-name sup { display: none !important; }
+.gx-foot { gap: 0 var(--gap); margin-top: 10vh; border-top: 1px solid var(--line); padding-top: 28px; }
+.gx-idx { margin-top: 28px; border-top-color: var(--line); }
+.gx-idx a { padding: 12px 0; border-bottom-color: var(--line); transition: color .2s ease; }
+.gx-idx a:hover { color: var(--mute); padding-left: 0; }
+
+/* ---------- 쇼케이스: 화면 가득 ---------- */
+.sx { margin: 0 0 18vh; height: min(100svh, 1000px); }
+.sx-cap { left: var(--pad); }
+.sx-bar { left: var(--pad); right: var(--pad); }
+.sx-cap b { font-weight: 400 !important; font-size: var(--t-l); letter-spacing: -0.04em; }
+.sx-cap em { font-size: var(--t-m); }
+.sx-s::after { inset: 55% 0 0; background: linear-gradient(to top, rgba(0,0,0,.3), rgba(0,0,0,0)); }
+
+/* ---------- 작업 목록: 대표작 한 폭 + 큰 것·작은 것 비대칭 짝 (ref/directory 4장: Kontrapunkt·ID–C) ---------- */
+.w3-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--ink); }
+.w3-head h2 { grid-column: 1 / 5; font-size: var(--t-l); line-height: 1.07; letter-spacing: -0.04em; }
+.w3-head h2 span { color: var(--mute); margin-left: .2em; }
+.w3-head p { grid-column: 6 / 13; color: var(--mute); font-size: var(--t-m); }
+.w3-head p span { margin-left: 8px; }
+.w3 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px var(--gap); align-items: start; }
+.w3c { display: block; transition-delay: var(--d, 0ms); }
+.w3c:nth-child(1) { grid-column: 1 / -1; }
+.w3c:nth-child(4n+2) { grid-column: 1 / 5; }
+.w3c:nth-child(4n+3) { grid-column: 5 / 13; }
+.w3c:nth-child(4n+4) { grid-column: 1 / 9; }
+.w3c:nth-child(4n+5) { grid-column: 9 / 13; }
+.w3c .ph { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--tile); }
+.w3c:nth-child(1) .ph { aspect-ratio: 2 / 1; }
+.w3c .ph img { height: 100%; object-fit: cover; transition: transform 1.2s var(--slow), opacity .8s var(--ease); }
+.w3c .ph::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .42); opacity: 0; transition: opacity .3s ease; }
+.w3o { position: absolute; left: 20px; bottom: 18px; z-index: 1; color: #fff; font-size: var(--t-m); opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .35s ease; }
+.w3c:hover .ph::after, .w3c:focus-visible .ph::after { opacity: 1; }
+.w3c:hover .w3o, .w3c:focus-visible .w3o { opacity: 1; transform: none; }
+.w3c:hover .ph img { transform: scale(1.03); }
+.w3m { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; }
+.w3m b { font-size: var(--t-m); font-weight: 400 !important; letter-spacing: -0.01em; }
+.w3m > span { font-size: var(--t-s); color: var(--mute); margin-top: 6px; }
+.w3t { font-size: var(--t-m); color: var(--ink); max-width: 36em; }
+.w3t span { display: block; color: var(--mute); word-break: keep-all; }
+
+/* ---------- 소개: 왼쪽 제목 / 오른쪽 문단 ---------- */
+.home .say { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); padding-top: 20vh; padding-bottom: 16vh; }
+.home .say h2 { grid-column: 1 / 5; }
+.home .say .cols { grid-column: 6 / 13; margin-top: 0 !important; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+.home .say .cols p + p { margin-top: 16px; }
+
+/* ---------- 챕터 카드 ---------- */
+.chaps { max-width: var(--w); gap: 6px; }
+.chap { background: var(--card); }
+.chap > header { border-bottom: 1px solid var(--line); align-items: start; }
+.chap.dark { background: #000; }
+.chap.dark > header { border-color: #333; }
+.chips li { border-radius: 0 !important; }
+
+/* 경력 */
+.xp { --acc: #fff; }
+.xp-stats div { border-top-color: #333; }
+.xp-stats b, .ln-stats b { font-size: clamp(44px, 4.4vw, 64px) !important; letter-spacing: -0.045em !important; line-height: 1 !important; }
+.xp-stats sup { color: rgba(255,255,255,.6); }
+.xp-line .bar { height: 1px; border-radius: 0; background: #333; }
+.xp-line .seg { border-radius: 0; background: #666; }
+.xp-line .seg + .seg { box-shadow: -3px 0 0 #000; }
+.xp-line .seg em { font-weight: 400; }
+.xp-line .dot { width: 7px; height: 7px; margin-top: -3.5px; right: -3px; }
+.xp-line .dot::after { display: none; }
+.xp-list li { border-top-color: #333; }
+.xp-list .yr { font-size: var(--t-l) !important; letter-spacing: -0.04em; color: rgba(255,255,255,.6); -webkit-text-stroke: 0 !important; line-height: 1.07 !important; }
+.xp-list li:hover .yr, .xp-list li.now .yr, .xp-list li.now:hover .yr { color: #fff; }
+.xp-list li.now .yr i, .xp-list .yr i { color: rgba(255,255,255,.6); font-size: var(--t-s); }
+
+/* ---------- 연락처 ---------- */
+.contact2 { padding-top: 22vh; }
+.contact2 .bl { margin-top: 8vh; }
+.bl, .bl li { border-color: transparent; }
+.bl a { padding: 0; }
+.bl-t { font-size: var(--t-xl); letter-spacing: -0.045em; line-height: 1.02; }
+.bl svg { width: clamp(24px, 2.4vw, 40px); height: clamp(24px, 2.4vw, 40px); }
+.bl a::before { display: none; }
+.bl a:hover .bl-t, .bl a:hover .bl-k { transform: none; color: var(--mute); transition: color .2s ease; }
+.bl a:hover svg { transform: translateX(6px); }
+.contact2 .mail, .mf-btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 32px 0 16px; margin-left: 0;
+  border: 1px solid var(--ink); font-size: var(--t-m); font-weight: 400; background: transparent; color: var(--ink); transition: background .2s ease, color .2s ease;
+}
+.contact2 .mail { margin-top: 48px; }
+.contact2 .mail::before { display: none; }
+.contact2 .mail:hover, .mf-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ---------- 푸터 ---------- */
+.mf { margin: 22vh 0 0; padding: 48px var(--pad) 56px; border-top: 0; background: var(--tile); grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 32px var(--gap); font-size: var(--t-s); }
+.mf h4 { font-size: var(--t-s); color: var(--mute); }
+.mf li a, .mf li span { font-weight: 400; font-size: var(--t-s); }
+.mf ~ .ft, .ft { margin: 0; padding: 20px var(--pad) 40px; background: var(--tile); border-top: 1px solid var(--line); color: var(--mute); }
+
+/* ---------- 프로젝트 페이지 ---------- */
+.vs .pan, .mk-why li, .mk-next li { background: var(--card); }
+.vs .pan .tg { font-weight: 400; letter-spacing: 0; font-size: var(--t-s); border-radius: 0; }
+.vs .pan.on { background: #000; }
+.vs .pan.on .tg { background: #fff; color: #000; }
+.vsg .a { stroke: currentColor; stroke-width: 2; }
+.note2 i { color: var(--mute); }
+.mk-next li.now .n { color: var(--ink); font-weight: 400; }
+.nx-g:hover .gx-name { color: var(--mute); }
+.lrow { border-top-color: var(--line); color: var(--mute); }
+.lrow span:first-child { color: var(--ink); font-weight: 400; }
+.pp .ph { border-radius: 0 !important; }
+
+/* ---------- FX 잔여물 ---------- */
+.fx-prog { height: 1px; background: var(--ink); }
+.fx-live { background: rgba(0,0,0,.4); animation: none; }
+.fx-grain, .fx-cut, .fx-in, .fx-end { display: none !important; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 820px) {
+  :root, body.pp { --gap: 16px; }
+  .hd { padding: 18px var(--pad); grid-template-columns: 1fr auto; }
+  .hd .mid { display: none; }
+  .hd nav { gap: 18px; }
+  .gx { padding-top: 96px; }
+  .w3 { grid-template-columns: 1fr; gap: 40px; }
+  .w3 .w3c { grid-column: 1 / -1 !important; }
+  .w3c:nth-child(1) .ph { aspect-ratio: 3 / 2; }
+  .w3-head { display: block; }
+  .w3-head p { margin-top: 8px; }
+  .home .say { display: block; }
+  .home .say .cols { display: block; margin-top: 28px !important; }
+  .home .say .cols > div + div { margin-top: 18px; }
+  .sx { height: 78svh; }
+  .mf { grid-template-columns: 1fr 1fr; }
+}

@@ -63,15 +63,21 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .sx-cap em { font-size: var(--t-m); }
 .sx-s::after { inset: 55% 0 0; background: linear-gradient(to top, rgba(0,0,0,.3), rgba(0,0,0,0)); }
 
-/* ---------- 작업 목록: 3열 썸네일 ---------- */
+/* ---------- 작업 목록: 대표작 한 폭 + 큰 것·작은 것 비대칭 짝 (ref/directory 4장: Kontrapunkt·ID–C) ---------- */
 .w3-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--ink); }
 .w3-head h2 { grid-column: 1 / 5; font-size: var(--t-l); line-height: 1.07; letter-spacing: -0.04em; }
 .w3-head h2 span { color: var(--mute); margin-left: .2em; }
 .w3-head p { grid-column: 6 / 13; color: var(--mute); font-size: var(--t-m); }
 .w3-head p span { margin-left: 8px; }
-.w3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 6px; }
+.w3 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px var(--gap); align-items: start; }
 .w3c { display: block; transition-delay: var(--d, 0ms); }
+.w3c:nth-child(1) { grid-column: 1 / -1; }
+.w3c:nth-child(4n+2) { grid-column: 1 / 5; }
+.w3c:nth-child(4n+3) { grid-column: 5 / 13; }
+.w3c:nth-child(4n+4) { grid-column: 1 / 9; }
+.w3c:nth-child(4n+5) { grid-column: 9 / 13; }
 .w3c .ph { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--tile); }
+.w3c:nth-child(1) .ph { aspect-ratio: 2 / 1; }
 .w3c .ph img { height: 100%; object-fit: cover; transition: transform 1.2s var(--slow), opacity .8s var(--ease); }
 .w3c .ph::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .42); opacity: 0; transition: opacity .3s ease; }
 .w3o { position: absolute; left: 20px; bottom: 18px; z-index: 1; color: #fff; font-size: var(--t-m); opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .35s ease; }
@@ -80,7 +86,9 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .w3c:hover .ph img { transform: scale(1.03); }
 .w3m { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; }
 .w3m b { font-size: var(--t-m); font-weight: 400 !important; letter-spacing: -0.01em; }
-.w3m span { font-size: var(--t-s); color: var(--mute); }
+.w3m > span { font-size: var(--t-s); color: var(--mute); margin-top: 6px; }
+.w3t { font-size: var(--t-m); color: var(--ink); max-width: 36em; }
+.w3t span { display: block; color: var(--mute); word-break: keep-all; }
 
 /* ---------- 소개: 왼쪽 제목 / 오른쪽 문단 ---------- */
 .home .say { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); padding-top: 20vh; padding-bottom: 16vh; }
@@ -161,7 +169,9 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
   .hd .mid { display: none; }
   .hd nav { gap: 18px; }
   .gx { padding-top: 96px; }
-  .w3 { grid-template-columns: 1fr; gap: 36px; }
+  .w3 { grid-template-columns: 1fr; gap: 40px; }
+  .w3 .w3c { grid-column: 1 / -1 !important; }
+  .w3c:nth-child(1) .ph { aspect-ratio: 3 / 2; }
   .w3-head { display: block; }
   .w3-head p { margin-top: 8px; }
   .home .say { display: block; }

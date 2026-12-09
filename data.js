@@ -84,6 +84,7 @@ window.PROJECTS = [
     ],
     chip: "multi-d3.webp",
     cover: "multi-10.webp",
+    thumb: "multi-d3.webp",
     gallery: [
       ["multi-11.webp"],
       ["multi-08.webp"]
@@ -105,6 +106,7 @@ window.PROJECTS = [
     ],
     chip: "ind-d1.webp",
     cover: "ind-09.webp",
+    thumb: "ind-08.webp",
     gallery: [
       ["ind-07.webp"],
       ["ind-08.webp"]
@@ -128,6 +130,7 @@ window.PROJECTS = [
     ],
     chip: "linear-d1.webp",
     cover: "linear-11.webp",
+    thumb: "linear-02.webp",
     gallery: [
       ["linear-01.webp", "linear-02.webp"],
       ["linear-09.webp"]

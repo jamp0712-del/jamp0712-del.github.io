@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hojun Yu — Industrial Designer</title>
+<meta name="description" content="Hojun Yu — industrial designer in Seoul. Product design, 3D engineering, 3D printing and rendering.">
+<link rel="stylesheet" href="style.css?v=1209h">
+<link rel="stylesheet" href="project.css?v=1209h">
+<link rel="stylesheet" href="fx.css?v=1209h">
+<link rel="stylesheet" href="up.css?v=1209h">
+<link rel="stylesheet" href="calm.css?v=1209h">
+</head>
+<body class="pp home">
+<main id="app"></main>
+<script src="data.js?v=1209h"></script>
+<script src="kr.js?v=1209h"></script>
+<script src="common.js?v=1209h"></script>
+<script src="fx.js?v=1209h"></script>
+<script src="up.js?v=1209h"></script>
+<script>
+  const S = SITE, KS = (window.KR || {}).site || {}, KRP = window.KR || {};
+  const card = (p, i, big) => `
+    <a class="pj ${big ? "big" : ""} rv" href="project.html?p=${p.slug}">
+      <div class="ph"><img src="img/${p.cover}" alt="${esc(p.title)}" ${i ? 'loading="lazy"' : ""}></div>
+      <div class="meta">
+        <span class="no">${pad(i + 1)}</span>
+        <h3>${esc(p.title)} <em>${esc(p.tagline)}</em></h3>
+        <span class="cat">${esc(p.category)} · ${esc(p.year)}<i>View project →</i></span>
+      </div>
+    </a>`;
+  // 배치: 1장 크게, 그다음 2장씩
+  const P = PROJECTS, CS = P.filter(p => !p.study), ST = P.filter(p => p.study);
+  const pairs = (list, off) => { let h = ""; for (let i = 0; i < list.length; i += 2) h += `<div class="pair">${list.slice(i, i + 2).map((p, k) => card(p, off + i + k)).join("")}</div>`; return h; };
+  // 케이스 스터디: 1장 크게, 그다음 2장씩 / 스터디: 2장씩
+  const work = card(CS[0], 0, true) + pairs(CS.slice(1), 1);
+  // 경력 타임라인 바: 2012년부터 오늘까지 비율대로
+  const xpLine = () => {
+    const d = new Date(), NOW = d.getFullYear() + d.getMonth() / 12, A = 2012, span = NOW - A;
+    const at = y => ((y - A) / span * 100).toFixed(2) + "%";
+    const segs = [...S.experience].reverse().map((e, i) => { const to = e.to == null ? NOW : e.to, w = (to - e.from) / span * 100;
+      return `<span class="seg${e.to == null ? " now" : ""}${w < 15 ? " short" : ""}" style="left:${at(e.from)};width:${w.toFixed(2)}%;--d:${i * 0.18}s"><em>${esc(e.k)}</em></span>`; }).join("");
+    const ticks = [2012, 2019, 2021].map(y => `<i style="left:${at(y)}">${y}</i>`).join("") + `<i class="end" style="left:100%">Now</i>`;
+    return `<div class="xp-line" aria-hidden="true"><div class="bar">${segs}<b class="dot"></b></div><div class="ticks">${ticks}</div></div>`;
+  };
+  const studies = pairs(ST, CS.length);
+
+  app.innerHTML = `
+    <section class="gx">
+            <div class="gx-top rv">
+        <span>(Portfolio)</span><span>2025 — 2026</span><span>${esc(S.role)}<br>Seoul, KR</span><span>Index 01—${pad(P.length)}</span>
+      </div>
+      <div class="gx-type">
+      <h1 class="gx-name rv" aria-label="${esc(cap(S.name))}">
+        <span class="l1">Hojun</span>
+        <span class="l2">Yu</span>
+      </h1>
+      </div>
+      <div class="gx-foot rv">
+        <div><p class="gx-st"><b>Sketch to part,</b> mockup to image.</p><p class="st-kr">${esc(KS.hero || "")}</p></div>
+        <div class="side">
+          <ol class="gx-idx">${P.map((p, i) => `<li><a href="project.html?p=${p.slug}"><span>${pad(i + 1)}</span><b>${esc(p.title)}</b><em>${esc(p.category)}${p.study ? " · Study" : ""}</em></a></li>`).join("")}</ol>
+        </div>
+      </div>
+    </section>
+        ${UP.showcase(P)}
+
+    <section class="wrap work3" id="work">
+      <div class="w3-head rv"><h2>Work <span>${pad(P.length)}</span></h2></div>
+      <div class="w3">${P.map((p, i) => `
+        <a class="w3c rv" href="project.html?p=${p.slug}" style="--d:${i ? ((i - 1) % 2) * 80 : 0}ms">
+          <div class="ph"><img src="img/${p.thumb || p.cover}" alt="${esc(p.title)}" ${i > 1 ? 'loading="lazy"' : ""}><span class="w3o">View project →</span></div>
+          <div class="w3m"><b>${esc(p.title)}</b>${p.tagline ? `<p class="w3t">${esc(p.tagline)}${(window.KR && KR[p.slug] && KR[p.slug].tagline) ? ` <span>${esc(KR[p.slug].tagline)}</span>` : ""}</p>` : ""}<span>${esc(p.category)} · ${esc(p.year)}${p.study ? " · Study" : ""}</span></div>
+        </a>`).join("")}
+      </div>
+    </section>
+
+    <section class="wrap say rv" id="info">
+      <h2>One designer, <span>the whole process.</span></h2>
+      <div class="cols"><div>${S.about.map(t => `<p>${esc(t)}</p>`).join("")}</div><div>${(KS.about || []).map(t => `<p class="kr">${esc(t)}</p>`).join("")}</div></div>
+    </section>
+
+    <section class="wrap info2" id="experience">
+      <div class="i2-row rv"><h3 class="i2-l">Experience <i>${esc(KS.expT || "")}</i></h3>
+        <div class="i2-v">${S.experience.map((e, i) => { const [kt, kx] = (KS.exp || [])[i] || []; const now = e.to == null; return `<div class="i2-xp"><span class="yr">${esc(e.y0)} — ${now ? "Now" : esc(e.y1)}</span><div><b>${esc(e.t)}</b><span class="r">${esc(e.r)}</span>${kt ? `<span class="r">${esc(kt)}</span>` : ""}${e.d ? `<p>${esc(e.d)}</p>` : ""}${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div></div>`; }).join("")}</div>
+      </div>
+      <div class="i2-row rv"><h3 class="i2-l">Capabilities <i>${esc(KS.capT || "")}</i></h3>
+        <div class="i2-v">${S.capabilities.map((c, i) => { const [kt, kx] = (KS.caps || [])[i] || []; return `<div class="i2-it"><b>${esc(c.t)}</b>${kt ? `<span class="r">${esc(kt)}</span>` : ""}<p>${esc(c.d)}</p>${kx ? `<p class="k">${esc(kx)}</p>` : ""}</div>`; }).join("")}</div>
+      </div>
+      <div class="i2-row rv"><h3 class="i2-l">Tools <i>${esc(KS.toolT || "")}</i></h3>
+        <div class="i2-v"><p>${S.skills.map(esc).join(", ")}</p></div>
+      </div>
+    </section>
+
+    <section class="wrap contact2 rv">
+      <span class="lab">Contact <i>${esc(KS.contactLab || "")}</i></span>
+      <h2>Let's make <span>the next product.</span></h2>
+      <p class="h-kr">${esc(KS.contact || "")}</p>
+      ${UP.bigList([["mailto:" + S.email, "Write to me", "메일 보내기"], ["#work", "See the work", "작업 보기"], ["#experience", "Experience", "경력 보기"]])}
+      <a class="mail" href="mailto:${esc(S.email)}">${esc(S.email)} →</a>
+    </section>
+
+    <footer class="ft"><span>© ${new Date().getFullYear()} ${esc(cap(S.name))}</span><a class="ul" href="#">Back to top</a></footer>`;
+  header(); UP.foot();
+  reveal(); fadeImgs(); window.FX && FX.init(); UP.init();
+</script>
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:12px/1 -apple-system,system-ui,sans-serif;color:#000;background:#fff;border:1px solid #000;padding:8px 10px;text-decoration:none;letter-spacing:0">Archive 12.11 · 문구 정리 — 버전 목록</a>
+</body>
+</html>

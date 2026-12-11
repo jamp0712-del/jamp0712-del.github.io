@@ -43,6 +43,14 @@
       "One 27.6 × 70.4 mm extrusion, cut to length. Wings, end caps and a diffuser turn it into a wall light or a pendant."
     ], from: "Tool per product", to: "One die, many products",
       close: ["multi-d3.webp"] },
+    "pebble-sensor": { head: ["Not a camera box.", "A pebble."], a: [
+      "Sensor box",
+      "Looks like security hardware, and wall and table use need separate housings."
+    ], b: [
+      "Pebble Sensor",
+      "One pebble body. A 30° magnetic bracket for the wall, a weighted stand for the shelf."
+    ], from: "Device box", to: "One body, two mounts",
+      close: ["pebble-d1.webp"] },
     "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A head stands between the people across the table and lights one spot."], b: ["Linear Table Light", "A thin bar runs the length of the table and turns down into its legs."], from: "Point light", to: "Line of light",
       close: ["linear-d1.webp", "linear-d2.webp"] }
   };

@@ -63,6 +63,27 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "pebble-sensor",
+    theme: "light",
+    tagline: "A LiDAR sensor that runs the lights on its own.",
+    title: "Pebble Sensor",
+    kr: "조약돌 LiDAR 센서 · 벽면형 · 스탠드형",
+    category: "Smart Home Sensor",
+    year: "2026",
+    role: "Product Design · 3D Engineering · Mockup",
+    client: "Product Development Team",
+    summary: "An IoT sensor that detects people with LiDAR and lets AI control the lights. One pebble-shaped body fits two mounts: a 30° magnetic wall bracket and a weighted shelf stand.",
+    outcome: ["Status", "In progress. Mockup CAD and the spec sheet went to the vendor in December 2026."],
+    body: [],
+    chip: "pebble-d1.webp",
+    cover: "pebble-01.webp",
+    thumb: "pebble-01.webp",
+    gallery: [
+      ["pebble-02.webp"],
+      ["pebble-03.webp"]
+    ]
+  },
+  {
     slug: "multi-lighting",
     theme: "light",
     tagline: "One extrusion, cut to length.",

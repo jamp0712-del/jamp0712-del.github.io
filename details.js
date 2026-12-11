@@ -156,6 +156,45 @@ window.DETAILS = {
     ]
   },
 
+  "pebble-sensor": {
+    brief: "Presence sensors usually look like security cameras: a dark box on the wall. This one is meant to sit in the home as an object, with the LiDAR module, boards and USB-C port inside a smooth 102 mm pebble.",
+    approach: "The front and rear covers meet on one parting line, and only the mount changes. On the wall, two magnets in the rear cover hold it on a 30° bracket. On a shelf, it drops into a stand weighted with a steel plate.",
+    points: [
+      ["Tilted 30° on the wall", "The bracket holds the body 30° down, so the LiDAR looks at the floor where people walk. Two 4 mm magnets hold it, and it lifts off without tools."],
+      ["Weighted stand", "An 84 g steel plate and a non-slip pad sit in the base of the stand, so the tall body stays upright on a shelf."],
+      ["Ready for the mockup shop", "Walls are at least 2.6 mm, gaps too narrow for the cutter were filled, and the logo became a 0.4 mm deboss after the shop's feedback."]
+    ],
+    dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
+    figs: [
+      ["cad-pebble-stand", "Stand · front and side", 6],
+      ["cad-pebble-wall", "Wall mount · 30° bracket", 6]
+    ],
+    asm: "cad-pebble-x",
+    parts: [
+      ["Front cover", "ABS · matte stone paint", "102 × 17.3 × 142.4", 1],
+      ["Rear cover", "ABS · matte stone paint, two magnet pockets", "102 × 17.3 × 142.4", 1],
+      ["Stand", "ABS · matte stone paint, 0.4 mm deboss", "111.2 × 53.2 × 40.5", 1],
+      ["Weight plate", "Steel 3.0t, about 84 g", "102.6 × 44.8 × 3", 1],
+      ["Non-slip pad", "Silicone 1.2t", "106.2 × 48.5 × 1.2", 1],
+      ["Wall bracket", "ABS · matte stone paint, two M4 holes", "50 × 43.4 × 58", 1]
+    ],
+    cmf: [
+      ["White stone", "Wall type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#f7f6f2 0%,#eceae4 70%,#e2dfd7 100%)"],
+      ["Beige stone", "Stand type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#e8dfd0 0%,#d7cbb8 70%,#c8bba6 100%)"],
+      ["Steel", "Weight plate inside the stand", SW.steel],
+      ["Dark gray silicone", "Non-slip pad", SW.graphite]
+    ],
+    specs: [
+      ["Body", "102 × 34.6 × 142.4 mm"],
+      ["Wall bracket", "50 × 43.4 × 58 mm · 30° down · 2 magnets"],
+      ["Stand", "111.2 × 53.2 × 40.5 mm · 84 g steel plate"],
+      ["Sensing", "LiDAR presence detection"],
+      ["Control", "AI lighting control over IoT"],
+      ["Finish", "Matte stone paint, white or beige"],
+      ["Mockup", "Wall type × 2, stand type × 1"]
+    ]
+  },
+
   "linear-desk": {
     brief: "A long table, whether a desk at home or a shared bar, needs light along its whole length. A lamp head in the middle gets in the way of the people sitting across from each other.",
     approach: "Reduce the lamp to a line. A slim bar turns down into its legs through one bend, so bar, joint and leg read as a single stroke; the same bar stands on discs along a bar table or clamps to a desk edge.",
@@ -303,6 +342,12 @@ window.DETAILS = {
         rows: [["pair", [["real-ind-warm.webp", "Lit", "쇼룸 스탠드에서 점등한 목업"], ["real-ind-end.webp", "End cap", "사틴 엔드캡과 와이어"]]]]
       }
     },
+    "pebble-sensor": {
+      kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 집 안에 놓인 물건처럼 보이도록, LiDAR 모듈과 기판, USB-C 포트를 폭 102mm의 매끈한 조약돌 몸체 안에 넣었습니다.",
+      q: ["A sensor that looks", "like a pebble."],
+      qkr: "조약돌처럼 생긴 센서",
+      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "pebble-02.webp" }
+    },
     "linear-desk": {
       kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블에는 전체 길이에 고른 빛이 필요합니다. 그런데 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다.",
       q: ["Reduce the lamp", "to a single line."],
@@ -393,6 +438,7 @@ window.DETAILS = {
     "multi-lighting": ["story", "vs", "points", "asm", "real", "process", "gal", "close", "dwg", "cmf", "specs"],
     "industrial-pendant": ["story", "vs", "dir", "points", "dwg", "real", "gal", "close", "asm", "process", "cmf", "specs"],
     flos: ["story", "line", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
+    "pebble-sensor": ["story", "vs", "dir", "gal", "close", "points", "dwg", "asm", "cmf", "specs"],
     "linear-desk": ["story", "vs", "gal", "close", "real", "points"]
   };
   for (const k in ORDER) X[k].order = ORDER[k];

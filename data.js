@@ -75,12 +75,12 @@ window.PROJECTS = [
     summary: "An IoT sensor that detects people with LiDAR and lets AI control the lights. One pebble-shaped body fits two mounts: a 30° magnetic wall bracket and a weighted shelf stand.",
     outcome: ["Status", "In progress. Mockup CAD and the spec sheet went to the vendor in December 2026."],
     body: [],
-    chip: "pebble-d1.webp",
-    cover: "pebble-01.webp",
-    thumb: "pebble-01.webp",
+    chip: "peb-detail.webp",
+    cover: "peb-hero.webp",
+    thumb: "peb-front.webp",
     gallery: [
-      ["pebble-02.webp"],
-      ["pebble-03.webp"]
+      ["peb-wall.webp"],
+      ["peb-wall-side.webp"]
     ]
   },
   {

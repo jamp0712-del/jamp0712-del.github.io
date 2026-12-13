@@ -50,7 +50,7 @@
       "Pebble Sensor",
       "One pebble body. A 30° magnetic bracket for the wall, a weighted stand for the shelf."
     ], from: "Device box", to: "One body, two mounts",
-      close: ["pebble-d1.webp"] },
+      close: ["peb-detail.webp"] },
     "linear-desk": { head: ["Take the lamp head", "off the table."], a: ["Desk lamp", "A head stands between the people across the table and lights one spot."], b: ["Linear Table Light", "A thin bar runs the length of the table and turns down into its legs."], from: "Point light", to: "Line of light",
       close: ["linear-d1.webp", "linear-d2.webp"] }
   };

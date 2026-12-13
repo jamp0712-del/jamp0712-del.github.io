@@ -346,7 +346,7 @@ window.DETAILS = {
       kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 집 안에 놓인 물건처럼 보이도록, LiDAR 모듈과 기판, USB-C 포트를 폭 102mm의 매끈한 조약돌 몸체 안에 넣었습니다.",
       q: ["A sensor that looks", "like a pebble."],
       qkr: "조약돌처럼 생긴 센서",
-      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "pebble-02.webp" }
+      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-front.webp" }
     },
     "linear-desk": {
       kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블에는 전체 길이에 고른 빛이 필요합니다. 그런데 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다.",

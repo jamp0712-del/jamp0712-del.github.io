@@ -72,7 +72,7 @@ window.PROJECTS = [
     year: "2026",
     role: "Product Design · 3D Engineering · Mockup",
     client: "Product Development Team",
-    outcome: ["Status", "In progress. Mockup CAD and the spec sheet went to the vendor in December 2026."],
+    outcome: ["Status", "In progress. The mockup parts were machined and painted in December 2026."],
     chip: "peb-detail.webp",
     cover: "peb-hero.webp",
     scene: "peb-wall-side.webp",

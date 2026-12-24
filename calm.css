@@ -233,6 +233,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .gx-foot .side p.kr { margin-top: 4px; }
 .lrow { display: block; }
 #gal { margin-top: 0; }
+.chaps + #gal { margin-top: 16vh; }
 #dir .dir2 { margin-bottom: 14vh; }
 
 /* 그림 + 캡션: 캡션이 설명을 맡는다 */
@@ -312,6 +313,10 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .intro2 { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); margin-bottom: 40px; }
 .intro2 p { max-width: 32em; }
 .mock { gap: 32px var(--gap); }
+/* 큰 사진 1장, 세로 2장, 큰 사진 1장 */
+.mock.m4 { grid-template-columns: 1fr 1fr; gap: 48px var(--gap); }
+.mock.m4 figure:first-child, .mock.m4 figure:last-child { grid-column: 1 / -1; }
+.mock.m4 figure:first-child .ph img, .mock.m4 figure:last-child .ph img { aspect-ratio: 3 / 2; }
 .mock .ph { background: var(--tile); }
 .mock figcaption { color: var(--mute); }
 .mock figcaption b { color: var(--ink); }

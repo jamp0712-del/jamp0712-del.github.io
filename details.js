@@ -316,7 +316,23 @@ window.DETAILS = {
       kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 LiDAR와 기판, USB-C 포트를 폭 102mm 조약돌 몸체 안에 넣었습니다.",
       q: ["A sensor that looks", "like a pebble."],
       qkr: "조약돌처럼 생긴 센서",
-      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-front.webp" }
+      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-front.webp" },
+      // 실물 목업 (사진 2026.12.16 가공, 12.17 도장). 스탠드의 회사 로고와 뒤쪽 작업실은 지운 사진
+      real: {
+        chap: "Mockup", cls: "m4",
+        lead: "Machined, then sprayed in two stone finishes.",
+        rows: [
+          [
+            "lead",
+            [
+              ["real-peb-hand.webp", "Painted body, beige stone", "베이지 스톤으로 도장한 몸체"],
+              ["real-peb-raw.webp", "Machined, before paint", "도장 전 가공 상태"],
+              ["real-peb-chip.webp", "Paint sample on the parts", "부품 위에 올린 도장 샘플"],
+              ["real-peb-painted.webp", "White and beige, front and rear covers", "화이트와 베이지, 앞뒤 커버"]
+            ]
+          ]
+        ]
+      }
     },
     "linear-desk": {
       kr: "긴 테이블에는 끝까지 고른 빛이 필요한데, 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다. 그래서 바가 그대로 꺾여 다리가 되게 했습니다.",
@@ -381,7 +397,7 @@ window.DETAILS = {
   // 섹션 순서. 사양(specs)과 과정(process)은 여기 없이 맨 아래 접힌 줄로 나온다
   const ORDER = {
     flos: ["story", "line", "dir", "gal", "close", "points", "mock", "dwg", "cmf"],
-    "pebble-sensor": ["story", "dir", "gal", "close", "points", "dwg", "asm", "cmf"],
+    "pebble-sensor": ["story", "dir", "real", "gal", "close", "points", "dwg", "asm", "cmf"],
     "multi-lighting": ["story", "points", "asm", "real", "gal", "close", "dwg", "cmf"],
     "industrial-pendant": ["story", "dir", "points", "dwg", "real", "gal", "close", "asm", "cmf"],
     "linear-desk": ["story", "gal", "close", "real", "points"]

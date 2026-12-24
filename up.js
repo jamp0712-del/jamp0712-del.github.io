@@ -10,7 +10,7 @@
     <section class="sx" aria-label="Selected products">
       <div class="sx-stage">${list.map((p, i) => `
         <a class="sx-s${i ? "" : " on"}" href="project.html?p=${p.slug}" ${i ? 'tabindex="-1" aria-hidden="true"' : ""}>
-          <img src="img/${p.scene || p.cover}" alt="${esc(p.title)}" fetchpriority="${i ? "low" : "high"}">
+          <img src="img/${p.scene || p.cover}" alt="${esc(p.title)}" fetchpriority="${i ? "low" : "high"}"${p.focus ? ` style="object-position:${p.focus}"` : ""}>
           <span class="sx-cap"><b>${esc(p.title)}</b><em>${esc(p.category)} · ${esc(p.year)}</em></span>
         </a>`).join("")}
       </div>

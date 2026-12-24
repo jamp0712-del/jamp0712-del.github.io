@@ -322,7 +322,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .mock figcaption b { color: var(--ink); }
 
 /* ---------- 메인 첫 화면: 이름 한 줄 + 제품 사진 ---------- */
-.gx-h { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-top: 112px; padding-bottom: 32px; }
+.gx-h { max-width: none; display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-top: 112px; padding-bottom: 32px; }
 .gx-h .gx-name { grid-column: 1 / 7; margin-top: 0; }
 .gx-h .gx-lead { grid-column: 7 / 13; }
 .gx-h .gx-st { font-size: var(--t-l) !important; line-height: 1.07; letter-spacing: -0.04em; color: var(--mute); }
@@ -342,7 +342,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
   .cmf2 { grid-template-columns: 1fr 1fr; gap: 24px var(--gap); }
   .gx-h { display: block; padding-top: 88px; padding-bottom: 24px; }
   .gx-h .gx-lead { margin-top: 16px; }
-  .home .sx { height: calc(100svh - 250px); min-height: 400px; }
+  .home .sx { height: calc(100svh - 230px); min-height: 400px; }
   .contact2 .bl-t { font-size: var(--t-l); }
   .home .mf { grid-template-columns: 1fr 1fr; }
 }

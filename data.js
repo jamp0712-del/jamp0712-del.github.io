@@ -2,6 +2,7 @@
 // gallery: 한 줄에 이미지 1장(크게) 또는 2장(반반)
 // 순서 = 사이트 순서. study: true 는 짧은 스터디 페이지
 // 사진: scene = 메인 첫 화면(공간 속 모습), thumb = 메인 Work 목록(제품 단독), cover = 상세 첫 사진. 없으면 cover를 쓴다
+// focus = 메인 첫 화면에서 잘릴 때 남길 위치(가로 세로). 천장등은 위쪽
 window.SITE = {
   name: "HOJUN YU",
   role: "Industrial Designer",
@@ -54,6 +55,7 @@ window.PROJECTS = [
     chip: "flos-d3.webp",
     cover: "flos-08.webp",
     scene: "flos-16.webp",
+    focus: "50% 0%",
     gallery: [
       ["flos-16.webp"],
       ["flos-07.webp"],
@@ -75,7 +77,8 @@ window.PROJECTS = [
     outcome: ["Status", "In progress. The mockup parts were machined and painted in December 2026."],
     chip: "peb-detail.webp",
     cover: "peb-hero.webp",
-    scene: "peb-wall-side.webp",
+    scene: "real-peb-hand-wide.webp",
+    focus: "52% 50%",
     thumb: "peb-front.webp",
     gallery: [
       ["peb-wall.webp"],
@@ -95,6 +98,7 @@ window.PROJECTS = [
     outcome: ["Outcome", "The team review saw a way to lower unit cost in mass production. It was an internal project, so it ended at the mockup."],
     chip: "multi-d3.webp",
     cover: "multi-10.webp",
+    focus: "80% 50%",
     thumb: "multi-d3.webp",
     gallery: [
       ["multi-11.webp"],
@@ -113,6 +117,7 @@ window.PROJECTS = [
     client: "Product Development Team — mockup project 02",
     chip: "ind-d1.webp",
     cover: "ind-09.webp",
+    focus: "50% 8%",
     thumb: "ind-08.webp",
     gallery: [
       ["ind-07.webp"],

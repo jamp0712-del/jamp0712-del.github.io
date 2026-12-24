@@ -10,7 +10,7 @@
     <section class="sx" aria-label="Selected products">
       <div class="sx-stage">${list.map((p, i) => `
         <a class="sx-s${i ? "" : " on"}" href="project.html?p=${p.slug}" ${i ? 'tabindex="-1" aria-hidden="true"' : ""}>
-          <img src="img/${p.cover}" alt="${esc(p.title)}">
+          <img src="img/${p.scene || p.cover}" alt="${esc(p.title)}" fetchpriority="${i ? "low" : "high"}">
           <span class="sx-cap"><b>${esc(p.title)}</b><em>${esc(p.category)} · ${esc(p.year)}</em></span>
         </a>`).join("")}
       </div>
@@ -19,13 +19,12 @@
       <div class="sx-bar">
         <span class="sx-n"><b>01</b> / ${pad(list.length)}</span>
         <ol class="sx-ticks">${list.map((p, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(p.title)}"><i></i></button></li>`).join("")}</ol>
-        <span class="sx-lab">Selected products <i>대표 제품</i></span>
       </div>
     </section>`;
 
   // 대형 링크 목록
   UP.bigList = rows => `<ul class="bl">${rows.map(([href, en, kr]) => `
-    <li><a href="${href}"><span class="bl-t">${esc(en)}</span><span class="bl-k">${esc(kr)}</span>${chev}</a></li>`).join("")}</ul>`;
+    <li><a href="${href}"><span class="bl-t">${esc(en)}</span>${kr ? `<span class="bl-k">${esc(kr)}</span>` : ""}${chev}</a></li>`).join("")}</ul>`;
 
   // 메가 푸터 (.ft 바로 위)
   UP.foot = () => {
@@ -36,11 +35,11 @@
       <section class="mf">
         <div class="mf-a">
           <p><b>${esc(cap(S.name))}</b><br><span>${esc(S.role)}, Seoul</span></p>
-          <a class="mf-btn" href="mailto:${esc(S.email)}">Write to me <i>→</i></a>
+          ${home ? "" : `<a class="mf-btn" href="mailto:${esc(S.email)}">Write to me <i>→</i></a>`}
         </div>
-        <div><h4>Work</h4><ul>${P.map(p => `<li><a href="project.html?p=${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul></div>
+        ${home ? "" : `<div><h4>Work</h4><ul>${P.map(p => `<li><a href="project.html?p=${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul></div>`}
         <div><h4>Index</h4><ul>
-          <li><a href="${H}#work">Case studies</a></li><li><a href="${H}#info">Info</a></li><li><a href="${H}#experience">Experience</a></li></ul></div>
+          <li><a href="${H}#work">Work</a></li><li><a href="${H}#info">Info</a></li><li><a href="${H}#experience">Experience</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li><li><span>Seoul, KR</span></li></ul></div>
       </section>`);

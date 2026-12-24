@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1224a">
-<link rel="stylesheet" href="project.css?v=1224a">
-<link rel="stylesheet" href="fx.css?v=1224a">
-<link rel="stylesheet" href="up.css?v=1224a">
-<link rel="stylesheet" href="calm.css?v=1224a">
+<link rel="stylesheet" href="style.css?v=1224b">
+<link rel="stylesheet" href="project.css?v=1224b">
+<link rel="stylesheet" href="fx.css?v=1224b">
+<link rel="stylesheet" href="up.css?v=1224b">
+<link rel="stylesheet" href="calm.css?v=1224b">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1224a"></script>
-<script src="details.js?v=1224a"></script>
-<script src="drawings.js?v=1224a"></script>
-<script src="vs.js?v=1224a"></script>
-<script src="kr.js?v=1224a"></script>
-<script src="common.js?v=1224a"></script>
-<script src="fx.js?v=1224a"></script>
-<script src="up.js?v=1224a"></script>
+<script src="data.js?v=1224b"></script>
+<script src="details.js?v=1224b"></script>
+<script src="drawings.js?v=1224b"></script>
+<script src="vs.js?v=1224b"></script>
+<script src="kr.js?v=1224b"></script>
+<script src="common.js?v=1224b"></script>
+<script src="fx.js?v=1224b"></script>
+<script src="up.js?v=1224b"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -51,12 +51,11 @@
   const order = (d && d.order) || ["story", "dir", "gal", "close", "points", "dwg", "real", "cmf", "asm"];
   const has = k => order.includes(k);
 
-  let ch = 0;
-  const chap = (title, sub, inner, cls = "", kOver) => {
-    ch++; const [kt, ks] = kOver || KU.chap[title] || [];
+  const chap = (title, sub, inner, cls = "") => {
+    const [kt] = KU.chap[title] || [];
     return `
-    <section class="chap ${cls} rv" id="c${ch}">
-      <header><span class="no">${pad(ch)}</span><div><h3>${esc(title)}${kt ? ` <i>${esc(kt)}</i>` : ""}</h3>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}${ks ? `<span class="sk">${esc(ks)}</span>` : ""}</div><span class="tick">(${pad(ch)}/{{CH}})</span></header>
+    <section class="chap ${cls} rv">
+      <header><h3>${esc(title)}${kt ? ` <i>${esc(kt)}</i>` : ""}</h3>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</header>
       ${inner}
     </section>`;
   };
@@ -132,20 +131,19 @@
       <ol class="ln-row rv">${L.tiers.map(([t, on]) => `<li class="${on ? "on" : ""}">${esc(t)}${on ? ` <span>${esc(on)}</span>` : ""}</li>`).join("")}</ol>
     </section>`;
 
-  // 번호 챕터들 (나오는 순서대로 번호)
+  // 챕터: 흰 바탕에 선 하나, 제목 · 내용
   const C = {
     points: () => d && d.points && chap("Design points", "", `<ol class="pts2">${d.points.map(([t, x], i) => { const [kt, kx] = kAt(K.points, i); return `
-      <li><span class="n">${i + 1}.</span><h4>${esc(t)}</h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}<p>${esc(x)}</p>${kP(kx)}</li>`; }).join("")}</ol>`),
+      <li><div><h4>${esc(t)}</h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}</div><div><p>${esc(x)}</p>${kP(kx)}</div></li>`; }).join("")}</ol>`, "split"),
     dwg: () => d && d.figs && chap("Technical drawings", d.dwgSrc || "", `<div class="dw2"><div class="figs">${d.figs.map(([k, name, span], i) => `
       <figure style="--s:${span}">${drawing(p.slug, k)}<figcaption><b>Fig. ${pad(i + 1)}</b>${esc(name)}</figcaption></figure>`).join("")}</div></div>`, ""),
     real: () => {
       if (!(d && d.real)) return "";
-      let rn = 0;
       const shots = d.real.rows.flatMap(([, fs]) => fs);
       const cls = d.real.studio ? "studio" : `n${Math.min(shots.length, 4)}`;
       const rt = d.real.chap || "Mockup & test";
-      return chap(rt, "", `<p class="intro2">${esc(d.real.lead)}</p>${K.lead ? `<p class="intro2 k">${esc(K.lead)}</p>` : ""}<div class="mock ${cls}">${shots.map(([f, en, kr]) => `
-        <figure>${img(f)}<figcaption><b>${d.real.studio ? "" : `${++rn}. `}${esc(en)}</b>${esc(kr || "")}</figcaption></figure>`).join("")}</div>`, "dark");
+      return chap(rt, "", `<div class="intro2">${two(d.real.lead, K.lead)}</div><div class="mock ${cls}">${shots.map(([f, en, kr]) => `
+        <figure>${img(f)}<figcaption><b>${esc(en)}</b>${esc(kr || "")}</figcaption></figure>`).join("")}</div>`);
     },
     cmf: () => d && d.cmf && chap("Color, material, finish", "", `<ul class="cmf2">${d.cmf.map(([n, , bg], i) => { const [kn] = kAt(K.cmf, i); return `
       <li><div class="sw" style="background:${bg}"></div><b>${esc(n)}</b>${kn ? `<i class="kn">${esc(kn)}</i>` : ""}</li>`; }).join("")}</ul>`),
@@ -166,7 +164,6 @@
     body += O[k] || "";
   }
   if (run) body += `<div class="chaps">${run}</div>`;
-  body = body.replace(/\{\{CH\}\}/g, pad(ch));
   if (F) body += `<section class="wrap folds">${F}</section>`;
 
   // 다음 프로젝트

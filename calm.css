@@ -64,7 +64,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .sx-bar { left: var(--pad); right: var(--pad); }
 .sx-cap b { font-weight: 400 !important; font-size: var(--t-l); letter-spacing: -0.04em; }
 .sx-cap em { font-size: var(--t-m); }
-.sx-s::after { inset: 55% 0 0; background: linear-gradient(to top, rgba(0,0,0,.3), rgba(0,0,0,0)); }
+.sx-s::after { inset: 45% 0 0; background: linear-gradient(to top, rgba(0,0,0,.46), rgba(0,0,0,0)); }
 
 /* ---------- 작업 목록: 대표작 한 폭 + 큰 것·작은 것 비대칭 짝 (ref/directory 4장: Kontrapunkt·ID–C) ---------- */
 .w3-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--ink); }
@@ -101,13 +101,11 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .home .say .cols { grid-column: 6 / 13; margin-top: 0 !important; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
 .home .say .cols p + p { margin-top: 16px; }
 
-/* ---------- 챕터 카드 ---------- */
-.chaps { max-width: var(--w); gap: 6px; }
-.chap { background: var(--card); }
-.chap > header { border-bottom: 1px solid var(--line); align-items: start; }
-.chap.dark { background: #000; }
-.chap.dark > header { border-color: #333; }
-.chips li { border-radius: 0 !important; }
+/* ---------- 챕터: 상자 없이 흰 바탕 + 1px 선 ---------- */
+.chaps { max-width: var(--w); gap: 0; margin-top: 0; }
+.chap { background: none; padding: 16vh 0 0; }
+.chap > header { display: block; margin-bottom: 40px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); }
+.chaps + .wrap { margin-top: 16vh; }
 
 /* 경력 */
 .xp { --acc: #fff; }
@@ -218,17 +216,17 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 
 /* ---------- 상세 페이지: 짧은 글, 네 단계 글자 (2026-12-24) ----------
    본문은 모두 M(16). S(13)는 라벨 · 번호 · 치수에만. 굵기 400/500 */
-.pp .pts2 p, .pp .pts2 p.k, .pp .pts2 .hk, .pp .intro2, .pp .intro2.k, .pp .mk .cols p, .pp .mk .cols p.kr,
+.pp .pts2 p, .pp .pts2 p.k, .pp .pts2 .hk, .pp .intro2 p, .pp .mk .cols p, .pp .mk .cols p.kr,
 .pp .mk-fig figcaption p, .pp .mk-sec li, .pp .cmf2 b, .pp .parts2 li, .pp .spec2 dt, .pp .spec2 dd, .pp .rows p, .pp .rows li > span, .pp .ln-row li {
   font-size: var(--t-m) !important; line-height: 1.5 !important; letter-spacing: -0.01em !important; font-weight: 400 !important;
 }
 .pp .cmf2 b, .pp .parts2 b, .pp .pts2 h4 { font-weight: 400 !important; }
-.pp .chap .tick, .pp .cmf2 .kn, .pp .parts2 .n, .pp .parts2 em, .pp .parts2 i, .pp .parts2 .pk, .pp .parts2 small, .pp .spec2 dt span,
-.pp .rows li > span i, .pp .mk-sec li span, .pp .dw2 figcaption b, .pp .mock figcaption b, .pp .fold summary em, .pp .pts2 .n {
+.pp .cmf2 .kn, .pp .parts2 .n, .pp .parts2 em, .pp .parts2 i, .pp .parts2 .pk, .pp .parts2 small, .pp .spec2 dt span,
+.pp .rows li > span i, .pp .mk-sec li span, .pp .dw2 figcaption b, .pp .mock figcaption b, .pp .fold summary em {
   font-size: var(--t-s) !important; line-height: 1.4 !important; letter-spacing: 0 !important; font-weight: 400 !important;
 }
 .pp .kr, .pp .k { word-break: keep-all; }
-.pp .say p.kr, .pp .dir2 p.kr, .pp .mk .cols p.kr, .pp .mk-fig p.kr, .pp .pts2 p.k, .pp .pts2 .hk, .pp .gx-foot .side p.kr { color: var(--mute) !important; }
+.pp .say p.kr, .pp .dir2 p.kr, .pp .mk .cols p.kr, .pp .mk-fig p.kr, .pp .pts2 p.k, .pp .pts2 .hk, .pp .intro2 p.kr, .pp .gx-foot .side p.kr { color: var(--mute) !important; }
 .pp .say .cols > p:first-child, .pp .dir2 .tx > p:not(.kr), .pp .mk .cols > p:first-child, .pp .pts2 p:not(.k), .pp .gx-foot .side > p:first-child { color: var(--ink) !important; }
 .dir2 .tx p + p.kr, .pts2 p.k { margin-top: 8px; }
 
@@ -266,7 +264,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .fold summary:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .fold summary i, .fold summary em { font-style: normal; color: var(--mute); }
 .fold-in { padding: 4px 0 40px; }
-.chap .fold { border-bottom: 0; margin-top: 24px; }
+.chap .fold { border-bottom: 1px solid var(--line); margin-top: 40px; }
 .chap .fold summary { font-size: var(--t-m); letter-spacing: -0.01em; padding: 16px 0; }
 .chap .fold summary::after { font-size: var(--t-m); }
 .chap .fold-in { padding-bottom: 0; }
@@ -285,9 +283,61 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
   .fold summary { gap: 0 12px; }
 }
 
-/* 어두운 챕터에서 번호 · 보조 글자가 보이게 */
-.chap.dark { --mute: rgba(255, 255, 255, .6); --line: #333; color: #fff; }
 .pp .nx-g .gx-top span:last-child { font-weight: 400; }
 .chap h3 i { display: inline-block; word-break: keep-all; }
 .pp .mk-fig figcaption p:not(.kr), .pp .rows p:not(.kr) { color: var(--ink); }
 @media (max-width: 820px) { .gx-p .gx-foot .side { margin-top: 24px; } .gx-p .gx-foot { gap: 0; } }
+
+/* ---------- 상자 없는 챕터 내용 (2026-12-24) ---------- */
+@media (min-width: 821px) {
+  .chap.split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); }
+  .chap.split::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--line); }
+  .chap.split > header { grid-column: 1 / 5; border-top: 0; margin: 0; }
+  .chap.split > ol { grid-column: 6 / 13; }
+}
+.pts2 { display: block; }
+.pts2 li { display: grid; grid-template-columns: 3fr 4fr; gap: 0 var(--gap); background: none; padding: 16px 0 32px; border-top: 1px solid var(--line); }
+.pts2 li:first-child { border-top: 0; }
+.pts2 h4, .pts2 p { margin-top: 0; }
+.pts2 .hk { margin-top: 0; }
+
+.dw2 .figs { gap: 64px var(--gap); }
+.dw2 figure { background: none; padding: 0; justify-content: flex-end; }
+.dw2 figcaption { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.asm2 { background: none; padding: 0; margin: 0; }
+.cmf2 { grid-template-columns: repeat(4, 1fr); gap: 32px var(--gap); }
+.cmf2 li { background: none; padding: 0; }
+.cmf2 .sw { aspect-ratio: 3 / 2; margin-bottom: 12px; border: 0; }
+
+.intro2 { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); margin-bottom: 40px; }
+.intro2 p { max-width: 32em; }
+.mock { gap: 32px var(--gap); }
+.mock .ph { background: var(--tile); }
+.mock figcaption { color: var(--mute); }
+.mock figcaption b { color: var(--ink); }
+
+/* ---------- 메인 첫 화면: 이름 한 줄 + 제품 사진 ---------- */
+.gx-h { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gap); align-items: end; padding-top: 112px; padding-bottom: 32px; }
+.gx-h .gx-name { grid-column: 1 / 7; margin-top: 0; }
+.gx-h .gx-lead { grid-column: 7 / 13; }
+.gx-h .gx-st { font-size: var(--t-l) !important; line-height: 1.07; letter-spacing: -0.04em; color: var(--mute); }
+.gx-h .gx-st b { font-weight: 400 !important; color: var(--ink); }
+.gx-h .st-kr { margin-top: 8px; font-size: var(--t-m); color: var(--mute); word-break: keep-all; }
+.home .sx { height: calc(100svh - 208px); min-height: 460px; max-height: 1000px; }
+.home .sx-bar { grid-template-columns: 1fr auto; }
+
+/* 연락처는 메일 주소 하나로 */
+.contact2 .bl { margin-top: 40px; }
+.contact2 .bl a { grid-template-columns: 1fr auto; }
+.home .mf { grid-template-columns: 6fr 3fr 3fr; }
+
+@media (max-width: 820px) {
+  .chap { padding-top: 12vh; }
+  .pts2 li, .intro2 { grid-template-columns: 1fr; gap: 8px; }
+  .cmf2 { grid-template-columns: 1fr 1fr; gap: 24px var(--gap); }
+  .gx-h { display: block; padding-top: 88px; padding-bottom: 24px; }
+  .gx-h .gx-lead { margin-top: 16px; }
+  .home .sx { height: calc(100svh - 250px); min-height: 400px; }
+  .contact2 .bl-t { font-size: var(--t-l); }
+  .home .mf { grid-template-columns: 1fr 1fr; }
+}

@@ -1,6 +1,7 @@
 // 포트폴리오 내용은 전부 여기서 수정.
 // gallery: 한 줄에 이미지 1장(크게) 또는 2장(반반)
 // 순서 = 사이트 순서. study: true 는 짧은 스터디 페이지
+// 사진: scene = 메인 첫 화면(공간 속 모습), thumb = 메인 Work 목록(제품 단독), cover = 상세 첫 사진. 없으면 cover를 쓴다
 window.SITE = {
   name: "HOJUN YU",
   role: "Industrial Designer",
@@ -52,6 +53,7 @@ window.PROJECTS = [
     outcome: ["Status", "In progress. A 500 × 500 × 50 mm mockup is in design."],
     chip: "flos-d3.webp",
     cover: "flos-08.webp",
+    scene: "flos-16.webp",
     gallery: [
       ["flos-16.webp"],
       ["flos-07.webp"],
@@ -73,6 +75,7 @@ window.PROJECTS = [
     outcome: ["Status", "In progress. Mockup CAD and the spec sheet went to the vendor in December 2026."],
     chip: "peb-detail.webp",
     cover: "peb-hero.webp",
+    scene: "peb-wall-side.webp",
     thumb: "peb-front.webp",
     gallery: [
       ["peb-wall.webp"],

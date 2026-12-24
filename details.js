@@ -159,8 +159,8 @@ window.DETAILS = {
       ["Wall bracket", "ABS · matte stone paint, two M4 holes", "50 × 43.4 × 58", 1]
     ],
     cmf: [
-      ["White stone", "Wall type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#f7f6f2 0%,#eceae4 70%,#e2dfd7 100%)"],
-      ["Beige stone", "Stand type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#e8dfd0 0%,#d7cbb8 70%,#c8bba6 100%)"],
+      ["White stone", "Wall type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#f7f7f6 0%,#e9e9e8 70%,#dbdbda 100%)"],
+      ["Beige stone", "Stand type · matte paint with fine flecks", "radial-gradient(circle at 30% 30%,#e2d9d0 0%,#cdc2b7 70%,#b9aea3 100%)"],
       ["Steel", "Weight plate inside the stand", SW.steel],
       ["Dark gray silicone", "Non-slip pad", SW.graphite]
     ],

@@ -3,7 +3,8 @@
 // 근거 없는 수치는 두지 않는다. Linear Table Light는 스터디라 사양·부품·도면 없음.
 // 도면은 자료에 있는 바깥 치수만 다시 그린 개략도(dwgSrc). 내부 구조를 추정한 도면은 뺐다.
 // parts 번호 = 도면 콜아웃 번호(①②③…). parts: [이름, 재질·마감, 사이즈(선택), 수량(선택)]
-// cmf: [이름, 설명, 스와치 CSS background]
+// cmf: [이름, 설명, 스와치 CSS background]. 화면에는 이름만 나온다
+// 글은 짧게: 문단은 영어·한글 각각 한두 문장. 같은 내용을 두 섹션에 쓰지 않는다
 const SW = {
   clear: "linear-gradient(135deg,#f4f6f5 0%,#dfe7e6 38%,#fafbfa 52%,#cfdcdb 100%)",
   opal: "radial-gradient(circle at 35% 30%,#ffffff 0%,#f3f1ec 60%,#e6e3dc 100%)",
@@ -16,16 +17,10 @@ const SW = {
 window.DETAILS = {
   flos: {
     brief: "Part of a lighting proposal for Raemian apartments. The main ceiling light is the most visible fixture in a home, yet it is usually a flat white panel.",
-    approach: "Three tiers of ribbed clear PC, each set a little inside the one above. Every tier catches some of the light leaking from the LED edge, so the whole rim glows.",
+    approach: "Three tiers of ribbed clear PC, each set a little inside the one above. Every tier catches light leaking from the LED edge.",
     points: [
-      [
-        "50 mm in every size",
-        "The LEDs sit at the edge of a light guide instead of behind the face, which keeps all three sizes at 50 mm."
-      ],
-      [
-        "Three rooms",
-        "650 × 450 for the living room, 650 × 650 for the master bedroom, 600 × 600 for the bedrooms. The rim and trim are the same in all three."
-      ]
+      ["50 mm in every size", "The LEDs sit beside the light guide, not behind the face."],
+      ["Three rooms", "650 × 450 living room, 650 × 650 master bedroom, 600 × 600 bedrooms."]
     ],
     dwgSrc: "Make2D from the Rhino model, v78h · mm", dwgSrcKr: "Rhino 모델(v78h, 500 목업)에서 뽑은 도면",
     figs: [
@@ -57,38 +52,23 @@ window.DETAILS = {
     ],
     // 제안 맥락: 래미안 라이팅 컬렉션 북 v11 (2026.11, E:5 래미안 유상옵션 아이디어). 다른 제품은 팀 작업이라 이미지·이름 없이 구성만.
     line: {
-      label: ["Raemian upgrade options", "31 lights", "3 tiers"],
       head: ["31 lights, three tiers.", "FLOS is the part I designed."],
-      intro: [
-        "The proposal grouped 31 lights for Raemian apartments into three paid-upgrade tiers, set apart by form, material and experience. FLOS is the main light of the middle tier.",
-        "래미안 아파트 유상옵션으로 조명 31종을 형태, 소재, 경험 세 단계로 나눠 제안했습니다. FLOS는 그중 가운데 단계의 메인등입니다."
-      ],
-      stats: [["31", "lights", "In the collection"], ["3", "tiers", "Basic · Luxury · High-End UX"], ["50", "mm", "FLOS, in every size"]],
+      intro: ["The proposal sorts 31 upgrade-option lights for Raemian apartments by tier. FLOS is the main light of the middle one.", "래미안 유상옵션 조명 31종을 세 단계로 나눈 제안입니다. FLOS는 가운데 단계의 메인등입니다."],
       tiers: [
-        ["Basic", "슬림 · 베젤리스", "Pared-back form. Main lights for the living room and bedrooms.", "군더더기를 덜어낸 형태입니다. 거실과 침실 메인등."],
-        ["Luxury", "소재와 마감", "Material and finish that show up close. Main lights and dining downlights.", "가까이서 보면 차이가 드러나는 소재와 마감입니다. 메인등과 다이닝 매입등.", true],
-        ["High-End UX", "경험", "Designed around how the room is used. Living-room features for premium units.", "공간을 쓰는 방식까지 설계합니다. 프리미엄 평형의 거실 특화 조명."]
+        ["Basic"],
+        ["Luxury", "FLOS"],
+        ["High-End UX"]
       ]
     },
   },
 
 
   "multi-lighting": {
-    brief: "Auxiliary lights in new apartments (wall, powder-room, stair and corridor lights) are rarely upgraded. A separate product for each room means new extrusion and injection tools every time, and apartment volumes are too small to pay them back. So I designed the structure first: one extrusion that can be cut, dressed and lit in different ways.",
-    approach: "One die, many products. A single aluminum extrusion is cut to length and combined with hook-on wings, end caps and a translucent diffuser; changing only the PCB and diffuser position turns it into a wall light, a pendant and more — cutting MOQ and cost while the family stays consistent.",
+    brief: "Auxiliary lights in new apartments rarely change. Each new one needs its own tooling, and the volumes are too small to pay it back. So I designed the structure first: one extrusion, cut to length.",
     points: [
-      [
-        "Shared body",
-        "The 70.4 × 27.6 mm extrusion is the same in every product. Cut at 230 mm it is a wall light; at 1,000 mm, a pendant."
-      ],
-      [
-        "Movable PCB and diffuser",
-        "The LED board and diffuser can sit at the top, the bottom or both, so the same section gives up-light, down-light or both."
-      ],
-      [
-        "Layered end caps",
-        "The end caps step in layers, which softens the cut end of a straight extrusion."
-      ]
+      ["Shared body", "Cut at 230 mm it is a wall light; at 1,000 mm, a pendant."],
+      ["Movable PCB and diffuser", "They slot in at the top, the bottom or both."],
+      ["Layered end caps", "Thin layers finish the cut end of the extrusion."]
     ],
     dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
     figs: [
@@ -157,12 +137,12 @@ window.DETAILS = {
   },
 
   "pebble-sensor": {
-    brief: "Presence sensors usually look like security cameras: a dark box on the wall. This one is meant to sit in the home as an object, with the LiDAR module, boards and USB-C port inside a smooth 102 mm pebble.",
-    approach: "The front and rear covers meet on one parting line, and only the mount changes. On the wall, two magnets in the rear cover hold it on a 30° bracket. On a shelf, it drops into a stand weighted with a steel plate.",
+    brief: "Presence sensors usually look like security cameras: a dark box on the wall. This one holds its LiDAR, boards and USB-C port inside a smooth 102 mm pebble.",
+    approach: "Front and rear covers meet on one parting line, and only the mount changes: a magnetic bracket on the wall, a weighted stand on the shelf.",
     points: [
-      ["Tilted 30° on the wall", "The bracket holds the body 30° down, so the LiDAR looks at the floor where people walk. Two 4 mm magnets hold it, and it lifts off without tools."],
-      ["Weighted stand", "An 84 g steel plate and a non-slip pad sit in the base of the stand, so the tall body stays upright on a shelf."],
-      ["Ready for the mockup shop", "Walls are at least 2.6 mm, gaps too narrow for the cutter were filled, and the logo became a 0.4 mm deboss after the shop's feedback."]
+      ["Tilted 30° on the wall", "The LiDAR looks down at the floor where people walk. Two magnets hold it, no tools needed."],
+      ["Weighted stand", "An 84 g steel plate and a non-slip pad keep the tall body upright."],
+      ["Ready for the mockup shop", "Walls are at least 2.6 mm. The logo became a 0.4 mm deboss after the shop's feedback."]
     ],
     dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
     figs: [
@@ -196,14 +176,10 @@ window.DETAILS = {
   },
 
   "linear-desk": {
-    brief: "A long table, whether a desk at home or a shared bar, needs light along its whole length. A lamp head in the middle gets in the way of the people sitting across from each other.",
-    approach: "Reduce the lamp to a line. A slim bar turns down into its legs through one bend, so bar, joint and leg read as a single stroke; the same bar stands on discs along a bar table or clamps to a desk edge.",
+    brief: "A long table needs light along its whole length, but a lamp head in the middle gets between the people facing each other. Here the bar itself bends down and becomes the legs.",
     points: [
-      ["No joint", "The bar turns straight down into the leg. There is no head and no visible joint."],
-      [
-        "Discs or a clamp",
-        "It stands on small base discs on a bar table and clamps to the edge of a desk."
-      ]
+      ["No joint", "The bar turns into the leg with no visible joint."],
+      ["Discs or a clamp", "Small discs on a bar table, a clamp on a desk."]
     ]
   },
 
@@ -260,13 +236,13 @@ window.DETAILS = {
       dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
     },
     "multi-lighting": {
-      kr: "신축 아파트의 벽등, 파우더룸등, 계단등, 복도등은 거의 바뀌지 않습니다. 방마다 조명을 새로 개발하면 압출과 사출 금형도 매번 새로 만들어야 하는데, 아파트 물량으로는 그 비용을 회수하기 어렵습니다. 그래서 조명보다 구조를 먼저 설계했습니다. 길이대로 자르고, 부품을 덧붙이고, 빛의 방향까지 바꿀 수 있는 압출 하나입니다.",
+      kr: "신축 아파트의 보조 조명은 잘 바뀌지 않습니다. 새로 만들 때마다 금형이 필요한데, 아파트 물량으로는 비용을 회수하기 어렵기 때문입니다. 그래서 길이만 달리 잘라 쓰는 압출 하나를 먼저 설계했습니다.",
       q: ["One die.", "A whole family of light."],
       qkr: "금형 하나로 만드는 조명 제품군",
       dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-08.webp" },
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
-        lead: "Printed, assembled and hung on a display stand at full size, to check proportion, glare and the split between up and down light before tooling.",
+        lead: "Printed and hung at full size to check proportion, glare and the up / down light split.",
         rows: [
           [
             "pair",
@@ -279,21 +255,15 @@ window.DETAILS = {
       }
     },
     "industrial-pendant": {
-      brief: "A free-topic mockup for the product development team. The aim was a plain straight pendant that still gives a dining room an architectural line.",
-      approach: "Light both ways, metal at the ends. The industrial character sits in the hardware: satin-plated end caps with a horizontal hairline and an engraved wordmark, a matching flange and a 300 mm wire adjuster.",
-      kr: "팀 자유 주제 목업 프로젝트입니다. 모양은 단순한 일자형으로 두고, 식탁 위 공간에 건축적인 선을 하나 긋는 것을 목표로 했습니다.",
+      brief: "A mockup project for the product development team. The form stays a plain straight bar, lit on both faces: 21 W down to the table, 11 W up to the ceiling.",
+      approach: "The character sits in the hardware: end caps, flange and wire adjuster share one satin plating with a horizontal hairline.",
+      kr: "상품개발팀 자유 주제 목업입니다. 모양은 단순한 일자로 두고 위아래로 빛을 냈습니다. 식탁에 21W, 천장에 11W입니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
       dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp", draft: ["Early draft render, before the final mockup.", "최종 목업 전 초안 렌더입니다."] },
       points: [
-        [
-          "Plated hardware",
-          "End caps, flange and wire adjuster share one satin plating with a horizontal hairline. The wordmark is engraved into the end cap."
-        ],
-        [
-          "Hung from the center",
-          "Three layouts were compared: both ends, center, and center with a new end cap. Hanging it from the center gave the best proportion and suits the structure, since the LED driver sits in the center flange. The third layout was chosen."
-        ]
+        ["Hung from the center", "Best proportion of the three layouts I compared. The LED driver also sits in the center flange."],
+        ["Engraved mark", "The wordmark is cut into the end cap."]
       ],
       figs: [["cad-ind-elev", "Front elevation · 1050 × 487", 12], ["cad-ind-end", "End cap · 54.6 × 70.4", 4], ["cad-ind-iso", "Isometric, from below", 8]],
       asm: "cad-ind-x", dwgSrc: "Make2D from the final Rhino model · mm", dwgSrcKr: "최종 Rhino 모델에서 뽑은 도면",
@@ -338,24 +308,24 @@ window.DETAILS = {
       ],
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
-        lead: "The full-size mockup, hung and lit on the display stand.",
+        lead: "The full-size mockup, lit on the stand.",
         rows: [["pair", [["real-ind-warm.webp", "Lit", "쇼룸 스탠드에서 점등한 목업"], ["real-ind-end.webp", "End cap", "사틴 엔드캡과 와이어"]]]]
       }
     },
     "pebble-sensor": {
-      kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 집 안에 놓인 물건처럼 보이도록, LiDAR 모듈과 기판, USB-C 포트를 폭 102mm의 매끈한 조약돌 몸체 안에 넣었습니다.",
+      kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 LiDAR와 기판, USB-C 포트를 폭 102mm 조약돌 몸체 안에 넣었습니다.",
       q: ["A sensor that looks", "like a pebble."],
       qkr: "조약돌처럼 생긴 센서",
       dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-front.webp" }
     },
     "linear-desk": {
-      kr: "집의 책상이든 여럿이 앉는 바 테이블이든, 긴 테이블에는 전체 길이에 고른 빛이 필요합니다. 그런데 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다.",
+      kr: "긴 테이블에는 끝까지 고른 빛이 필요한데, 가운데 선 램프 헤드는 마주 앉은 사람 사이를 가립니다. 그래서 바가 그대로 꺾여 다리가 되게 했습니다.",
       q: ["Reduce the lamp", "to a single line."],
       qkr: "헤드 없는 테이블 조명",
       dir: { label: "Design direction", t: "One stroke", kr: "한 획으로 이어지는 바와 다리", img: "linear-09.webp" },
       real: {
         krk: "작업실에서 직접 조립", chap: "Hands on", studio: true,
-        lead: "I printed the parts, cut the aluminum, wired the LEDs and assembled it by hand, then judged it with the light on.",
+        lead: "I printed the parts, cut the aluminum, wired the LEDs and put it together.",
         rows: [
           [
             "full",
@@ -376,42 +346,24 @@ window.DETAILS = {
 
   // FLOS 500 목업 설계 (진행 중). 출처: 목업 제안 발표 자료(2026.11.25), 설계 기록 v44~v78h, Rhino v78h 모델 단면
   X.flos.mock = {
-    label: ["500 × 50", "Nov 2026", "In progress"],
     head: ["Height over size.", "The mockup is 500 × 50."],
-    intro: ["The original plan was 650 × 650 × 45; I proposed 500 × 500 × 50 for the mockup. The size can change after the mockup, but the 50 mm height stays, even at 650.",
-            "원래 검토안은 650 × 650 × 45였고, 목업은 500 × 500 × 50으로 제안했습니다. 크기는 목업을 보고 다시 정할 수 있지만, 650으로 가더라도 높이 50은 유지합니다."],
-    render: ["flos500-render.webp", "Proportion render, 500 × 50", "비율 확인용 렌더"],
-    why: [
-      ["Proven parts", "검증된 부품", "The LED bar, indirect PCB, light-guide stack, fixings and mounting plate come from a proven 520 mm fixture. What is new: the clear skin, a one-piece front diffuser and the height.", "LED바, 간접 PCB, 도광판 적층, 체결부, 금구는 이미 검증된 520mm 조명의 부품을 그대로 씁니다. 새로 설계한 것은 투명 외피와 한 장짜리 앞 확산판, 그리고 높이입니다."],
-      ["Light to the rim", "테두리까지 고른 빛", "At 46 mm the diffuser sat right under the support lip, and the lip's shadow showed as a dark band at the rim. At 50 the diffuser drops 2.5 mm and light reaches under the lip from both sides.", "높이 46에서는 확산판이 받침 턱 바로 아래에 붙어 있어, 턱 그림자가 테두리에 어두운 띠로 보였습니다. 높이를 50으로 늘리면 확산판이 2.5mm 내려가고, 양쪽에서 빛이 턱 아래까지 들어옵니다."],
-      ["Proportion", "비율", "650 × 45 is about 1 : 14 and looks like a flat panel. 500 × 50 is 1 : 10, enough depth for the rounded rim and the clear layers to show.", "650 × 45는 약 1 : 14로 넓고 납작한 판처럼 보입니다. 500 × 50은 1 : 10이라 둥근 테두리와 투명 레이어가 드러날 만큼 두께가 생깁니다."]
-    ],
+    intro: ["I moved the mockup from 650 × 45 to 500 × 50. The size may still change; the 50 mm height stays.",
+            "650 × 45였던 안을 500 × 50으로 바꿔 제안했습니다. 크기는 목업을 보고 다시 정하지만, 높이 50은 유지합니다."],
+    render: "flos500-render.webp",
+    // [이미지, 영문 캡션, 한글 캡션]
     figs: [
-      ["flos500-proportion.svg", "Same scale: original plan and mockup", "같은 축척으로 본 원래 안과 목업"],
-      ["flos500-light.svg", "Brightness under the lip at height 46 vs 50: 10 % → 57 % on average (2D section calculation)", "높이 46 → 50: 받침 턱 아래 밝기 10 % → 평균 57 % (2D 단면 계산)"]
+      ["flos500-proportion.svg", "At 1 : 14 it looks like a flat panel. At 1 : 10 the rounded rim has room to show.", "1 : 14는 납작한 판처럼 보입니다. 1 : 10이면 둥근 테두리가 드러납니다."],
+      ["flos500-light.svg", "At 46 mm the support lip left a dark band at the rim. At 50 mm its brightness goes from 10 % to 57 % (2D calculation).", "높이 46에서는 받침 턱 그림자가 테두리에 어두운 띠로 남았습니다. 50에서는 그 자리 밝기가 10 %에서 평균 57 %로 오릅니다(2D 계산)."]
     ],
     section: {
       img: "flos500-section.svg",
-      cap: ["Section through the rim, from the v78h model", "v78h 모델에서 자른 테두리 단면"],
-      parts: [
-        ["Clear skin, outer serration", "투명 외피, 바깥 세리에이션"],
-        ["Decorative band, engraved", "장식 밴드, 각인"],
-        ["Front diffuser 2.0t, one piece", "앞 확산판 2.0t, 한 장"],
-        ["Light-guide stack", "도광판 적층"],
-        ["LED bar", "메인 PCB (LED바)"],
-        ["Indirect LED PCB, 15 wide", "간접 PCB, 폭 15"],
-        ["Body", "몸체"],
-        ["Stack clamp", "적층 체결"]
-      ]
+      cap: ["The inside comes from a proven 520 mm fixture. The skin, the front diffuser and the height are new.", "내부는 검증된 520mm 조명의 부품입니다. 투명 외피와 앞 확산판, 높이를 새로 설계했습니다."],
+      parts: ["Clear skin, outer serration", "Decorative band, engraved", "Front diffuser 2.0t, one piece", "Light-guide stack", "LED bar", "Indirect LED PCB, 15 wide", "Body", "Stack clamp"]
     },
-    serration: {
-      img: "flos500-serration.svg",
-      t: ["Serration from arcs and lines", "원호와 직선으로 만든 세리에이션"],
-      en: "23 ribs at a 2.5 mm pitch on the outside of the skin. Each rib is two arcs and two lines, crest R0.8 and trough R0.35, tangent at every joint. The depth is 0.8 at the bottom and eases to 0.15 up the side, so the skin still leaves the mold with no undercut. The section went from about 1,350 control points to 265.",
-      kr: "투명 외피 바깥에 2.5mm 간격으로 리브 23줄을 넣었습니다. 리브 하나는 원호 두 개와 직선 두 개로 이루어지고, 마루 R0.8과 골 R0.35가 접선으로 이어집니다. 깊이는 바닥면 0.8에서 옆면으로 갈수록 0.15까지 얕아져, 언더컷 없이 금형에서 빠집니다. 단면 제어점도 약 1,350개에서 265개로 줄였습니다."
-    },
+    serration: ["flos500-serration.svg", "23 ribs at a 2.5 mm pitch, drawn with arcs and lines only. No undercut, so the skin leaves the mold.", "원호와 직선만으로 그린 리브 23줄, 간격 2.5mm입니다. 언더컷 없이 금형에서 빠집니다."],
+    // 버전 기록은 접힌 줄로 보여 준다: [날짜, 버전, 영문, 한글]
     log: {
-      t: ["40 versions in 13 days", "13일 동안 40개 버전"],
+      t: "40 versions in 13 days",
       rows: [
         ["11.18", "v44–46", "Proven 520 structure resized to 500 □", "검증된 520 구조를 500□로 옮김"],
         ["11.18", "v47–53", "FLOS round section on that structure; top ring fixing", "그 구조 위에 FLOS 둥근 단면, 상부 링 체결 검토"],
@@ -423,23 +375,16 @@ window.DETAILS = {
         ["11.25", "v76–77", "Diffuser step and R3 clear lip from my sketch · fourth final, presented", "직접 그린 단면으로 확산판 단차와 R3 투명 턱 · 4차 최종, 발표"],
         ["11.26", "v78–78e", "Outer serration, rebuilt as arcs and lines · fifth final", "바깥 세리에이션, 원호와 직선으로 다시 그림 · 5차 최종"],
         ["11.30", "v78f–78h", "Tight spots in assembly: hooks, 0.15 corner gap, window 33", "조립이 뻑뻑한 곳 정리: 후크, 모서리 틈 0.15, 창 폭 33"]
-      ],
-      note: ["Each version was checked in the model: closed solids, no overlap between parts, 22 assembly steps.", "버전마다 모델에서 확인했습니다. 닫힌 솔리드, 부품끼리 겹침 0, 조립 22단계."]
-    },
-    next: [
-      ["Mockup", "목업 제작", "500 × 50, built on the fourth-final model and the proven parts.", "4차 최종 모델과 검증된 부품으로 500 × 50 제작", true],
-      ["Lighting review", "점등 검토", "Rim shading, diffuser sag, the clear lip line.", "테두리 음영, 확산판 처짐, 투명 턱 라인"],
-      ["Spec", "사양 확정", "Size decided from the mockup; height 50 stays.", "목업 결과로 크기 결정, 높이 50 유지"],
-      ["Production design", "양산 설계", "Mold and cost review, production spec.", "금형·원가 검토 후 양산 사양 정리"]
-    ]
+      ]
+    }
   };
-  // 섹션 순서: 케이스 스터디는 가장 강한 근거부터, 스터디는 짧게
+  // 섹션 순서. 사양(specs)과 과정(process)은 여기 없이 맨 아래 접힌 줄로 나온다
   const ORDER = {
-    "multi-lighting": ["story", "vs", "points", "asm", "real", "process", "gal", "close", "dwg", "cmf", "specs"],
-    "industrial-pendant": ["story", "vs", "dir", "points", "dwg", "real", "gal", "close", "asm", "process", "cmf", "specs"],
-    flos: ["story", "line", "vs", "dir", "gal", "close", "points", "mock", "dwg", "cmf", "process", "specs"],
-    "pebble-sensor": ["story", "vs", "dir", "gal", "close", "points", "dwg", "asm", "cmf", "specs"],
-    "linear-desk": ["story", "vs", "gal", "close", "real", "points"]
+    flos: ["story", "line", "dir", "gal", "close", "points", "mock", "dwg", "cmf"],
+    "pebble-sensor": ["story", "dir", "gal", "close", "points", "dwg", "asm", "cmf"],
+    "multi-lighting": ["story", "points", "asm", "real", "gal", "close", "dwg", "cmf"],
+    "industrial-pendant": ["story", "dir", "points", "dwg", "real", "gal", "close", "asm", "cmf"],
+    "linear-desk": ["story", "gal", "close", "real", "points"]
   };
   for (const k in ORDER) X[k].order = ORDER[k];
   for (const k in X) window.DETAILS[k] = Object.assign(window.DETAILS[k] || {}, X[k]);

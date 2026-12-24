@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1214a">
-<link rel="stylesheet" href="project.css?v=1214a">
-<link rel="stylesheet" href="fx.css?v=1214a">
-<link rel="stylesheet" href="up.css?v=1214a">
-<link rel="stylesheet" href="calm.css?v=1214a">
+<link rel="stylesheet" href="style.css?v=1224a">
+<link rel="stylesheet" href="project.css?v=1224a">
+<link rel="stylesheet" href="fx.css?v=1224a">
+<link rel="stylesheet" href="up.css?v=1224a">
+<link rel="stylesheet" href="calm.css?v=1224a">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1214a"></script>
-<script src="details.js?v=1214a"></script>
-<script src="drawings.js?v=1214a"></script>
-<script src="vs.js?v=1214a"></script>
-<script src="kr.js?v=1214a"></script>
-<script src="common.js?v=1214a"></script>
-<script src="fx.js?v=1214a"></script>
-<script src="up.js?v=1214a"></script>
+<script src="data.js?v=1224a"></script>
+<script src="details.js?v=1224a"></script>
+<script src="drawings.js?v=1224a"></script>
+<script src="vs.js?v=1224a"></script>
+<script src="kr.js?v=1224a"></script>
+<script src="common.js?v=1224a"></script>
+<script src="fx.js?v=1224a"></script>
+<script src="up.js?v=1224a"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -34,8 +34,13 @@
 
   const img = (f, cls = "") => `<div class="ph ${cls}"><img src="img/${f}" alt="${esc(p.title)}" loading="lazy"></div>`;
   const N = PROJECTS.length;
-  // 섹션 라벨 줄 (메인 히어로의 인덱스 라벨과 같은 형식)
-  const lab = (...xs) => `<div class="lrow rv">${xs.map(x => `<span>${x}</span>`).join("")}</div>`;
+  // 섹션 라벨: 영어 한 단어
+  const lab = x => `<div class="lrow rv"><span>${x}</span></div>`;
+  // 영어 · 한글 문단 한 쌍
+  const two = (en, kr) => `<p>${esc(en)}</p>${kr ? `<p class="kr">${esc(kr)}</p>` : ""}`;
+  // 접힌 줄: 사양, 부품, 과정, 버전 기록
+  const fold = (t, kt, n, inner) => `<details class="fold"><summary><span>${esc(t)}${kt ? ` <i>${esc(kt)}</i>` : ""}</span><em>${n}</em></summary><div class="fold-in">${inner}</div></details>`;
+  const rows = list => `<ol class="rows">${list.map(([a, b, en, kr]) => `<li><span>${esc(a)}${b ? `<i>${esc(b)}</i>` : ""}</span><p>${esc(en)}</p><p class="kr">${esc(kr || "")}</p></li>`).join("")}</ol>`;
   // 대형 타이포: 마지막 단어 앞에 이미지 칩
   const bigType = (q, tag = "h1") => {
     const w = q.title.split(" "), last = w.pop();
@@ -43,7 +48,7 @@
   };
   const twoTone = t => { const w = t.split(" "), h = Math.ceil(w.length / 2); return `<b>${esc(w.slice(0, h).join(" "))}</b> ${esc(w.slice(h).join(" "))}`; };
   // 섹션 순서는 프로젝트마다 details.js의 order로 정한다. 스터디는 짧게.
-  const order = (d && d.order) || ["story", "vs", "dir", "gal", "close", "points", "dwg", "real", "cmf", "asm", "process", "specs"];
+  const order = (d && d.order) || ["story", "dir", "gal", "close", "points", "dwg", "real", "cmf", "asm"];
   const has = k => order.includes(k);
 
   let ch = 0;
@@ -71,7 +76,7 @@
       <div class="gx-type rv">${bigType(p)}</div>
       <div class="gx-foot rv">
         <div><p class="gx-st">${twoTone(p.tagline)}</p>${K.tagline ? `<p class="st-kr">${esc(K.tagline)}</p>` : ""}</div>
-        <div class="side"><p>${esc(p.summary)}</p></div>
+        <div class="side">${p.outcome ? two(p.outcome[1], K.outcome) : ""}</div>
       </div>
     </section>`;
 
@@ -83,93 +88,75 @@
   const O = {};
   O.story = `
     <section class="wrap say" id="story">
-      ${lab(`(Overview) <i>${KU.story}</i>`, esc(p.title), esc(p.year), esc(p.kr))}
+      ${lab("Overview")}
       <h2 class="rv">${esc(headline[0])} <span>${esc(headline[1] || "")}</span></h2>
-      <div class="cols rv">${d ? `<p>${esc(d.brief)}</p>` : ""}${d && d.kr ? `<p class="kr">${esc(d.kr)}</p>` : ""}</div>
-      ${p.outcome ? `<div class="out rv"><span>(${esc(p.outcome[0])}) <i>${esc(KU[p.outcome[0]] || "")}</i></span><p>${esc(p.outcome[1])}</p>${K.outcome ? `<p class="kr">${esc(K.outcome)}</p>` : ""}</div>` : ""}
-    </section>`;
-  O.vs = !v ? "" : `
-    <section class="wrap" id="vs">
-      ${lab(`(Problem → idea) <i>${KU.vs}</i>`, esc(v.from), "→", esc(v.to))}
-      <div class="vs rv">
-        <div class="pan"><span class="tg">Before</span><b>${esc(v.a[0])}</b>${K.a && K.a[0] !== v.a[0] ? `<em class="kt">${esc(K.a[0])}</em>` : ""}<span>${esc(v.a[1])}</span>${kP(K.a && K.a[1])}</div>
-        <div class="arr" aria-hidden="true">→</div>
-        <div class="pan on"><span class="tg">After</span><b>${esc(v.b[0])}</b>${K.b && K.b[0] !== v.b[0] ? `<em class="kt">${esc(K.b[0])}</em>` : ""}<span>${esc(v.b[1])}</span>${kP(K.b && K.b[1])}</div>
-      </div>
+      ${d ? `<div class="cols rv">${two(d.brief, d.kr)}</div>` : ""}
     </section>`;
   O.dir = !dirOn ? "" : `
     <section class="wrap" id="dir">
-      ${lab(`(Direction) <i>${KU.dir}</i>`, esc(d.dir.label), esc(d.dir.kr), "")}
+      ${lab("Direction")}
       <div class="dir2 rv">
-        <div class="tx"><h3>${esc(d.dir.t)}</h3><span class="krs">${esc(d.dir.kr)}</span><p>${esc(d.approach)}</p>${kP(K.approach)}</div>
+        <div class="tx"><h3>${esc(d.dir.t)}</h3>${two(d.approach, K.approach)}</div>
         <figure class="dir-fig">${img(d.dir.img)}${d.dir.draft ? `<figcaption>${esc(d.dir.draft[0])}<i>${esc(d.dir.draft[1])}</i></figcaption>` : ""}</figure>
       </div>
     </section>`;
-  const notes = p.body.map((t, i) => `<p class="note2 rv"><i>✳</i><span>${esc(t)}${(K.body || [])[i] ? `<span class="k">${esc(K.body[i])}</span>` : ""}</span></p>`);
-  O.gal = `<section class="wrap" id="gal">${lab(`(Images) <i>${KU.gal}</i>`, `${pad(gal.length)} views`, "", "")}</section><section class="wrap flush">${more.map((r, i) => stack([r]) + (i % 2 === 1 && notes.length ? notes.shift() : "")).join("")}</section>${notes.length ? `<section class="wrap">${notes.join("")}</section>` : ""}`;
+  O.gal = !more.length ? "" : `<section class="wrap flush" id="gal">${stack(more)}</section>`;
   O.close = !(v && v.close.length) ? "" : `<section class="wrap flush close">${v.close.map(f => img(f)).join("")}</section>`;
 
   // 목업 설계 (FLOS 500): 실제 모델 단면과 설계 기록
   const M = d && d.mock;
-  const two = (en, kr) => `<p>${esc(en)}</p>${kr ? `<p class="kr">${esc(kr)}</p>` : ""}`;
+  const cad = ([f, en, kr]) => `<figure class="mk-fig rv"><div class="ph no-lb"><img src="img/${f}" alt="${esc(en)}" loading="lazy"></div><figcaption>${two(en, kr)}</figcaption></figure>`;
   O.mock = !M ? "" : `
     <section class="wrap mk" id="mock">
-      ${lab(`(Mockup design) <i>${KU.mock || ""}</i>`, ...M.label.map(esc))}
+      ${lab("Mockup design")}
       <h2 class="mk-h rv">${esc(M.head[0])} <span>${esc(M.head[1])}</span></h2>
       <div class="cols rv">${two(...M.intro)}</div>
-      <figure class="mk-render rv">${img(M.render[0])}<figcaption>${esc(M.render[1])}<i>${esc(M.render[2])}</i></figcaption></figure>
-      <ol class="mk-why rv">${M.why.map(([t, kt, x, kx], i) => `<li><span class="n">${pad(i + 1)}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
-      ${M.figs.map(([f, en, kr]) => `<figure class="mk-fig rv"><div class="ph no-lb"><img src="img/${f}" alt="${esc(en)}" loading="lazy"></div><figcaption>${esc(en)}<i>${esc(kr)}</i></figcaption></figure>`).join("")}
-      <div class="mk-sec rv">
-        <figure><div class="ph no-lb"><img src="img/${M.section.img}" alt="${esc(M.section.cap[0])}" loading="lazy"></div><figcaption>${esc(M.section.cap[0])}<i>${esc(M.section.cap[1])}</i></figcaption></figure>
-        <ol>${M.section.parts.map(([en, kr], i) => `<li><span>${i + 1}</span><b>${esc(en)}</b><em>${esc(kr)}</em></li>`).join("")}</ol>
-      </div>
-      <div class="mk-ser rv">
-        <div class="tx"><h4>${esc(M.serration.t[0])}</h4><span class="hk">${esc(M.serration.t[1])}</span>${two(M.serration.en, M.serration.kr)}</div>
-        <div class="ph no-lb"><img src="img/${M.serration.img}" alt="${esc(M.serration.t[0])}" loading="lazy"></div>
-      </div>
-      <div class="mk-log rv">
-        <h4>${esc(M.log.t[0])} <span>${esc(M.log.t[1])}</span></h4>
-        <ol>${M.log.rows.map(([dt, ver, en, kr]) => `<li><span class="dt">${esc(dt)}</span><span class="ver">${esc(ver)}</span><b>${esc(en)}</b><em>${esc(kr)}</em></li>`).join("")}</ol>
-        <p class="mk-note">${esc(M.log.note[0])}<i>${esc(M.log.note[1])}</i></p>
-      </div>
-      <ol class="mk-next rv">${M.next.map(([t, kt, x, kx, now], i) => `<li class="${now ? "now" : ""}"><span class="n">${now ? "Now" : pad(i + 1)}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
+      <figure class="mk-render rv">${img(M.render)}</figure>
+      ${M.figs.map(cad).join("")}
+      <figure class="mk-fig mk-sec rv">
+        <div class="ph no-lb"><img src="img/${M.section.img}" alt="${esc(M.section.cap[0])}" loading="lazy"></div>
+        <ol>${M.section.parts.map((en, i) => `<li><span>${i + 1}</span>${esc(en)}</li>`).join("")}</ol>
+        <figcaption>${two(...M.section.cap)}</figcaption>
+      </figure>
+      ${cad(M.serration)}
+      <div class="mk-log rv">${fold(M.log.t, "", "v44 — v78h", rows(M.log.rows))}</div>
     </section>`;
 
   // 제안 맥락 (FLOS): 유상옵션 컬렉션의 세 단계와 FLOS의 자리
   const L = d && d.line;
   O.line = !L ? "" : `
     <section class="wrap mk ln" id="line">
-      ${lab(`(Proposal) <i>${KU.line || ""}</i>`, ...L.label.map(esc))}
+      ${lab("Proposal")}
       <h2 class="mk-h rv">${esc(L.head[0])} <span>${esc(L.head[1])}</span></h2>
       <div class="cols rv">${two(...L.intro)}</div>
-      <div class="ln-stats rv">${L.stats.map(([n, u, t]) => `<div><b>${esc(n)}<sup>${esc(u)}</sup></b><span>${esc(t)}</span></div>`).join("")}</div>
-      <ol class="mk-next ln-tiers rv">${L.tiers.map(([t, kt, x, kx, on], i) => `<li class="${on ? "now" : ""}"><span class="n">${pad(i + 1)}${on ? " · FLOS" : ""}</span><h4>${esc(t)}</h4><span class="hk">${esc(kt)}</span><p>${esc(x)}</p><p class="k">${esc(kx)}</p></li>`).join("")}</ol>
+      <ol class="ln-row rv">${L.tiers.map(([t, on]) => `<li class="${on ? "on" : ""}">${esc(t)}${on ? ` <span>${esc(on)}</span>` : ""}</li>`).join("")}</ol>
     </section>`;
 
   // 번호 챕터들 (나오는 순서대로 번호)
   const C = {
-    process: () => d && d.process && chap("Process", "", `<ol class="proc2">${d.process.map(([s, x, t], i) => { const [ks, kx] = kAt(K.process, i); return `
-      <li><span class="n">${String.fromCharCode(65 + i)}</span><b>${esc(s)}${ks && ks !== s ? ` <i>${esc(ks)}</i>` : ""}</b><p>${esc(x)}</p>${kP(kx)}<span class="tool">${esc(t)}</span></li>`; }).join("")}</ol>`),
     points: () => d && d.points && chap("Design points", "", `<ol class="pts2">${d.points.map(([t, x], i) => { const [kt, kx] = kAt(K.points, i); return `
       <li><span class="n">${i + 1}.</span><h4>${esc(t)}</h4>${kt ? `<span class="hk">${esc(kt)}</span>` : ""}<p>${esc(x)}</p>${kP(kx)}</li>`; }).join("")}</ol>`),
     dwg: () => d && d.figs && chap("Technical drawings", d.dwgSrc || "", `<div class="dw2"><div class="figs">${d.figs.map(([k, name, span], i) => `
-      <figure style="--s:${span}">${drawing(p.slug, k)}<figcaption><b>Fig. ${pad(i + 1)}</b>${esc(name)}</figcaption></figure>`).join("")}</div></div>`, "", [(KU.chap["Technical drawings"] || [])[0], d.dwgSrcKr || ""]),
+      <figure style="--s:${span}">${drawing(p.slug, k)}<figcaption><b>Fig. ${pad(i + 1)}</b>${esc(name)}</figcaption></figure>`).join("")}</div></div>`, ""),
     real: () => {
       if (!(d && d.real)) return "";
       let rn = 0;
       const shots = d.real.rows.flatMap(([, fs]) => fs);
       const cls = d.real.studio ? "studio" : `n${Math.min(shots.length, 4)}`;
       const rt = d.real.chap || "Mockup & test";
-      return chap(rt, d.real.studio ? "In the studio" : "Full size", `<p class="intro2">${esc(d.real.lead)}</p>${K.lead ? `<p class="intro2 k">${esc(K.lead)}</p>` : ""}<div class="mock ${cls}">${shots.map(([f, en, kr]) => `
-        <figure>${img(f)}<figcaption><b>${d.real.studio ? "" : `${++rn}. `}${esc(en)}</b>${esc(kr || "")}</figcaption></figure>`).join("")}</div>`, "dark", [(KU.chap[rt] || [])[0], d.real.krk]);
+      return chap(rt, "", `<p class="intro2">${esc(d.real.lead)}</p>${K.lead ? `<p class="intro2 k">${esc(K.lead)}</p>` : ""}<div class="mock ${cls}">${shots.map(([f, en, kr]) => `
+        <figure>${img(f)}<figcaption><b>${d.real.studio ? "" : `${++rn}. `}${esc(en)}</b>${esc(kr || "")}</figcaption></figure>`).join("")}</div>`, "dark");
     },
-    cmf: () => d && d.cmf && chap(d.cmfTitle || "Color, material, finish", "", `<ul class="cmf2">${d.cmf.map(([n, x, bg], i) => { const [kn, kx] = kAt(K.cmf, i); return `
-      <li><div class="sw" style="background:${bg}"></div><b>${esc(n)}</b>${kn && kn !== n ? `<i class="kn">${esc(kn)}</i>` : ""}<span>${esc(x)}</span>${kx ? `<span class="k">${esc(kx)}</span>` : ""}</li>`; }).join("")}</ul>`),
-    asm: () => d && d.parts && chap("Assembly", "From the spec sheet", `${d.asm ? `<div class="asm2">${drawing(p.slug, d.asm)}</div>` : ""}<ol class="parts2">${d.parts.map(([n, m, sz, q], i) => `
-      <li><span class="n">${i + 1}</span><b>${esc(n)}${(K.parts || [])[i] && K.parts[i] !== n ? ` <span class="pk">${esc(K.parts[i])}</span>` : ""}${q > 1 ? ` <small>× ${q}</small>` : ""}</b><em>${esc(m)}</em><i>${sz ? esc(sz) : ""}</i></li>`).join("")}</ol>`),
-    specs: () => d && d.specs && chap("Specifications", "", `<dl class="spec2">${d.specs.map(([k, x], i) => `<div><dt>${esc(k)}${(K.specs || [])[i] && K.specs[i] !== k ? `<span>${esc(K.specs[i])}</span>` : ""}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>`)
+    cmf: () => d && d.cmf && chap("Color, material, finish", "", `<ul class="cmf2">${d.cmf.map(([n, , bg], i) => { const [kn] = kAt(K.cmf, i); return `
+      <li><div class="sw" style="background:${bg}"></div><b>${esc(n)}</b>${kn ? `<i class="kn">${esc(kn)}</i>` : ""}</li>`; }).join("")}</ul>`),
+    asm: () => d && d.asm && chap("Assembly", "", `<div class="asm2">${drawing(p.slug, d.asm)}</div>${fold("Parts", "부품", d.parts.length, `<ol class="parts2">${d.parts.map(([n, m, sz, q], i) => `
+      <li><span class="n">${i + 1}</span><b>${esc(n)}${(K.parts || [])[i] && K.parts[i] !== n ? ` <span class="pk">${esc(K.parts[i])}</span>` : ""}${q > 1 ? ` <small>× ${q}</small>` : ""}</b><em>${esc(m)}</em><i>${sz ? esc(sz) : ""}</i></li>`).join("")}</ol>`)}`)
   };
+  // 맨 아래 접힌 줄: 사양과 과정
+  const F = [
+    d && d.specs && fold("Specifications", "사양", d.specs.length, `<dl class="spec2">${d.specs.map(([k, x], i) => `<div><dt>${esc(k)}${(K.specs || [])[i] && K.specs[i] !== k ? `<span>${esc(K.specs[i])}</span>` : ""}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>`),
+    d && d.process && fold("Process", "과정", d.process.length, rows(d.process.map(([t, x, tool], i) => [t, tool, x, kAt(K.process, i)[1]])))
+  ].filter(Boolean).join("");
 
   // 순서대로 조립. 이어지는 챕터는 한 묶음(.chaps)으로
   let body = "", run = "";
@@ -180,6 +167,7 @@
   }
   if (run) body += `<div class="chaps">${run}</div>`;
   body = body.replace(/\{\{CH\}\}/g, pad(ch));
+  if (F) body += `<section class="wrap folds">${F}</section>`;
 
   // 다음 프로젝트
   const next = `

@@ -117,7 +117,7 @@ window.PROJECTS = [
     client: "Product Development Team — mockup project 02",
     chip: "ind-d1.webp",
     cover: "ind-09.webp",
-    focus: "50% 8%",
+    focus: "50% 32%",
     thumb: "ind-08.webp",
     gallery: [
       ["ind-07.webp"],

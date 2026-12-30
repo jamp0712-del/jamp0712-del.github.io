@@ -49,7 +49,7 @@
   const isoCo = (cx, cy, w, d, n, lx = 480) => co(cx + .94 * (w / 2 + d / 2) - 5, cy + .342 * (w / 2 - d / 2), lx, cy + .342 * (w / 2 - d / 2), n);
 
   const D = {
-    flos: {
+    "ceiling-light": {
       // 실제 제안서 사이즈: 거실 650×450×45, 안방 650×650×45, 침실 600×600×45
       plan: () => svg("0 0 440 330", `
         <line class="cl" x1="220" y1="28" x2="220" y2="286"/>
@@ -266,7 +266,7 @@
       endcap: () => svg("0 0 300 300", `
         <rect class="l" style="fill:METAL" x="40" y="60" width="109.2" height="140.8" rx="6"/>
         ${Array.from({ length: 11 }, (_, i) => `<line class="l thin" x1="46" y1="${72 + i * 12}" x2="143" y2="${72 + i * 12}"/>`).join("")}
-        <text x="94.6" y="134" text-anchor="middle" class="note">LUMEN LINE</text>
+        <text x="94.6" y="134" text-anchor="middle" class="note">WORDMARK</text>
         <rect class="l" style="fill:METAL" x="190" y="60" width="60" height="140.8" rx="4"/>
         <line class="l thin" x1="205" y1="60" x2="205" y2="200.8"/>
         ${dimH(40, 149.2, 228, "54.6", 200.8)}${dimV(60, 200.8, 22, "70.4", 40)}${dimH(190, 250, 228, "30", 200.8)}

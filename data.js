@@ -7,7 +7,7 @@ window.SITE = {
   name: "HOJUN YU",
   role: "Industrial Designer",
   statement: "I design lighting and see it through: sketch, Rhino parts, printed mockups and final images.",
-  statementKr: "스케치, 설계, 3D 프린팅 목업, 렌더링까지. 제품이 만들어지는 모든 단계를 처음부터 끝까지 직접 맡습니다.",
+  statementKr: "스케치, 부품 설계, 3D 프린팅 목업, 렌더링을 직접 합니다.",
   email: "jamp0712@naver.com",
   instagram: "",
   behance: "",
@@ -42,26 +42,24 @@ window.SITE = {
 
 window.PROJECTS = [
   {
-    slug: "flos",
+    slug: "ceiling-light",
     theme: "light",
-    tagline: "A 50 mm ceiling light with a three‑tier clear rim.",
-    title: "Raemian FLOS",
-    kr: "래미안 플로스",
-    category: "Ceiling Light",
+    tagline: "A 50 mm ceiling light with a ribbed clear rim.",
+    title: "Ceiling Light",
+    kr: "아파트 메인 천장등",
+    category: "Residential Lighting",
     year: "2026",
     role: "Product Design · 3D Modeling · Rendering",
-    client: "Raemian — upgrade-option proposal",
-    outcome: ["Status", "In progress. A 500 × 500 × 50 mm mockup is in design."],
-    chip: "flos-d3.webp",
-    cover: "flos-dark.webp",
+    client: "Apartment upgrade-option proposal",
+    outcome: ["Status", "In progress. The mockup is 500 mm square, the product will be 650."],
+    chip: "ceil-macro.webp",
+    cover: "ceil-dark.webp",
     focus: "70% 45%",
-    thumb: "flos-white.webp",
+    thumb: "ceil-white.webp",
     gallery: [
-      ["flos-set.webp"],
-      ["flos-white.webp"],
-      ["flos-10.webp"],
-      ["flos-14.webp"],
-      ["flos-01.webp"]
+      ["ceil-set.webp"],
+      ["ceil-white.webp"],
+      ["ceil-10.webp"]
     ]
   },
   {
@@ -109,7 +107,7 @@ window.PROJECTS = [
     theme: "light",
     tagline: "A pendant that lights the ceiling too.",
     title: "Industrial Pendant",
-    kr: "인더스트리얼 라인 펜던트 · Lumen Line",
+    kr: "인더스트리얼 라인 펜던트",
     category: "Pendant Light",
     year: "2025",
     role: "Design · Engineering · Mockup · Rendering",

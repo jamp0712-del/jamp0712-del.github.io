@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project — Hojun Yu</title>
-<link rel="stylesheet" href="style.css?v=1230a">
-<link rel="stylesheet" href="project.css?v=1230a">
-<link rel="stylesheet" href="fx.css?v=1230a">
-<link rel="stylesheet" href="up.css?v=1230a">
-<link rel="stylesheet" href="calm.css?v=1230a">
+<link rel="stylesheet" href="style.css?v=1230b">
+<link rel="stylesheet" href="project.css?v=1230b">
+<link rel="stylesheet" href="fx.css?v=1230b">
+<link rel="stylesheet" href="up.css?v=1230b">
+<link rel="stylesheet" href="calm.css?v=1230b">
 </head>
 <body class="pp">
 <main id="app"></main>
-<script src="data.js?v=1230a"></script>
-<script src="details.js?v=1230a"></script>
-<script src="drawings.js?v=1230a"></script>
-<script src="vs.js?v=1230a"></script>
-<script src="kr.js?v=1230a"></script>
-<script src="common.js?v=1230a"></script>
-<script src="fx.js?v=1230a"></script>
-<script src="up.js?v=1230a"></script>
+<script src="data.js?v=1230b"></script>
+<script src="details.js?v=1230b"></script>
+<script src="drawings.js?v=1230b"></script>
+<script src="vs.js?v=1230b"></script>
+<script src="kr.js?v=1230b"></script>
+<script src="common.js?v=1230b"></script>
+<script src="fx.js?v=1230b"></script>
+<script src="up.js?v=1230b"></script>
 <script>
   const slug = new URLSearchParams(location.search).get("p");
   const idx = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
@@ -102,7 +102,7 @@
   O.gal = !more.length ? "" : `<section class="wrap flush" id="gal">${stack(more)}</section>`;
   O.close = !(v && v.close.length) ? "" : `<section class="wrap flush close">${v.close.map(f => img(f)).join("")}</section>`;
 
-  // 목업 설계 (FLOS 500): 실제 모델 단면과 설계 기록
+  // 목업 설계: 실제 모델 단면과 설계 기록
   const M = d && d.mock;
   const cad = ([f, en, kr]) => `<figure class="mk-fig rv"><div class="ph no-lb"><img src="img/${f}" alt="${esc(en)}" loading="lazy"></div><figcaption>${two(en, kr)}</figcaption></figure>`;
   O.mock = !M ? "" : `
@@ -121,7 +121,7 @@
       <div class="mk-log rv">${fold(M.log.t, "", "v44 — v78h", rows(M.log.rows))}</div>
     </section>`;
 
-  // 제안 맥락 (FLOS): 유상옵션 컬렉션의 세 단계와 FLOS의 자리
+  // 제안 맥락: 유상옵션 조명의 세 단계와 이 제품의 자리
   const L = d && d.line;
   O.line = !L ? "" : `
     <section class="wrap mk ln" id="line">

@@ -1,7 +1,7 @@
 // 포트폴리오 내용은 전부 여기서 수정.
 // gallery: 한 줄에 이미지 1장(크게) 또는 2장(반반)
 // 순서 = 사이트 순서. study: true 는 짧은 스터디 페이지
-// 사진: scene = 메인 첫 화면(공간 속 모습), thumb = 메인 Work 목록(제품 단독), cover = 상세 첫 사진. 없으면 cover를 쓴다
+// 사진: scene = 메인 첫 화면, thumb = 메인 Work 목록(제품 단독), cover = 상세 첫 사진. 없으면 cover를 쓴다
 // focus = 메인 첫 화면에서 잘릴 때 남길 위치(가로 세로). 천장등은 위쪽
 window.SITE = {
   name: "HOJUN YU",
@@ -53,12 +53,12 @@ window.PROJECTS = [
     client: "Raemian — upgrade-option proposal",
     outcome: ["Status", "In progress. A 500 × 500 × 50 mm mockup is in design."],
     chip: "flos-d3.webp",
-    cover: "flos-08.webp",
-    scene: "flos-16.webp",
-    focus: "50% 0%",
+    cover: "flos-dark.webp",
+    focus: "70% 45%",
+    thumb: "flos-white.webp",
     gallery: [
-      ["flos-16.webp"],
-      ["flos-07.webp"],
+      ["flos-set.webp"],
+      ["flos-white.webp"],
       ["flos-10.webp"],
       ["flos-14.webp"],
       ["flos-01.webp"]
@@ -75,13 +75,12 @@ window.PROJECTS = [
     role: "Product Design · 3D Engineering · Mockup",
     client: "Product Development Team",
     outcome: ["Status", "In progress. The mockup parts were machined and painted in December 2026."],
-    chip: "peb-detail.webp",
-    cover: "peb-hero.webp",
-    scene: "real-peb-hand-wide.webp",
-    focus: "52% 50%",
-    thumb: "peb-front.webp",
+    chip: "peb-macro.webp",
+    cover: "peb-dark.webp",
+    focus: "77% 20%",
+    thumb: "peb-white.webp",
     gallery: [
-      ["peb-wall.webp"],
+      ["peb-set.webp"],
       ["peb-wall-side.webp"]
     ]
   },
@@ -96,13 +95,13 @@ window.PROJECTS = [
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team",
     outcome: ["Outcome", "The team review saw a way to lower unit cost in mass production. It was an internal project, so it ended at the mockup."],
-    chip: "multi-d3.webp",
-    cover: "multi-10.webp",
-    focus: "80% 50%",
-    thumb: "multi-d3.webp",
+    chip: "multi-macro.webp",
+    cover: "multi-dark.webp",
+    focus: "76% 60%",
+    thumb: "multi-white.webp",
     gallery: [
-      ["multi-11.webp"],
-      ["multi-08.webp"]
+      ["multi-set.webp"],
+      ["multi-white.webp"]
     ]
   },
   {
@@ -115,13 +114,13 @@ window.PROJECTS = [
     year: "2025",
     role: "Design · Engineering · Mockup · Rendering",
     client: "Product Development Team — mockup project 02",
-    chip: "ind-d1.webp",
+    chip: "ind-macro.webp",
     cover: "ind-09.webp",
     focus: "50% 32%",
-    thumb: "ind-08.webp",
+    thumb: "ind-white.webp",
     gallery: [
-      ["ind-07.webp"],
-      ["ind-08.webp"]
+      ["ind-set.webp"],
+      ["ind-white.webp"]
     ]
   },
   {
@@ -136,7 +135,7 @@ window.PROJECTS = [
     role: "Concept · 3D Modeling · Rendering",
     client: "Concept",
     outcome: ["Status", "In progress. Refining the joint and fastening."],
-    chip: "linear-d1.webp",
+    chip: "linear-macro.webp",
     cover: "linear-11.webp",
     thumb: "linear-02.webp",
     gallery: [

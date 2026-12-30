@@ -233,13 +233,13 @@ window.DETAILS = {
       kr: "래미안 조명 차별화 제안의 일부입니다. 메인등은 집에서 가장 눈에 띄는 조명인데, 대부분 천장에 붙은 평평한 흰 판입니다.",
       q: ["How can a ceiling light", "feel lighter than the ceiling?"],
       qkr: "천장보다 가벼워 보이는 천장등",
-      dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-07.webp" }
+      dir: { label: "Design direction", t: "Layered Glass", kr: "겹친 유리", img: "flos-white.webp" }
     },
     "multi-lighting": {
       kr: "신축 아파트의 보조 조명은 잘 바뀌지 않습니다. 새로 만들 때마다 금형이 필요한데, 아파트 물량으로는 비용을 회수하기 어렵기 때문입니다. 그래서 길이만 달리 잘라 쓰는 압출 하나를 먼저 설계했습니다.",
       q: ["One die.", "A whole family of light."],
       qkr: "금형 하나로 만드는 조명 제품군",
-      dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-08.webp" },
+      dir: { label: "Design direction", t: "One profile, many rooms", kr: "같은 단면, 다른 방", img: "multi-white.webp" },
       real: {
         krk: "실물 크기 목업", chap: "Mockup & test",
         lead: "Printed and hung at full size to check proportion, glare and the up / down light split.",
@@ -260,7 +260,7 @@ window.DETAILS = {
       kr: "상품개발팀 자유 주제 목업입니다. 모양은 단순한 일자로 두고 위아래로 빛을 냈습니다. 식탁에 21W, 천장에 11W입니다.",
       q: ["A straight line,", "lit both ways."],
       qkr: "식탁도 천장도 밝히는 펜던트",
-      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-07.webp", draft: ["Early draft render, before the final mockup.", "최종 목업 전 초안 렌더입니다."] },
+      dir: { label: "Design direction", t: "Architectural line", kr: "건축적인 선", img: "ind-set.webp" },
       points: [
         ["Hung from the center", "Best proportion of the three layouts I compared. The LED driver also sits in the center flange."],
         ["Engraved mark", "The wordmark is cut into the end cap."]
@@ -316,7 +316,7 @@ window.DETAILS = {
       kr: "재실 센서는 대개 벽에 붙은 검은 보안 카메라처럼 보입니다. 이 센서는 LiDAR와 기판, USB-C 포트를 폭 102mm 조약돌 몸체 안에 넣었습니다.",
       q: ["A sensor that looks", "like a pebble."],
       qkr: "조약돌처럼 생긴 센서",
-      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-front.webp" },
+      dir: { label: "Design direction", t: "Object, not device", kr: "기기보다 물건", img: "peb-white.webp" },
       // 실물 목업 (사진 2026.12.16 가공, 12.17 도장). 스탠드의 회사 로고와 뒤쪽 작업실은 지운 사진
       real: {
         chap: "Mockup", cls: "m4",

@@ -1,0 +1,8 @@
+// 프로젝트별 큰 헤드라인(head: 검정, 회색)과 디테일 클로즈업(close)
+window.VS = {
+  flos: { head: ["Can a ceiling light", "look lighter than the ceiling?"], close: ["flos-d3.webp"] },
+  "pebble-sensor": { head: ["Not a camera box.", "A pebble."], close: ["peb-detail.webp"] },
+  "multi-lighting": { head: ["The family shares", "a single die."], close: ["multi-d3.webp"] },
+  "industrial-pendant": { head: ["Down to the table,", "up to the ceiling."], close: ["ind-d1.webp"] },
+  "linear-desk": { head: ["Take the lamp head", "off the table."], close: ["linear-d1.webp", "linear-d2.webp"] }
+};

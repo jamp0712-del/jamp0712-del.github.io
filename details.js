@@ -393,13 +393,14 @@ window.DETAILS = {
       ]
     }
   };
+  // 문제 → 조형 → 구조 → 실물 → 색·재료 → 확대컷 → 설치 장면 순서.
   // 섹션 순서. 사양(specs)과 과정(process)은 여기 없이 맨 아래 접힌 줄로 나온다
   const ORDER = {
-    "ceiling-light": ["story", "line", "dir", "gal", "close", "points", "mock", "dwg", "cmf"],
-    "pebble-sensor": ["story", "dir", "real", "gal", "close", "points", "dwg", "asm", "cmf"],
-    "multi-lighting": ["story", "points", "asm", "real", "gal", "close", "dwg", "cmf"],
-    "industrial-pendant": ["story", "dir", "points", "dwg", "real", "gal", "close", "asm", "cmf"],
-    "linear-desk": ["story", "gal", "close", "real", "points"]
+    "ceiling-light": ["story", "line", "dir", "points", "mock", "dwg", "cmf", "close", "gal"],
+    "pebble-sensor": ["story", "dir", "points", "dwg", "asm", "real", "cmf", "close", "gal"],
+    "multi-lighting": ["story", "points", "asm", "dwg", "real", "cmf", "close", "gal"],
+    "industrial-pendant": ["story", "dir", "points", "dwg", "asm", "real", "cmf", "close", "gal"],
+    "linear-desk": ["story", "points", "real", "close", "gal"]
   };
   for (const k in ORDER) X[k].order = ORDER[k];
   for (const k in X) window.DETAILS[k] = Object.assign(window.DETAILS[k] || {}, X[k]);

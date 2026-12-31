@@ -234,6 +234,7 @@ body.pp { background: var(--bg); color: var(--ink); font-size: var(--t-m); line-
 .lrow { display: block; }
 #gal { margin-top: 0; }
 .chaps + #gal { margin-top: 16vh; }
+.close + #gal { margin-top: 8vh; } /* 확대컷 다음 설치 장면: #gal 위 여백 2vh와 합쳐 10vh */
 #dir .dir2 { margin-bottom: 14vh; }
 
 /* 그림 + 캡션: 캡션이 설명을 맡는다 */
